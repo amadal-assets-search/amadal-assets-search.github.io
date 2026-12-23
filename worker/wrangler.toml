@@ -6,6 +6,7 @@ workers_dev = true
 [vars]
 ALLOWED_ORIGIN = "https://amadal-assets-search.github.io"
 COMMERCIAL_MODE = "false"
+GITHUB_CLIENT_ID = "Ov23liXVZOgzgaZOzZcv" # public by design
 
 [[ratelimits]]
 name = "USER_LIMIT"

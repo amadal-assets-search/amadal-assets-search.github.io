@@ -10,6 +10,7 @@ export async function initBackend() {
     const c = await fetch(`${import.meta.env.BASE_URL}config.json`).then(r => r.json()) as { backendUrl?: string };
     if (!c.backendUrl || !/^https:\/\//.test(c.backendUrl)) return;
     const url = c.backendUrl.replace(/\/$/, ''), h = await getJson<{ providers: string[] }>(`${url}/health`, { persist: false, ttl: 0 });
+    if (!h.providers.length) return; // running, but no provider key has been added yet
     backend.value = { url, providers: h.providers, token: '', state: 'signed-out' };
   } catch { if (backend.value.url) backend.value = { ...backend.value, state: 'error' }; }
 }

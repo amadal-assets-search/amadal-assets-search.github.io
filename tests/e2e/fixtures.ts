@@ -7,7 +7,7 @@ export interface Net { sent: string[]; openverse: (r: { fulfill: (o: object) => 
 export async function mock(ctx: BrowserContext, o: { openverse?: number; commons?: number; media?: number } = {}) {
   const sent: string[] = [];
   await ctx.route(/^https:\/\//, async r => {
-    const u = new URL(r.request().url()); if (!/\/(images|audio)\/.+\/(thumb|waveform)/.test(u.pathname) && !/upload|flickr/.test(u.host)) sent.push(u.href);
+    const u = new URL(r.request().url()); if (u.host.endsWith('.workers.dev')) return r.fulfill({ headers: cors, json: { ok: true, providers: [] } }); if (!/\/(images|audio)\/.+\/(thumb|waveform)/.test(u.pathname) && !/upload|flickr/.test(u.host)) sent.push(u.href);
     if (u.host === 'api.openverse.org') {
       if (o.openverse) return r.fulfill({ status: o.openverse, headers: cors, json: {} }); if (/waveform/.test(u.pathname)) return r.fulfill({ headers: cors, json: { points: [.1, .5, .9, .3] } }); if (/thumb/.test(u.pathname)) return r.fulfill({ body: PX, contentType: 'image/png' });
       const q = u.searchParams.get('q')!, audio = u.pathname.includes('/audio/'); return r.fulfill({ headers: cors, json: { result_count: 2, page_count: 1, results: [1, 2].map(i => ({ id: `${audio ? 'a' : 'i'}${i}`, title: `${q} photo ${i}`, creator: 'Test Author', url: audio ? 'https://upload.wikimedia.org/t.wav' : 'https://live.staticflickr.com/t.png', foreign_landing_url: `https://example.org/${audio ? 'a' : 'i'}/${i}`, license: 'by', license_version: '4.0', license_url: 'https://creativecommons.org/licenses/by/4.0/', source: 'flickr', tags: [{ name: q }], width: 1600, height: 900, filetype: 'png', duration: 2000 })) } });
