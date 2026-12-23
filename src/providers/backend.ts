@@ -30,8 +30,8 @@ export async function signIn(): Promise<boolean> {
 }
 export function finishPopup(params: URLSearchParams) { const ch = new BroadcastChannel('amadal-search-auth'); ch.postMessage({ code: params.get('code') ?? '' }); ch.close(); setTimeout(() => window.close(), 50); }
 
-const make = (id: string, name: string, home: string, kinds: Kind[], path: (k: Kind) => string): Provider => ({
-  id, name, home, kinds, can: { search: true, preview: true, attribution: true, variants: false, download: false, pagination: true, auth: true, newest: true },
+const make = (id: string, name: string, home: string, kinds: Kind[], path: (k: Kind) => string, scarce = false): Provider => ({
+  id, name, scarce, home, kinds, can: { search: true, preview: true, attribution: true, variants: false, download: false, pagination: true, auth: true, newest: true },
   ready: () => backend.value.state === 'signed-in' && backend.value.providers.includes(id),
   async search(q) {
     const u = new URL(backend.value.url + path(q.kind)); u.searchParams.set('q', q.text.slice(0, 100)); u.searchParams.set('page', String(q.page)); if (q.filters.sort === 'newest') u.searchParams.set('sort', 'newest');
@@ -40,4 +40,4 @@ const make = (id: string, name: string, home: string, kinds: Kind[], path: (k: K
   },
 });
 export const freesound = make('freesound', 'Freesound', 'https://freesound.org/', ['sfx', 'music'], () => '/v1/freesound');
-export const pixabay = make('pixabay', 'Pixabay', 'https://pixabay.com/', ['image', 'illustration', 'video'], k => k === 'video' ? '/v1/pixabay/videos' : k === 'illustration' ? '/v1/pixabay/illustrations' : '/v1/pixabay/images');
+export const pixabay = make('pixabay', 'Pixabay', 'https://pixabay.com/', ['image', 'illustration', 'video'], k => k === 'video' ? '/v1/pixabay/videos' : k === 'illustration' ? '/v1/pixabay/illustrations' : '/v1/pixabay/images', true);

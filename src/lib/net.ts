@@ -26,15 +26,23 @@ export async function idb<T>(store: string, mode: IDBTransactionMode, fn: (s: ID
 export async function closeDb() { (await dbp)?.close(); dbp = undefined; }
 export const DB_NAME = DB;
 
+/** A wait this short is sat out quietly, once, instead of being shown as an error. */
+const SHORT = 15e3;
+const pause = (ms: number, signal?: AbortSignal) => new Promise<void>((ok, no) => { const t = setTimeout(ok, ms); signal?.addEventListener('abort', () => { clearTimeout(t); no(new DOMException('Aborted', 'AbortError')); }, { once: true }); });
 export interface GetOptions { signal?: AbortSignal; ttl?: number; headers?: Record<string, string>; persist?: boolean; timeout?: number }
 
 /** Each caller can cancel on its own, so a shared request never dies because one of its readers left. */
 export async function getJson<T>(url: string, o: GetOptions = {}): Promise<T> {
-  const host = new URL(url).host, ttl = o.ttl ?? 6 * 3600e3;
+  try { return await request<T>(url, o); }
+  catch (e) { if (e instanceof ProviderError && e.kind === 'quota' && e.retryAt && e.retryAt - Date.now() <= SHORT) return request<T>(url, o); throw e; }
+}
+async function request<T>(url: string, o: GetOptions): Promise<T> {
+  const u0 = new URL(url), /* one key per provider, also behind the shared backend address */ host = u0.host + (/^\/v1\/(freesound|pixabay)/.exec(u0.pathname)?.[1] ?? ''), ttl = o.ttl ?? 6 * 3600e3;
   const m = memory.get(url); if (m && Date.now() - m.at < ttl) return m.data as T;
   if (o.persist !== false) { const c = await idb<{ at: number; data: T }>('cache', 'readonly', s => s.get(url)); if (c && Date.now() - c.at < ttl) { memory.set(url, c); return c.data; } }
-  const wait = blockedUntil.get(host) ?? 0; if (wait > Date.now()) throw new ProviderError('quota', 'rate limited', unknownWait.has(host) ? undefined : wait);
+  const wait = blockedUntil.get(host) ?? 0; if (wait > Date.now() + SHORT) throw new ProviderError('quota', 'rate limited', unknownWait.has(host) ? undefined : wait);
   if (!navigator.onLine) throw new ProviderError('offline', 'offline');
+  if (wait > Date.now()) await pause(wait - Date.now() + 300, o.signal);
   await slot();
   try {
     if (o.signal?.aborted) throw new DOMException('Aborted', 'AbortError');
@@ -49,7 +57,8 @@ export async function getJson<T>(url: string, o: GetOptions = {}): Promise<T> {
     if (r.status === 429) {
       const ra = r.headers.get('retry-after'), s = ra ? (/^\d+$/.test(ra) ? +ra * 1000 : Date.parse(ra) - Date.now()) : undefined, at = Date.now() + Math.min(Math.max(s || 600000, 1000), 86400e3);
       // A provider that hides Retry-After from browsers gets no invented countdown.
-      blockedUntil.set(host, at); if (!s) unknownWait.add(host); else unknownWait.delete(host); throw new ProviderError('quota', 'rate limited', s ? at : undefined);
+      blockedUntil.set(host, at); if (!s) unknownWait.add(host); else unknownWait.delete(host);
+      throw new ProviderError('quota', 'rate limited', s ? at : undefined);
     }
     if (r.status === 401 || r.status === 403) throw new ProviderError('auth', `refused (${r.status})`);
     if (!r.ok) throw new ProviderError('failed', `error ${r.status}`);
