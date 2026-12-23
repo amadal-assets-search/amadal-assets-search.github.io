@@ -4,7 +4,7 @@ import { credit } from './license';
 export const save = (b: Blob, name: string) => { const u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30e3); };
 export const safeName = (s: string) => s.normalize('NFC').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90) || 'asset';
 /** Hosts whose files the browser may read and whose rules allow taking the file directly. Anything else opens the source page. */
-const HOSTS = [/^upload\.wikimedia\.org$/, /^live\.staticflickr\.com$/, /^[a-z0-9.-]+\.staticflickr\.com$/, /^cdn\.stocksnap\.io$/, /^images\.rawpixel\.com$/, /^openaccess-cdn\.clevelandart\.org$/, /^images\.metmuseum\.org$/];
+const HOSTS = [/^(upload|thumb)\.wikimedia\.org$/, /^live\.staticflickr\.com$/, /^[a-z0-9.-]+\.staticflickr\.com$/, /^cdn\.stocksnap\.io$/, /^images\.rawpixel\.com$/, /^openaccess-cdn\.clevelandart\.org$/, /^images\.metmuseum\.org$/];
 export const ext = (a: Asset, url = a.preview ?? '') => /\.([a-z0-9]{2,5})(?:[?#]|$)/i.exec(new URL(url, location.href).pathname)?.[1]?.toLowerCase() ?? a.format ?? 'bin';
 export const canFetch = (url?: string) => { try { const u = new URL(url!, location.href); return u.origin === location.origin || (u.protocol === 'https:' && HOSTS.some(h => h.test(u.host))); } catch { return false; } };
 export const canDownload = (a: Asset) => a.kind === 'icon' && !!a.svg || !!a.file || (a.previewIs === 'original' || !!a.variants?.length) && canFetch(a.variants?.[0]?.url ?? a.preview);
