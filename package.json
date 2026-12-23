@@ -9,7 +9,8 @@
     "build": "npm run catalog && tsc --noEmit && vite build && node scripts/check-dist.mjs",
     "preview": "vite preview --port 4173 --strictPort",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "worker": "esbuild worker/src/index.ts --bundle --format=esm --charset=ascii --outfile=worker/worker.js"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
@@ -28,6 +29,7 @@
     "@tabler/icons": "^3.61.0",
     "@types/node": "^26.6.12",
     "@types/wicg-file-system-access": "^2023.10.7",
+    "esbuild": "^0.28.2",
     "react": "^17.0.2",
     "react-dom": "^17.0.2",
     "react-peeps": "^0.1.10",

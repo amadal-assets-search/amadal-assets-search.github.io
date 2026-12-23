@@ -37,7 +37,7 @@ Script text stays in the browser. Only the short keywords shown on screen are se
 `worker/` is a Cloudflare Worker that keeps the provider keys. It is not part of the site build. Only the owner can use it, after signing in with GitHub.
 
 1. Create a GitHub OAuth app with the callback `https://<your-worker>/auth/callback`.
-2. In `worker/`, run `npx wrangler deploy`.
+2. In `worker/`, run `npx wrangler deploy`. Without a terminal, create a Worker in the Cloudflare dashboard, paste `worker/worker.js` into its editor and add `ALLOWED_ORIGIN` as a variable. After changing `worker/src`, run `npm run worker` to rebuild that file.
 3. Add each secret with `npx wrangler secret put NAME`: `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `OWNER_GITHUB_ID` (the numeric id), `SESSION_SECRET` (a long random value), and either or both of `FREESOUND_API_KEY` and `PIXABAY_API_KEY`.
 4. Put the Worker address in `public/config.json` as `backendUrl`, and add it to `connect-src` in `index.html`.
 
