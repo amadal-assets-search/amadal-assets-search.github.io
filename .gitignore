@@ -1,0 +1,10 @@
+node_modules
+dist
+public/data
+public/art
+test-results
+playwright-report
+.wrangler
+.dev.vars
+.env*
+*.local

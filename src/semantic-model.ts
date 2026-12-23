@@ -1,0 +1,1 @@
+export const MODEL = { id: 'Xenova/multilingual-e5-small', revision: '761b726dd34fb83930e26aab4e9ac3899aa1fa78', mb: 135 };

@@ -1,0 +1,4599 @@
+[
+ {
+  "id": "travel_depart",
+  "label": {
+   "ar": "السفر",
+   "fr": "Départ en voyage",
+   "en": "Travel departure"
+  },
+  "aliases": [
+   "سافر*",
+   "سفر*",
+   "نسافر*",
+   "مسافر*",
+   "رحله",
+   "طياره",
+   "طيار*",
+   "المطار",
+   "voyag*",
+   "partir",
+   "avion",
+   "aeroport",
+   "vol",
+   "travel*",
+   "trip",
+   "flight",
+   "airport",
+   "plane",
+   "departure",
+   "safar*",
+   "safer*",
+   "nsafr*",
+   "tayara",
+   "matar"
+  ],
+  "literal": [
+   "airport departure",
+   "airplane takeoff",
+   "passport boarding pass"
+  ],
+  "emotional": [
+   "goodbye hug",
+   "excited traveler"
+  ],
+  "metaphor": [
+   "open road",
+   "bird flying"
+  ],
+  "sfx": [
+   "airplane takeoff",
+   "airport announcement"
+  ],
+  "music": [
+   "adventure upbeat"
+  ],
+  "motion": [
+   "map route line"
+  ],
+  "icons": [
+   "plane-departure",
+   "luggage",
+   "world"
+  ]
+ },
+ {
+  "id": "travel_arrive",
+  "label": {
+   "ar": "الوصول",
+   "fr": "Arrivée",
+   "en": "Arrival"
+  },
+  "aliases": [
+   "وصل*",
+   "وصول",
+   "رجع*",
+   "رجوع",
+   "arriv*",
+   "atterri*",
+   "land",
+   "landed",
+   "landing",
+   "come back",
+   "came back",
+   "return*",
+   "wsel*",
+   "wslt",
+   "rje3*",
+   "rjaa*",
+   "reven*",
+   "retour*"
+  ],
+  "literal": [
+   "airport arrival",
+   "airplane landing",
+   "suitcase wheels"
+  ],
+  "emotional": [
+   "relief hug airport",
+   "traveler smiling"
+  ],
+  "metaphor": [
+   "door opening",
+   "bridge"
+  ],
+  "sfx": [
+   "suitcase wheels",
+   "airplane landing"
+  ],
+  "music": [
+   "warm hopeful"
+  ],
+  "motion": [
+   "location pin drop"
+  ],
+  "icons": [
+   "plane-arrival",
+   "luggage",
+   "map-pin"
+  ]
+ },
+ {
+  "id": "homecoming",
+  "label": {
+   "ar": "الرجوع للبلاد",
+   "fr": "Retour au pays",
+   "en": "Homecoming"
+  },
+  "aliases": [
+   "رجعت للمغرب",
+   "رجعت لبلادي",
+   "رجعت للبلاد",
+   "رجع للدار",
+   "رجعت للدار",
+   "الغربه",
+   "retour au pays",
+   "retour au maroc",
+   "back home",
+   "homecoming",
+   "back to morocco",
+   "returned to morocco",
+   "rje3t lmaghrib",
+   "rje3t lblad",
+   "rj3t lmaghrib"
+  ],
+  "literal": [
+   "family welcome airport",
+   "front door opening",
+   "old street neighborhood"
+  ],
+  "emotional": [
+   "family reunion hug",
+   "tears of joy"
+  ],
+  "metaphor": [
+   "birds returning",
+   "lighthouse"
+  ],
+  "sfx": [
+   "door opening",
+   "crowd greeting"
+  ],
+  "music": [
+   "nostalgic oud",
+   "warm hopeful"
+  ],
+  "motion": [
+   "map zoom to country"
+  ],
+  "icons": [
+   "home-heart",
+   "door-enter"
+  ]
+ },
+ {
+  "id": "new_start",
+  "label": {
+   "ar": "بداية جديدة",
+   "fr": "Nouveau départ",
+   "en": "New beginning"
+  },
+  "aliases": [
+   "من الصفر",
+   "تحت الصفر",
+   "بديت من",
+   "نبدا من جديد",
+   "نبدا من الصفر",
+   "بدايه جديده",
+   "بدايه",
+   "من جديد",
+   "men zero",
+   "mn zero",
+   "men sfer",
+   "mn sfer",
+   "bdit men",
+   "de zero",
+   "repartir",
+   "recommenc*",
+   "nouveau depart",
+   "from scratch",
+   "from zero",
+   "new beginning",
+   "start over",
+   "starting over",
+   "fresh start"
+  ],
+  "literal": [
+   "blank notebook",
+   "sunrise",
+   "tying shoes"
+  ],
+  "emotional": [
+   "determined face",
+   "deep breath"
+  ],
+  "metaphor": [
+   "door opening",
+   "seedling growing",
+   "empty road"
+  ],
+  "sfx": [
+   "pencil writing",
+   "door opening"
+  ],
+  "music": [
+   "hopeful build up"
+  ],
+  "motion": [
+   "counter from zero"
+  ],
+  "icons": [
+   "seedling",
+   "notebook",
+   "sunrise"
+  ]
+ },
+ {
+  "id": "day_counter",
+  "label": {
+   "ar": "عداد الأيام",
+   "fr": "Compteur de jours",
+   "en": "Day counter"
+  },
+  "aliases": [
+   "عداد",
+   "compteur",
+   "counter"
+  ],
+  "literal": [
+   "calendar pages",
+   "wall calendar"
+  ],
+  "emotional": [],
+  "metaphor": [
+   "hourglass",
+   "tally marks wall"
+  ],
+  "sfx": [
+   "page flip",
+   "clock ticking"
+  ],
+  "music": [],
+  "motion": [
+   "number counter",
+   "calendar flip"
+  ],
+  "icons": [
+   "calendar-event",
+   "calendar-stats"
+  ]
+ },
+ {
+  "id": "home",
+  "label": {
+   "ar": "البقاء في الدار",
+   "fr": "À la maison",
+   "en": "At home"
+  },
+  "aliases": [
+   "بقيت فالدار",
+   "فالدار",
+   "الدار",
+   "دارنا",
+   "داري",
+   "البيت",
+   "بيتي",
+   "المنزل",
+   "maison",
+   "chez moi",
+   "a la maison",
+   "at home",
+   "stay home",
+   "stayed home",
+   "my house",
+   "fdar",
+   "f dar",
+   "dar"
+  ],
+  "literal": [
+   "living room",
+   "person on sofa",
+   "window at home"
+  ],
+  "emotional": [
+   "cozy home"
+  ],
+  "metaphor": [
+   "empty chair",
+   "closed door"
+  ],
+  "sfx": [
+   "room tone",
+   "clock ticking"
+  ],
+  "music": [
+   "calm lofi"
+  ],
+  "motion": [],
+  "icons": [
+   "home",
+   "sofa",
+   "armchair"
+  ]
+ },
+ {
+  "id": "road_trip",
+  "label": {
+   "ar": "الطريق",
+   "fr": "La route",
+   "en": "Road trip"
+  },
+  "aliases": [
+   "الطريق",
+   "طريق",
+   "لوطوروت",
+   "route",
+   "autoroute",
+   "road",
+   "highway",
+   "triq",
+   "tri9"
+  ],
+  "literal": [
+   "road trip",
+   "highway driving",
+   "dashboard view"
+  ],
+  "emotional": [
+   "freedom car window"
+  ],
+  "metaphor": [
+   "crossroads",
+   "winding road"
+  ],
+  "sfx": [
+   "car driving",
+   "car pass by"
+  ],
+  "music": [
+   "indie road trip"
+  ],
+  "motion": [
+   "route line animation"
+  ],
+  "icons": [
+   "road",
+   "route"
+  ]
+ },
+ {
+  "id": "train",
+  "label": {
+   "ar": "القطار",
+   "fr": "Le train",
+   "en": "Train"
+  },
+  "aliases": [
+   "التران",
+   "القطار",
+   "البراق",
+   "tramway",
+   "الترام",
+   "train",
+   "gare",
+   "tgv",
+   "railway",
+   "station"
+  ],
+  "literal": [
+   "train station",
+   "high speed train",
+   "train window"
+  ],
+  "emotional": [
+   "waiting on platform"
+  ],
+  "metaphor": [
+   "railway tracks"
+  ],
+  "sfx": [
+   "train passing",
+   "train station"
+  ],
+  "music": [],
+  "motion": [],
+  "icons": [
+   "train",
+   "tram"
+  ]
+ },
+ {
+  "id": "car",
+  "label": {
+   "ar": "السيارة",
+   "fr": "La voiture",
+   "en": "Car"
+  },
+  "aliases": [
+   "سياره",
+   "سيارات",
+   "طوموبيل*",
+   "الطوموبيل",
+   "voiture*",
+   "car",
+   "cars",
+   "tomobil*",
+   "tonobil*"
+  ],
+  "literal": [
+   "car driving",
+   "car keys",
+   "car dealership"
+  ],
+  "emotional": [],
+  "metaphor": [],
+  "sfx": [
+   "car engine",
+   "car door"
+  ],
+  "music": [],
+  "motion": [],
+  "icons": [
+   "car",
+   "steering-wheel",
+   "key"
+  ]
+ },
+ {
+  "id": "accident",
+  "label": {
+   "ar": "حادثة",
+   "fr": "Accident",
+   "en": "Accident"
+  },
+  "aliases": [
+   "كسيده",
+   "حادثه",
+   "حوادث",
+   "accident*",
+   "crash road",
+   "car crash",
+   "ksida"
+  ],
+  "literal": [
+   "car accident",
+   "ambulance lights",
+   "warning triangle"
+  ],
+  "emotional": [
+   "shock face"
+  ],
+  "metaphor": [
+   "broken glass"
+  ],
+  "sfx": [
+   "car skid",
+   "siren"
+  ],
+  "music": [
+   "tense"
+  ],
+  "motion": [],
+  "icons": [
+   "car-crash",
+   "ambulance",
+   "alert-triangle"
+  ]
+ },
+ {
+  "id": "sea",
+  "label": {
+   "ar": "البحر",
+   "fr": "La mer",
+   "en": "Sea and beach"
+  },
+  "aliases": [
+   "البحر",
+   "بحر",
+   "الشاطئ",
+   "شاطئ",
+   "الموج",
+   "لبحر",
+   "mer",
+   "plage",
+   "vague*",
+   "ocean",
+   "sea",
+   "beach",
+   "coast",
+   "waves",
+   "seaside",
+   "b7ar",
+   "lb7ar",
+   "bhar"
+  ],
+  "literal": [
+   "ocean waves",
+   "beach aerial",
+   "seaside"
+  ],
+  "emotional": [
+   "calm by the sea"
+  ],
+  "metaphor": [
+   "horizon",
+   "deep water"
+  ],
+  "sfx": [
+   "ocean waves",
+   "seagulls"
+  ],
+  "music": [
+   "chill ambient"
+  ],
+  "motion": [],
+  "icons": [
+   "beach",
+   "ripple",
+   "sailboat"
+  ]
+ },
+ {
+  "id": "mountains",
+  "label": {
+   "ar": "الجبال",
+   "fr": "Montagnes",
+   "en": "Mountains"
+  },
+  "aliases": [
+   "الجبل",
+   "جبل*",
+   "الجبال",
+   "الاطلس",
+   "جبال",
+   "montagne*",
+   "mountain*",
+   "atlas",
+   "summit",
+   "jbel",
+   "jbal"
+  ],
+  "literal": [
+   "atlas mountains",
+   "mountain landscape",
+   "hiking"
+  ],
+  "emotional": [
+   "awe at the summit"
+  ],
+  "metaphor": [
+   "climbing a mountain",
+   "summit"
+  ],
+  "sfx": [
+   "wind mountain"
+  ],
+  "music": [
+   "epic orchestral"
+  ],
+  "motion": [],
+  "icons": [
+   "mountain",
+   "trekking"
+  ]
+ },
+ {
+  "id": "desert",
+  "label": {
+   "ar": "الصحراء",
+   "fr": "Le désert",
+   "en": "Desert"
+  },
+  "aliases": [
+   "الصحراء",
+   "صحراء",
+   "صحرا",
+   "الرمال",
+   "desert",
+   "sahara",
+   "dune*",
+   "camel*",
+   "se7ra",
+   "merzouga"
+  ],
+  "literal": [
+   "sahara dunes",
+   "camel caravan",
+   "desert sunset"
+  ],
+  "emotional": [
+   "solitude"
+  ],
+  "metaphor": [
+   "footprints in sand",
+   "mirage"
+  ],
+  "sfx": [
+   "desert wind"
+  ],
+  "music": [
+   "arabic desert",
+   "oud"
+  ],
+  "motion": [],
+  "icons": [
+   "sun",
+   "cactus"
+  ]
+ },
+ {
+  "id": "sunrise",
+  "label": {
+   "ar": "الشروق",
+   "fr": "Lever du soleil",
+   "en": "Sunrise"
+  },
+  "aliases": [
+   "الشروق",
+   "الفجر",
+   "الصباح",
+   "صباح",
+   "lever du soleil",
+   "aube",
+   "matin",
+   "sunrise",
+   "dawn",
+   "morning",
+   "sbah",
+   "fjer"
+  ],
+  "literal": [
+   "sunrise",
+   "morning light window",
+   "city at dawn"
+  ],
+  "emotional": [
+   "hope"
+  ],
+  "metaphor": [
+   "light over horizon"
+  ],
+  "sfx": [
+   "birds morning",
+   "rooster"
+  ],
+  "music": [
+   "soft piano"
+  ],
+  "motion": [],
+  "icons": [
+   "sunrise",
+   "sun-high"
+  ]
+ },
+ {
+  "id": "night",
+  "label": {
+   "ar": "الليل",
+   "fr": "La nuit",
+   "en": "Night"
+  },
+  "aliases": [
+   "الليل",
+   "ليل",
+   "بالليل",
+   "ليله",
+   "nuit",
+   "night",
+   "midnight",
+   "lil",
+   "blil"
+  ],
+  "literal": [
+   "city at night",
+   "night sky",
+   "street lights"
+  ],
+  "emotional": [
+   "alone at night"
+  ],
+  "metaphor": [
+   "moon",
+   "candle in the dark"
+  ],
+  "sfx": [
+   "crickets night"
+  ],
+  "music": [
+   "dark ambient"
+  ],
+  "motion": [],
+  "icons": [
+   "moon",
+   "moon-stars"
+  ]
+ },
+ {
+  "id": "city",
+  "label": {
+   "ar": "المدينة",
+   "fr": "La ville",
+   "en": "City"
+  },
+  "aliases": [
+   "المدينه",
+   "مدينه",
+   "الشارع",
+   "الزنقه",
+   "ville",
+   "rue",
+   "city",
+   "street",
+   "downtown",
+   "urban",
+   "skyline",
+   "mdina",
+   "zen9a",
+   "bridge",
+   "pont",
+   "القنطره"
+  ],
+  "literal": [
+   "city skyline",
+   "busy street",
+   "city timelapse"
+  ],
+  "emotional": [],
+  "metaphor": [
+   "crowd passing one person"
+  ],
+  "sfx": [
+   "city traffic",
+   "crowd"
+  ],
+  "music": [
+   "urban beat"
+  ],
+  "motion": [
+   "isometric city"
+  ],
+  "icons": [
+   "building-skyscraper",
+   "buildings",
+   "traffic-lights"
+  ]
+ },
+ {
+  "id": "medina",
+  "label": {
+   "ar": "المدينة القديمة",
+   "fr": "La médina",
+   "en": "Old medina"
+  },
+  "aliases": [
+   "المدينه القديمه",
+   "القصبه",
+   "السويقه",
+   "السوق",
+   "سوق",
+   "درب",
+   "medina",
+   "souk*",
+   "kasbah",
+   "ruelle*",
+   "old town",
+   "alley*"
+  ],
+  "literal": [
+   "moroccan medina",
+   "souk market",
+   "narrow alley"
+  ],
+  "emotional": [
+   "lost in alleys"
+  ],
+  "metaphor": [
+   "maze"
+  ],
+  "sfx": [
+   "market crowd"
+  ],
+  "music": [
+   "moroccan gnawa",
+   "oud"
+  ],
+  "motion": [],
+  "icons": [
+   "building-arch",
+   "building-store"
+  ]
+ },
+ {
+  "id": "mosque",
+  "label": {
+   "ar": "المسجد",
+   "fr": "Mosquée",
+   "en": "Mosque"
+  },
+  "aliases": [
+   "مسجد",
+   "المسجد",
+   "الجامع",
+   "جامع",
+   "صلاه",
+   "الصلاه",
+   "نصلي",
+   "المؤذن",
+   "الاذان",
+   "mosquee",
+   "priere",
+   "mosque",
+   "prayer",
+   "pray*",
+   "minaret",
+   "jam3",
+   "jame3",
+   "sala"
+  ],
+  "literal": [
+   "mosque",
+   "minaret",
+   "prayer rug"
+  ],
+  "emotional": [
+   "peaceful prayer"
+  ],
+  "metaphor": [
+   "light through arch"
+  ],
+  "sfx": [
+   "call to prayer",
+   "mosque ambience"
+  ],
+  "music": [
+   "spiritual ney"
+  ],
+  "motion": [],
+  "icons": [
+   "building-mosque",
+   "moon"
+  ]
+ },
+ {
+  "id": "ramadan",
+  "label": {
+   "ar": "رمضان",
+   "fr": "Ramadan",
+   "en": "Ramadan"
+  },
+  "aliases": [
+   "رمضان",
+   "الفطور",
+   "السحور",
+   "الصيام",
+   "ramadan",
+   "iftar",
+   "jeune",
+   "fasting",
+   "ftour"
+  ],
+  "literal": [
+   "ramadan iftar table",
+   "dates and milk",
+   "lantern"
+  ],
+  "emotional": [
+   "family around table"
+  ],
+  "metaphor": [
+   "crescent moon"
+  ],
+  "sfx": [
+   "call to prayer",
+   "spoon bowl"
+  ],
+  "music": [
+   "ramadan oud"
+  ],
+  "motion": [
+   "crescent moon animation"
+  ],
+  "icons": [
+   "moon-stars",
+   "soup"
+  ]
+ },
+ {
+  "id": "eid",
+  "label": {
+   "ar": "العيد",
+   "fr": "Aïd",
+   "en": "Eid celebration"
+  },
+  "aliases": [
+   "العيد",
+   "عيد",
+   "الاضحى",
+   "aid",
+   "eid",
+   "l3id",
+   "laid"
+  ],
+  "literal": [
+   "eid celebration",
+   "traditional clothes",
+   "sheep"
+  ],
+  "emotional": [
+   "family joy"
+  ],
+  "metaphor": [],
+  "sfx": [
+   "celebration crowd"
+  ],
+  "music": [
+   "festive arabic"
+  ],
+  "motion": [],
+  "icons": [
+   "confetti",
+   "gift"
+  ]
+ },
+ {
+  "id": "moroccan_food",
+  "label": {
+   "ar": "الطبخ المغربي",
+   "fr": "Cuisine marocaine",
+   "en": "Moroccan food"
+  },
+  "aliases": [
+   "الطاجين",
+   "طاجين",
+   "الكسكس",
+   "كسكسو",
+   "الماكله",
+   "ماكله",
+   "الطبخ",
+   "البسطيله",
+   "tajine",
+   "couscous",
+   "cuisine",
+   "cuisiner",
+   "recette",
+   "food",
+   "cook*",
+   "recipe",
+   "makla",
+   "seksou",
+   "bakery",
+   "boulangerie",
+   "الخبز",
+   "bread"
+  ],
+  "literal": [
+   "tagine",
+   "couscous",
+   "cooking kitchen"
+  ],
+  "emotional": [
+   "family meal"
+  ],
+  "metaphor": [],
+  "sfx": [
+   "sizzling pan",
+   "chopping"
+  ],
+  "music": [],
+  "motion": [],
+  "icons": [
+   "soup",
+   "tools-kitchen-2",
+   "chef-hat"
+  ]
+ },
+ {
+  "id": "mint_tea",
+  "label": {
+   "ar": "أتاي",
+   "fr": "Thé à la menthe",
+   "en": "Mint tea"
+  },
+  "aliases": [
+   "اتاي",
+   "الاتاي",
+   "الشاي",
+   "the a la menthe",
+   "mint tea",
+   "atay",
+   "tea"
+  ],
+  "literal": [
+   "moroccan mint tea",
+   "teapot pouring",
+   "tea glasses"
+  ],
+  "emotional": [
+   "hospitality"
+  ],
+  "metaphor": [],
+  "sfx": [
+   "pouring tea"
+  ],
+  "music": [
+   "moroccan acoustic"
+  ],
+  "motion": [],
+  "icons": [
+   "teapot",
+   "cup"
+  ]
+ },
+ {
+  "id": "handicraft",
+  "label": {
+   "ar": "الصناعة التقليدية",
+   "fr": "Artisanat",
+   "en": "Handicraft"
+  },
+  "aliases": [
+   "الزربيه",
+   "زليج",
+   "الفخار",
+   "الصناعه التقليديه",
+   "الصانع",
+   "artisan*",
+   "poterie",
+   "zellige",
+   "tapis",
+   "handicraft",
+   "craft*",
+   "pottery",
+   "carpet",
+   "rug",
+   "leather",
+   "tannery",
+   "copper",
+   "zellij",
+   "zlij"
+  ],
+  "literal": [
+   "artisan hands",
+   "zellige tiles",
+   "pottery making"
+  ],
+  "emotional": [
+   "pride in work"
+  ],
+  "metaphor": [],
+  "sfx": [
+   "hammer metal",
+   "weaving loom"
+  ],
+  "music": [
+   "gnawa"
+  ],
+  "motion": [
+   "pattern tiles loop"
+  ],
+  "icons": [
+   "hammer",
+   "needle-thread"
+  ]
+ },
+ {
+  "id": "wedding",
+  "label": {
+   "ar": "العرس",
+   "fr": "Mariage",
+   "en": "Wedding"
+  },
+  "aliases": [
+   "العرس",
+   "عرس",
+   "الزواج",
+   "زواج",
+   "تزوج*",
+   "نتزوج*",
+   "العروسه",
+   "mariage",
+   "marier",
+   "wedding",
+   "married",
+   "marry",
+   "bride",
+   "l3ers",
+   "3ers",
+   "zwaj"
+  ],
+  "literal": [
+   "moroccan wedding",
+   "bride henna",
+   "wedding rings"
+  ],
+  "emotional": [
+   "couple happy"
+  ],
+  "metaphor": [
+   "two rings"
+  ],
+  "sfx": [
+   "ululation",
+   "celebration crowd"
+  ],
+  "music": [
+   "chaabi festive"
+  ],
+  "motion": [],
+  "icons": [
+   "rings",
+   "confetti"
+  ]
+ },
+ {
+  "id": "amazigh",
+  "label": {
+   "ar": "الثقافة الأمازيغية",
+   "fr": "Culture amazighe",
+   "en": "Amazigh culture"
+  },
+  "aliases": [
+   "الامازيغ*",
+   "امازيغ*",
+   "تمازيغت",
+   "amazigh*",
+   "berbere*",
+   "berber*",
+   "tamazight"
+  ],
+  "literal": [
+   "berber village",
+   "traditional jewelry",
+   "atlas village"
+  ],
+  "emotional": [],
+  "metaphor": [],
+  "sfx": [],
+  "music": [
+   "ahwash",
+   "berber flute"
+  ],
+  "motion": [],
+  "icons": [
+   "tent",
+   "necklace"
+  ]
+ },
+ {
+  "id": "football",
+  "label": {
+   "ar": "كرة القدم",
+   "fr": "Football",
+   "en": "Football"
+  },
+  "aliases": [
+   "الكوره",
+   "كره القدم",
+   "المنتخب",
+   "الماتش",
+   "الاسود",
+   "football",
+   "foot",
+   "match",
+   "soccer",
+   "stadium",
+   "stade",
+   "lkora",
+   "kora",
+   "goal"
+  ],
+  "literal": [
+   "football stadium",
+   "fans cheering",
+   "kicking ball"
+  ],
+  "emotional": [
+   "fans joy"
+  ],
+  "metaphor": [],
+  "sfx": [
+   "stadium crowd",
+   "whistle"
+  ],
+  "music": [
+   "stadium anthem"
+  ],
+  "motion": [
+   "scoreboard"
+  ],
+  "icons": [
+   "ball-football",
+   "trophy"
+  ]
+ },
+ {
+  "id": "agriculture",
+  "label": {
+   "ar": "الفلاحة",
+   "fr": "Agriculture",
+   "en": "Farming"
+  },
+  "aliases": [
+   "الفلاح*",
+   "فلاح*",
+   "الحصاد",
+   "الزرع",
+   "agricult*",
+   "ferme",
+   "fermier",
+   "farm*",
+   "harvest",
+   "crops",
+   "olive*",
+   "الزيتون",
+   "fla7a",
+   "fellah"
+  ],
+  "literal": [
+   "farmer field",
+   "harvest",
+   "olive trees"
+  ],
+  "emotional": [
+   "worried farmer"
+  ],
+  "metaphor": [
+   "seed growing"
+  ],
+  "sfx": [
+   "tractor",
+   "wind field"
+  ],
+  "music": [],
+  "motion": [],
+  "icons": [
+   "plant",
+   "tractor",
+   "wheat"
+  ]
+ },
+ {
+  "id": "drought",
+  "label": {
+   "ar": "الجفاف",
+   "fr": "Sécheresse",
+   "en": "Drought"
+  },
+  "aliases": [
+   "الجفاف",
+   "جفاف",
+   "الشتا ما طاحت*",
+   "ماطاحتش الشتا",
+   "secheresse",
+   "drought",
+   "dry land",
+   "jafaf"
+  ],
+  "literal": [
+   "cracked dry soil",
+   "empty dam",
+   "dry river"
+  ],
+  "emotional": [
+   "worried farmer"
+  ],
+  "metaphor": [
+   "cracked ground"
+  ],
+  "sfx": [
+   "dry wind"
+  ],
+  "music": [
+   "sad strings"
+  ],
+  "motion": [],
+  "icons": [
+   "droplet-off",
+   "sun-high"
+  ]
+ },
+ {
+  "id": "rain",
+  "label": {
+   "ar": "المطر",
+   "fr": "La pluie",
+   "en": "Rain"
+  },
+  "aliases": [
+   "الشتا",
+   "المطر",
+   "مطر",
+   "شتا",
+   "pluie",
+   "pleut",
+   "pleuvoir",
+   "rain*",
+   "storm",
+   "chta",
+   "lchta"
+  ],
+  "literal": [
+   "rain on window",
+   "rainy street",
+   "umbrella"
+  ],
+  "emotional": [
+   "melancholy window"
+  ],
+  "metaphor": [
+   "storm clouds"
+  ],
+  "sfx": [
+   "rain",
+   "thunder"
+  ],
+  "music": [
+   "melancholic piano"
+  ],
+  "motion": [],
+  "icons": [
+   "cloud-rain",
+   "umbrella"
+  ]
+ },
+ {
+  "id": "heat",
+  "label": {
+   "ar": "الحرارة",
+   "fr": "La chaleur",
+   "en": "Heat"
+  },
+  "aliases": [
+   "الصهد",
+   "الحراره",
+   "سخون",
+   "chaleur",
+   "canicule",
+   "heat*",
+   "hot weather",
+   "sahd",
+   "skhoun"
+  ],
+  "literal": [
+   "heat haze",
+   "sun glare",
+   "sweating"
+  ],
+  "emotional": [
+   "exhausted by heat"
+  ],
+  "metaphor": [
+   "melting ice"
+  ],
+  "sfx": [
+   "cicadas"
+  ],
+  "music": [],
+  "motion": [
+   "thermometer rising"
+  ],
+  "icons": [
+   "temperature-sun",
+   "sun-high"
+  ]
+ },
+ {
+  "id": "doctor",
+  "label": {
+   "ar": "الطبيب",
+   "fr": "Chez le médecin",
+   "en": "Doctor visit"
+  },
+  "aliases": [
+   "طبيب*",
+   "الطبيب*",
+   "دكتور*",
+   "عند الطبيب",
+   "medecin*",
+   "docteur",
+   "consultation",
+   "consulter",
+   "doctor*",
+   "physician",
+   "tbib",
+   "lbtib",
+   "7da tbib"
+  ],
+  "literal": [
+   "doctor consultation",
+   "stethoscope",
+   "medical office"
+  ],
+  "emotional": [
+   "worried patient",
+   "relieved patient"
+  ],
+  "metaphor": [],
+  "sfx": [
+   "heartbeat",
+   "office ambience"
+  ],
+  "music": [
+   "soft corporate"
+  ],
+  "motion": [
+   "heartbeat line"
+  ],
+  "icons": [
+   "stethoscope",
+   "clipboard-heart",
+   "heartbeat"
+  ]
+ },
+ {
+  "id": "hospital",
+  "label": {
+   "ar": "المستشفى",
+   "fr": "Hôpital",
+   "en": "Hospital"
+  },
+  "aliases": [
+   "السبيطار",
+   "سبيطار",
+   "المستشفى",
+   "مستشفى",
+   "العمليه الجراحيه",
+   "hopital",
+   "urgence*",
+   "chirurgie",
+   "hospital",
+   "surgery",
+   "emergency room",
+   "nurse",
+   "sbitar",
+   "sbitar*"
+  ],
+  "literal": [
+   "hospital corridor",
+   "surgery room",
+   "nurse"
+  ],
+  "emotional": [
+   "waiting anxiously"
+  ],
+  "metaphor": [],
+  "sfx": [
+   "heart monitor beep",
+   "hospital ambience"
+  ],
+  "music": [
+   "tense minimal"
+  ],
+  "motion": [],
+  "icons": [
+   "building-hospital",
+   "ambulance",
+   "nurse"
+  ]
+ },
+ {
+  "id": "pharmacy",
+  "label": {
+   "ar": "الدواء",
+   "fr": "Médicaments",
+   "en": "Medicine"
+  },
+  "aliases": [
+   "الدوا",
+   "دوا",
+   "الادويه",
+   "الفرمسيان",
+   "دواء",
+   "pharmacie",
+   "medicament*",
+   "pharmacy",
+   "medicine",
+   "pills",
+   "drug",
+   "dwa",
+   "farmasian"
+  ],
+  "literal": [
+   "pharmacy shelves",
+   "pills",
+   "medicine bottle"
+  ],
+  "emotional": [],
+  "metaphor": [],
+  "sfx": [
+   "pill bottle"
+  ],
+  "music": [],
+  "motion": [],
+  "icons": [
+   "pill",
+   "medicine-syrup",
+   "vaccine-bottle"
+  ]
+ },
+ {
+  "id": "dentist",
+  "label": {
+   "ar": "طبيب الأسنان",
+   "fr": "Dentiste",
+   "en": "Dentist"
+  },
+  "aliases": [
+   "الاسنان",
+   "سناني",
+   "سنان",
+   "طبيب السنان",
+   "dentiste",
+   "dents",
+   "dentist",
+   "teeth",
+   "tooth",
+   "snan"
+  ],
+  "literal": [
+   "dentist",
+   "dental clinic",
+   "smile teeth"
+  ],
+  "emotional": [
+   "nervous patient"
+  ],
+  "metaphor": [],
+  "sfx": [
+   "dental drill"
+  ],
+  "music": [],
+  "motion": [],
+  "icons": [
+   "dental",
+   "mood-smile"
+  ]
+ },
+ {
+  "id": "lab_test",
+  "label": {
+   "ar": "التحاليل",
+   "fr": "Analyses médicales",
+   "en": "Medical tests"
+  },
+  "aliases": [
+   "التحاليل",
+   "تحليله",
+   "تحليل الدم",
+   "راديو",
+   "analyses",
+   "prise de sang",
+   "blood test",
+   "lab results",
+   "x ray",
+   "microscope",
+   "t7alil"
+  ],
+  "literal": [
+   "blood test tube",
+   "microscope laboratory",
+   "x-ray"
+  ],
+  "emotional": [
+   "waiting for results"
+  ],
+  "metaphor": [],
+  "sfx": [
+   "lab ambience"
+  ],
+  "music": [],
+  "motion": [],
+  "icons": [
+   "test-pipe",
+   "microscope",
+   "report-medical"
+  ]
+ },
+ {
+  "id": "mental_health",
+  "label": {
+   "ar": "الصحة النفسية",
+   "fr": "Santé mentale",
+   "en": "Mental health"
+  },
+  "aliases": [
+   "النفسيه",
+   "الاكتئاب",
+   "القلق",
+   "نفسيا",
+   "depression",
+   "anxiete",
+   "sante mentale",
+   "mental health",
+   "anxiety",
+   "therapy",
+   "psycho*"
+  ],
+  "literal": [
+   "therapy session",
+   "person by window",
+   "journaling"
+  ],
+  "emotional": [
+   "overwhelmed"
+  ],
+  "metaphor": [
+   "tangled thread",
+   "fog"
+  ],
+  "sfx": [
+   "heartbeat",
+   "breathing"
+  ],
+  "music": [
+   "ambient sad"
+  ],
+  "motion": [
+   "scribble over head"
+  ],
+  "icons": [
+   "brain",
+   "heart-handshake"
+  ]
+ },
+ {
+  "id": "fitness",
+  "label": {
+   "ar": "الرياضة",
+   "fr": "Sport",
+   "en": "Fitness"
+  },
+  "aliases": [
+   "الرياضه",
+   "لاصال",
+   "نترياض",
+   "sport",
+   "musculation",
+   "salle de sport",
+   "gym",
+   "workout",
+   "fitness",
+   "running",
+   "exercise",
+   "riyada"
+  ],
+  "literal": [
+   "gym workout",
+   "running shoes",
+   "stretching"
+  ],
+  "emotional": [
+   "determination"
+  ],
+  "metaphor": [
+   "climbing stairs"
+  ],
+  "sfx": [
+   "treadmill",
+   "weights"
+  ],
+  "music": [
+   "energetic workout"
+  ],
+  "motion": [],
+  "icons": [
+   "barbell",
+   "run"
+  ]
+ },
+ {
+  "id": "sleep",
+  "label": {
+   "ar": "النوم",
+   "fr": "Le sommeil",
+   "en": "Sleep"
+  },
+  "aliases": [
+   "النعاس",
+   "ناعس*",
+   "نعس*",
+   "ننعس",
+   "النوم",
+   "sommeil",
+   "dormir",
+   "dort",
+   "sleep*",
+   "insomnia",
+   "n3as",
+   "n3es*"
+  ],
+  "literal": [
+   "person sleeping",
+   "bed at night",
+   "alarm clock"
+  ],
+  "emotional": [
+   "insomnia"
+  ],
+  "metaphor": [
+   "moon through window"
+  ],
+  "sfx": [
+   "alarm clock",
+   "breathing"
+  ],
+  "music": [
+   "lullaby ambient"
+  ],
+  "motion": [],
+  "icons": [
+   "bed",
+   "zzz",
+   "moon"
+  ]
+ },
+ {
+  "id": "tiredness",
+  "label": {
+   "ar": "التعب",
+   "fr": "Fatigue",
+   "en": "Exhaustion"
+  },
+  "aliases": [
+   "عييت",
+   "عيان*",
+   "تعب*",
+   "التعب",
+   "مرهق",
+   "fatigue*",
+   "epuise*",
+   "burn out",
+   "burnout",
+   "tired",
+   "exhaust*",
+   "3yit",
+   "3yan*",
+   "t3eb*"
+  ],
+  "literal": [
+   "tired person at desk",
+   "rubbing eyes",
+   "head on desk"
+  ],
+  "emotional": [
+   "burnout"
+  ],
+  "metaphor": [
+   "empty battery",
+   "candle burning out"
+  ],
+  "sfx": [
+   "sigh",
+   "clock ticking"
+  ],
+  "music": [
+   "slow melancholic"
+  ],
+  "motion": [
+   "battery drain"
+  ],
+  "icons": [
+   "battery-1",
+   "mood-empty",
+   "zzz"
+  ]
+ },
+ {
+  "id": "phone",
+  "label": {
+   "ar": "الهاتف",
+   "fr": "Téléphone",
+   "en": "Phone"
+  },
+  "aliases": [
+   "التيليفون",
+   "تيليفون",
+   "الهاتف",
+   "البورطابل",
+   "telephone",
+   "portable",
+   "smartphone",
+   "phone",
+   "mobile",
+   "telifon*",
+   "tilifoun"
+  ],
+  "literal": [
+   "smartphone in hand",
+   "scrolling phone",
+   "phone on table"
+  ],
+  "emotional": [
+   "phone addiction"
+  ],
+  "metaphor": [],
+  "sfx": [
+   "phone vibration",
+   "notification"
+  ],
+  "music": [],
+  "motion": [
+   "phone mockup"
+  ],
+  "icons": [
+   "device-mobile",
+   "phone-call"
+  ]
+ },
+ {
+  "id": "social_media",
+  "label": {
+   "ar": "مواقع التواصل",
+   "fr": "Réseaux sociaux",
+   "en": "Social media"
+  },
+  "aliases": [
+   "انستغرام",
+   "انستا",
+   "تيكتوك",
+   "فايسبوك",
+   "السوشل",
+   "التواصل الاجتماعي",
+   "الريلز",
+   "instagram",
+   "tiktok",
+   "facebook",
+   "reseaux sociaux",
+   "reels",
+   "social media",
+   "followers",
+   "algorithm*",
+   "scrolling",
+   "likes",
+   "abonnes"
+  ],
+  "literal": [
+   "scrolling phone",
+   "social media app",
+   "likes notification"
+  ],
+  "emotional": [
+   "doomscrolling"
+  ],
+  "metaphor": [
+   "puppet strings",
+   "rabbit hole"
+  ],
+  "sfx": [
+   "notification",
+   "swipe"
+  ],
+  "music": [
+   "lofi beat"
+  ],
+  "motion": [
+   "like counter",
+   "notification popup"
+  ],
+  "icons": [
+   "heart",
+   "message-circle",
+   "share"
+  ]
+ },
+ {
+  "id": "comments",
+  "label": {
+   "ar": "التعليقات",
+   "fr": "Commentaires",
+   "en": "Comments and critics"
+  },
+  "aliases": [
+   "التعاليق",
+   "التعليقات",
+   "كومنطير*",
+   "الانتقاد",
+   "الحسد",
+   "commentaire*",
+   "critique*",
+   "haters",
+   "comments",
+   "critic*",
+   "hate"
+  ],
+  "literal": [
+   "reading comments phone",
+   "typing keyboard",
+   "speech bubble"
+  ],
+  "emotional": [
+   "hurt by words"
+  ],
+  "metaphor": [
+   "arrows",
+   "storm of messages"
+  ],
+  "sfx": [
+   "keyboard typing",
+   "notification"
+  ],
+  "music": [],
+  "motion": [
+   "comment bubbles"
+  ],
+  "icons": [
+   "messages",
+   "message-report"
+  ]
+ },
+ {
+  "id": "content_creation",
+  "label": {
+   "ar": "صناعة المحتوى",
+   "fr": "Création de contenu",
+   "en": "Content creation"
+  },
+  "aliases": [
+   "المحتوى",
+   "محتوى",
+   "يوتوب",
+   "اليوتوب",
+   "يوتيوب",
+   "قناه",
+   "كنصور",
+   "نصور",
+   "التصوير",
+   "مونتاج",
+   "الفيديو",
+   "youtube",
+   "chaine",
+   "contenu",
+   "montage",
+   "tournage",
+   "content",
+   "creator*",
+   "video editing",
+   "vlog*",
+   "filming",
+   "kanal"
+  ],
+  "literal": [
+   "video editing screen",
+   "camera on tripod",
+   "ring light studio"
+  ],
+  "emotional": [
+   "creative focus"
+  ],
+  "metaphor": [],
+  "sfx": [
+   "camera shutter",
+   "mouse click"
+  ],
+  "music": [
+   "lofi beat"
+  ],
+  "motion": [
+   "timeline animation",
+   "subscribe button"
+  ],
+  "icons": [
+   "video",
+   "movie",
+   "player-play"
+  ]
+ },
+ {
+  "id": "camera",
+  "label": {
+   "ar": "الكاميرا",
+   "fr": "Caméra",
+   "en": "Camera"
+  },
+  "aliases": [
+   "الكاميرا",
+   "كاميرا",
+   "camera",
+   "appareil photo",
+   "photograph*",
+   "lens",
+   "kamera"
+  ],
+  "literal": [
+   "camera lens",
+   "photographer",
+   "camera on tripod"
+  ],
+  "emotional": [],
+  "metaphor": [
+   "eye close up"
+  ],
+  "sfx": [
+   "camera shutter"
+  ],
+  "music": [],
+  "motion": [
+   "viewfinder overlay"
+  ],
+  "icons": [
+   "camera",
+   "aperture"
+  ]
+ },
+ {
+  "id": "podcast",
+  "label": {
+   "ar": "البودكاست",
+   "fr": "Podcast",
+   "en": "Podcast interview"
+  },
+  "aliases": [
+   "البودكاست",
+   "بودكاست",
+   "الميكرو",
+   "حوار",
+   "لقاء",
+   "podcast*",
+   "interview*",
+   "entretien",
+   "microphone"
+  ],
+  "literal": [
+   "podcast microphone",
+   "interview two people",
+   "recording studio"
+  ],
+  "emotional": [],
+  "metaphor": [],
+  "sfx": [
+   "room tone"
+  ],
+  "music": [
+   "podcast intro"
+  ],
+  "motion": [
+   "waveform animation"
+  ],
+  "icons": [
+   "microphone",
+   "headphones"
+  ]
+ },
+ {
+  "id": "no_money",
+  "label": {
+   "ar": "بلا فلوس",
+   "fr": "Sans argent",
+   "en": "No money"
+  },
+  "aliases": [
+   "معنديش باش نخلص",
+   "معنديش الفلوس",
+   "معنديش فلوس",
+   "ماعنديش باش",
+   "باش نخلص",
+   "بلا فلوس",
+   "مفلس",
+   "الفقر",
+   "فقير*",
+   "sans argent",
+   "pas d'argent",
+   "pas les moyens",
+   "fauche",
+   "broke",
+   "no money",
+   "can't pay",
+   "cannot pay",
+   "can't afford",
+   "poverty",
+   "ma3ndich",
+   "ma3endich",
+   "m3ndich",
+   "bla flous"
+  ],
+  "literal": [
+   "empty wallet",
+   "counting coins",
+   "unpaid bill"
+  ],
+  "emotional": [
+   "worried about bills"
+  ],
+  "metaphor": [
+   "empty pockets",
+   "empty jar"
+  ],
+  "sfx": [
+   "coins drop",
+   "sigh"
+  ],
+  "music": [
+   "sad piano"
+  ],
+  "motion": [
+   "balance dropping"
+  ],
+  "icons": [
+   "wallet",
+   "coin-off",
+   "receipt"
+  ]
+ },
+ {
+  "id": "money",
+  "label": {
+   "ar": "الفلوس",
+   "fr": "L'argent",
+   "en": "Money"
+  },
+  "aliases": [
+   "الفلوس",
+   "فلوس",
+   "المال",
+   "الدراهم",
+   "درهم",
+   "argent",
+   "fric",
+   "money",
+   "cash",
+   "dirham*",
+   "flous",
+   "lflous",
+   "dirhams"
+  ],
+  "literal": [
+   "moroccan dirham",
+   "counting money",
+   "cash wallet"
+  ],
+  "emotional": [],
+  "metaphor": [
+   "money tree",
+   "scales"
+  ],
+  "sfx": [
+   "cash register",
+   "counting money"
+  ],
+  "music": [
+   "corporate upbeat"
+  ],
+  "motion": [
+   "coins animation"
+  ],
+  "icons": [
+   "cash",
+   "coins",
+   "wallet"
+  ]
+ },
+ {
+  "id": "salary",
+  "label": {
+   "ar": "الراتب",
+   "fr": "Salaire",
+   "en": "Salary"
+  },
+  "aliases": [
+   "الصالير",
+   "صالير",
+   "الاجره",
+   "الراتب",
+   "الخلصه",
+   "salaire",
+   "paie",
+   "salary",
+   "wage*",
+   "paycheck",
+   "income",
+   "gagne",
+   "saler"
+  ],
+  "literal": [
+   "payday envelope",
+   "payslip",
+   "bank app"
+  ],
+  "emotional": [
+   "relief payday"
+  ],
+  "metaphor": [],
+  "sfx": [
+   "cash register"
+  ],
+  "music": [],
+  "motion": [],
+  "icons": [
+   "cash-banknote",
+   "businessplan"
+  ]
+ },
+ {
+  "id": "debt",
+  "label": {
+   "ar": "الديون",
+   "fr": "Dettes et factures",
+   "en": "Debt and bills"
+  },
+  "aliases": [
+   "الكريدي",
+   "كريدي",
+   "الديون",
+   "ديون",
+   "الدين",
+   "الفاكتوره",
+   "فاكتور*",
+   "dette*",
+   "credit",
+   "facture*",
+   "debt*",
+   "bill",
+   "bills",
+   "loan*",
+   "kridi",
+   "factur*"
+  ],
+  "literal": [
+   "unpaid bills",
+   "calculator paperwork",
+   "credit card"
+  ],
+  "emotional": [
+   "stress over bills"
+  ],
+  "metaphor": [
+   "ball and chain",
+   "sinking"
+  ],
+  "sfx": [
+   "calculator",
+   "paper"
+  ],
+  "music": [
+   "tense"
+  ],
+  "motion": [],
+  "icons": [
+   "receipt",
+   "credit-card",
+   "file-dollar"
+  ]
+ },
+ {
+  "id": "saving",
+  "label": {
+   "ar": "التوفير",
+   "fr": "Économiser",
+   "en": "Saving money"
+  },
+  "aliases": [
+   "نوفر",
+   "التوفير",
+   "نجمع الفلوس",
+   "توفير",
+   "economiser",
+   "epargne*",
+   "economies",
+   "saving",
+   "savings",
+   "save money",
+   "budget*",
+   "nwefer",
+   "njma3"
+  ],
+  "literal": [
+   "piggy bank",
+   "jar of coins",
+   "budget notebook"
+  ],
+  "emotional": [],
+  "metaphor": [
+   "seedling on coins"
+  ],
+  "sfx": [
+   "coin in jar"
+  ],
+  "music": [],
+  "motion": [
+   "coins stacking"
+  ],
+  "icons": [
+   "pig-money",
+   "coins",
+   "chart-line"
+  ]
+ },
+ {
+  "id": "inflation",
+  "label": {
+   "ar": "الغلاء",
+   "fr": "Hausse des prix",
+   "en": "Rising prices"
+  },
+  "aliases": [
+   "الغلا",
+   "غالي*",
+   "غلا",
+   "غلات",
+   "غلاو*",
+   "الاثمنه",
+   "الاسعار",
+   "الثمن طلع",
+   "طلع الثمن",
+   "cher",
+   "chere",
+   "prix",
+   "inflation",
+   "augmente*",
+   "vie chere",
+   "expensive",
+   "prices",
+   "costly",
+   "rising cost",
+   "ghla",
+   "lghla",
+   "ghali*"
+  ],
+  "literal": [
+   "supermarket prices",
+   "price tag",
+   "shopping receipt"
+  ],
+  "emotional": [
+   "shocked by receipt"
+  ],
+  "metaphor": [
+   "balloon rising",
+   "ladder"
+  ],
+  "sfx": [
+   "supermarket scanner",
+   "cash register"
+  ],
+  "music": [],
+  "motion": [
+   "chart going up"
+  ],
+  "icons": [
+   "trending-up",
+   "receipt",
+   "shopping-cart"
+  ]
+ },
+ {
+  "id": "property_price",
+  "label": {
+   "ar": "غلاء السكن",
+   "fr": "Immobilier trop cher",
+   "en": "Expensive housing"
+  },
+  "aliases": [
+   "غلات علينا الديور",
+   "الديور غاليين",
+   "غلات الديور",
+   "ثمن الديور",
+   "الديور غلات",
+   "الديور غلا*",
+   "ghlat dyour",
+   "ghlaw dyour",
+   "immobilier cher",
+   "prix de l'immobilier",
+   "housing crisis",
+   "house prices",
+   "housing prices"
+  ],
+  "literal": [
+   "apartment buildings",
+   "for sale sign",
+   "house keys price"
+  ],
+  "emotional": [
+   "couple worried paperwork"
+  ],
+  "metaphor": [
+   "house on a high ladder",
+   "house out of reach"
+  ],
+  "sfx": [],
+  "music": [
+   "tense minimal"
+  ],
+  "motion": [
+   "house price chart"
+  ],
+  "icons": [
+   "home-dollar",
+   "building",
+   "trending-up"
+  ]
+ },
+ {
+  "id": "house_buying",
+  "label": {
+   "ar": "شراء سكن",
+   "fr": "Achat immobilier",
+   "en": "Buying a home"
+  },
+  "aliases": [
+   "الديور",
+   "ديور",
+   "شقه",
+   "الشقه",
+   "العقار",
+   "عقار",
+   "السكن",
+   "برطمه",
+   "البرطمه",
+   "نشري دار",
+   "appartement",
+   "immobilier",
+   "acheter une maison",
+   "logement",
+   "villa",
+   "apartment",
+   "real estate",
+   "property",
+   "buying a house",
+   "house keys",
+   "dyour",
+   "chri dar",
+   "berrtma"
+  ],
+  "literal": [
+   "apartment building",
+   "house keys",
+   "empty apartment"
+  ],
+  "emotional": [
+   "couple new home"
+  ],
+  "metaphor": [
+   "key",
+   "foundation"
+  ],
+  "sfx": [
+   "keys jingle",
+   "door opening"
+  ],
+  "music": [],
+  "motion": [
+   "house building isometric"
+  ],
+  "icons": [
+   "home",
+   "key",
+   "building"
+  ]
+ },
+ {
+  "id": "construction",
+  "label": {
+   "ar": "البناء",
+   "fr": "Construction",
+   "en": "Construction"
+  },
+  "aliases": [
+   "البناء",
+   "كنبني",
+   "نبني",
+   "الورش",
+   "chantier",
+   "construire",
+   "construction",
+   "building site",
+   "build a house",
+   "bni"
+  ],
+  "literal": [
+   "construction site",
+   "crane",
+   "bricks"
+  ],
+  "emotional": [],
+  "metaphor": [
+   "laying bricks"
+  ],
+  "sfx": [
+   "construction site",
+   "hammer"
+  ],
+  "music": [],
+  "motion": [
+   "blocks stacking"
+  ],
+  "icons": [
+   "crane",
+   "wall",
+   "helmet"
+  ]
+ },
+ {
+  "id": "rent",
+  "label": {
+   "ar": "الكراء",
+   "fr": "Loyer",
+   "en": "Rent"
+  },
+  "aliases": [
+   "الكرا",
+   "كرا",
+   "كاري*",
+   "مول الدار",
+   "loyer",
+   "louer",
+   "locataire",
+   "rent",
+   "landlord",
+   "tenant",
+   "lkra",
+   "kra"
+  ],
+  "literal": [
+   "apartment door",
+   "rental contract",
+   "house keys"
+  ],
+  "emotional": [
+   "stress over rent"
+  ],
+  "metaphor": [],
+  "sfx": [
+   "door knock",
+   "keys"
+  ],
+  "music": [],
+  "motion": [],
+  "icons": [
+   "home-dollar",
+   "contract",
+   "key"
+  ]
+ },
+ {
+  "id": "study",
+  "label": {
+   "ar": "الدراسة",
+   "fr": "Études",
+   "en": "Studying"
+  },
+  "aliases": [
+   "كنقرا",
+   "نقرا",
+   "القرايه",
+   "قرايه",
+   "الدراسه",
+   "etudier",
+   "etudes",
+   "revision*",
+   "study*",
+   "learn*",
+   "student*",
+   "n9ra",
+   "kan9ra",
+   "l9raya",
+   "9raya"
+  ],
+  "literal": [
+   "student studying",
+   "library",
+   "notebook writing"
+  ],
+  "emotional": [
+   "focused"
+  ],
+  "metaphor": [
+   "climbing books"
+  ],
+  "sfx": [
+   "page turn",
+   "pencil writing"
+  ],
+  "music": [
+   "lofi study"
+  ],
+  "motion": [],
+  "icons": [
+   "book",
+   "school",
+   "pencil"
+  ]
+ },
+ {
+  "id": "exam",
+  "label": {
+   "ar": "الامتحان",
+   "fr": "Examen",
+   "en": "Exam"
+  },
+  "aliases": [
+   "الامتحان",
+   "امتحان",
+   "الباك",
+   "باك",
+   "examen*",
+   "bac",
+   "concours",
+   "exam*",
+   "test paper",
+   "lbac",
+   "imti7an"
+  ],
+  "literal": [
+   "exam hall",
+   "exam paper",
+   "clock classroom"
+  ],
+  "emotional": [
+   "exam stress"
+  ],
+  "metaphor": [],
+  "sfx": [
+   "pencil writing",
+   "clock ticking"
+  ],
+  "music": [
+   "tense minimal"
+  ],
+  "motion": [],
+  "icons": [
+   "file-certificate",
+   "clock",
+   "pencil"
+  ]
+ },
+ {
+  "id": "school",
+  "label": {
+   "ar": "المدرسة",
+   "fr": "L'école",
+   "en": "School"
+  },
+  "aliases": [
+   "المدرسه",
+   "مدرسه",
+   "الليسي",
+   "الاستاذ*",
+   "ecole",
+   "classe",
+   "professeur",
+   "school",
+   "classroom",
+   "teacher*",
+   "madrasa",
+   "lycee"
+  ],
+  "literal": [
+   "classroom",
+   "school children",
+   "blackboard"
+  ],
+  "emotional": [],
+  "metaphor": [],
+  "sfx": [
+   "school bell",
+   "children playing"
+  ],
+  "music": [
+   "playful"
+  ],
+  "motion": [],
+  "icons": [
+   "school",
+   "backpack",
+   "chalkboard"
+  ]
+ },
+ {
+  "id": "book",
+  "label": {
+   "ar": "الكتاب",
+   "fr": "Les livres",
+   "en": "Books"
+  },
+  "aliases": [
+   "الكتاب",
+   "كتاب",
+   "الكتب",
+   "كتب",
+   "القراءه",
+   "livre*",
+   "lecture",
+   "book",
+   "books",
+   "reading",
+   "ktab",
+   "ktob"
+  ],
+  "literal": [
+   "open book",
+   "library shelves",
+   "reading book"
+  ],
+  "emotional": [],
+  "metaphor": [
+   "open door in a book"
+  ],
+  "sfx": [
+   "page turn"
+  ],
+  "music": [
+   "soft piano"
+  ],
+  "motion": [
+   "book opening"
+  ],
+  "icons": [
+   "book",
+   "books"
+  ]
+ },
+ {
+  "id": "time_waste",
+  "label": {
+   "ar": "ضياع الوقت",
+   "fr": "Temps perdu",
+   "en": "Wasted time"
+  },
+  "aliases": [
+   "ضياع الوقت",
+   "طار ليا الوقت",
+   "طار الوقت",
+   "ضاع الوقت",
+   "كنضيع الوقت",
+   "الوقت كيطير",
+   "الوقت كيدوز",
+   "temps perdu",
+   "perdre du temps",
+   "perte de temps",
+   "temps passe vite",
+   "time flies",
+   "wasting time",
+   "wasted time",
+   "waste of time",
+   "lost time",
+   "tar lwe9t",
+   "tar lia lwe9t",
+   "lwe9t tar",
+   "kandi3 lwe9t",
+   "time passes"
+  ],
+  "literal": [
+   "hourglass",
+   "calendar pages",
+   "city timelapse"
+  ],
+  "emotional": [
+   "regret",
+   "staring at clock"
+  ],
+  "metaphor": [
+   "sand through fingers",
+   "candle burning"
+  ],
+  "sfx": [
+   "clock ticking",
+   "page flip"
+  ],
+  "music": [
+   "minimal ticking"
+  ],
+  "motion": [
+   "clock spinning",
+   "calendar flip"
+  ],
+  "icons": [
+   "hourglass",
+   "clock",
+   "calendar-time"
+  ]
+ },
+ {
+  "id": "deadline",
+  "label": {
+   "ar": "ضيق الوقت",
+   "fr": "Délai serré",
+   "en": "Deadline"
+  },
+  "aliases": [
+   "الوقت قليل",
+   "مابقاش الوقت",
+   "ما بقاش الوقت",
+   "تعطلت",
+   "مزروب*",
+   "الاجل",
+   "manque de temps",
+   "en retard",
+   "delai*",
+   "urgent",
+   "presse",
+   "deadline*",
+   "running late",
+   "hurry",
+   "rush",
+   "late",
+   "mab9ach lwe9t",
+   "mzrob*",
+   "t3ettelt",
+   "mazroub*"
+  ],
+  "literal": [
+   "stopwatch",
+   "person running late",
+   "clock close up"
+  ],
+  "emotional": [
+   "stressed at work"
+  ],
+  "metaphor": [
+   "burning fuse"
+  ],
+  "sfx": [
+   "clock ticking",
+   "footsteps running"
+  ],
+  "music": [
+   "tense ticking"
+  ],
+  "motion": [
+   "countdown timer"
+  ],
+  "icons": [
+   "alarm",
+   "clock-exclamation",
+   "run"
+  ]
+ },
+ {
+  "id": "time",
+  "label": {
+   "ar": "الوقت",
+   "fr": "Le temps",
+   "en": "Time"
+  },
+  "aliases": [
+   "الوقت",
+   "وقت",
+   "الساعه",
+   "الزمان",
+   "temps",
+   "heure",
+   "montre",
+   "time",
+   "clock",
+   "hour*",
+   "lwe9t",
+   "we9t",
+   "lwa9t"
+  ],
+  "literal": [
+   "clock",
+   "wristwatch",
+   "city timelapse"
+  ],
+  "emotional": [],
+  "metaphor": [
+   "hourglass",
+   "shadow moving"
+  ],
+  "sfx": [
+   "clock ticking"
+  ],
+  "music": [
+   "minimal ticking"
+  ],
+  "motion": [
+   "clock hands"
+  ],
+  "icons": [
+   "clock",
+   "hourglass"
+  ]
+ },
+ {
+  "id": "waiting",
+  "label": {
+   "ar": "الانتظار",
+   "fr": "L'attente",
+   "en": "Waiting"
+  },
+  "aliases": [
+   "كنتسنا",
+   "نتسنا",
+   "تسنيت",
+   "الانتظار",
+   "attendre",
+   "attente",
+   "j'attends",
+   "waiting",
+   "wait",
+   "kantsena",
+   "ntsena"
+  ],
+  "literal": [
+   "waiting room",
+   "person waiting bus stop",
+   "looking at watch"
+  ],
+  "emotional": [
+   "impatience"
+  ],
+  "metaphor": [
+   "empty bench"
+  ],
+  "sfx": [
+   "clock ticking",
+   "room tone"
+  ],
+  "music": [
+   "slow ambient"
+  ],
+  "motion": [
+   "loading animation"
+  ],
+  "icons": [
+   "hourglass-empty",
+   "armchair"
+  ]
+ },
+ {
+  "id": "memories",
+  "label": {
+   "ar": "الذكريات",
+   "fr": "Souvenirs",
+   "en": "Memories"
+  },
+  "aliases": [
+   "الذكريات",
+   "ذكريات",
+   "زمان",
+   "كنتفكر",
+   "الطفوله",
+   "souvenir*",
+   "enfance",
+   "nostalgi*",
+   "memor*",
+   "childhood",
+   "remember",
+   "dikrayat"
+  ],
+  "literal": [
+   "old photographs",
+   "photo album",
+   "childhood toys"
+  ],
+  "emotional": [
+   "nostalgia"
+  ],
+  "metaphor": [
+   "faded photo"
+  ],
+  "sfx": [
+   "film projector"
+  ],
+  "music": [
+   "nostalgic piano"
+  ],
+  "motion": [
+   "film burn overlay"
+  ],
+  "icons": [
+   "photo",
+   "polaroid"
+  ]
+ },
+ {
+  "id": "business_start",
+  "label": {
+   "ar": "إطلاق مشروع",
+   "fr": "Lancer un business",
+   "en": "Starting a business"
+  },
+  "aliases": [
+   "مشروع*",
+   "المشروع",
+   "البزنس",
+   "بيزنس",
+   "شركه",
+   "الشركه",
+   "المقاوله",
+   "entreprise",
+   "entrepreneur*",
+   "lancer",
+   "startup",
+   "business",
+   "company",
+   "founder",
+   "open a shop",
+   "open a small",
+   "open a",
+   "mechrou3",
+   "machrou3",
+   "lbusiness",
+   "charika"
+  ],
+  "literal": [
+   "opening a shop",
+   "laptop planning",
+   "small business owner"
+  ],
+  "emotional": [
+   "proud owner"
+  ],
+  "metaphor": [
+   "seedling growing",
+   "rocket launch"
+  ],
+  "sfx": [
+   "shop bell",
+   "typing"
+  ],
+  "music": [
+   "corporate upbeat"
+  ],
+  "motion": [
+   "rocket launch"
+  ],
+  "icons": [
+   "rocket",
+   "building-store",
+   "briefcase"
+  ]
+ },
+ {
+  "id": "meeting",
+  "label": {
+   "ar": "الاجتماع",
+   "fr": "Réunion",
+   "en": "Meeting"
+  },
+  "aliases": [
+   "الاجتماع",
+   "اجتماع",
+   "reunion",
+   "meeting*",
+   "conference",
+   "ijtima3"
+  ],
+  "literal": [
+   "business meeting",
+   "video call",
+   "whiteboard"
+  ],
+  "emotional": [],
+  "metaphor": [
+   "round table"
+  ],
+  "sfx": [
+   "office ambience"
+  ],
+  "music": [
+   "corporate"
+  ],
+  "motion": [],
+  "icons": [
+   "users-group",
+   "presentation"
+  ]
+ },
+ {
+  "id": "office",
+  "label": {
+   "ar": "العمل",
+   "fr": "Le travail",
+   "en": "Work"
+  },
+  "aliases": [
+   "الخدمه",
+   "خدمه",
+   "خدام*",
+   "نخدم",
+   "العمل",
+   "المكتب",
+   "travail*",
+   "bureau",
+   "boulot",
+   "work",
+   "working",
+   "office",
+   "job",
+   "lkhedma",
+   "khedma",
+   "khdam*"
+  ],
+  "literal": [
+   "office work",
+   "typing on laptop",
+   "commuting to work"
+  ],
+  "emotional": [],
+  "metaphor": [
+   "gears"
+  ],
+  "sfx": [
+   "keyboard typing",
+   "office ambience"
+  ],
+  "music": [
+   "corporate"
+  ],
+  "motion": [],
+  "icons": [
+   "briefcase",
+   "device-laptop"
+  ]
+ },
+ {
+  "id": "job_search",
+  "label": {
+   "ar": "البحث عن عمل",
+   "fr": "Recherche d'emploi",
+   "en": "Job search"
+  },
+  "aliases": [
+   "البطاله",
+   "كنقلب على خدمه",
+   "بلا خدمه",
+   "شوماج",
+   "chomage",
+   "chercher un emploi",
+   "recherche d'emploi",
+   "cv",
+   "unemploy*",
+   "job interview",
+   "looking for a job",
+   "quit her job",
+   "quit his job",
+   "quit my job",
+   "resign*",
+   "fired",
+   "lbitala",
+   "chomeur"
+  ],
+  "literal": [
+   "job interview",
+   "resume paper",
+   "newspaper job ads"
+  ],
+  "emotional": [
+   "hopeless candidate"
+  ],
+  "metaphor": [
+   "closed doors",
+   "ladder"
+  ],
+  "sfx": [
+   "door knock"
+  ],
+  "music": [],
+  "motion": [],
+  "icons": [
+   "file-cv",
+   "user-search",
+   "briefcase"
+  ]
+ },
+ {
+  "id": "success",
+  "label": {
+   "ar": "النجاح",
+   "fr": "Réussite",
+   "en": "Success"
+  },
+  "aliases": [
+   "نجح*",
+   "النجاح",
+   "ربح*",
+   "وصلت للهدف",
+   "reussi*",
+   "succes",
+   "gagner",
+   "victoire",
+   "success*",
+   "win",
+   "won",
+   "victory",
+   "achieve*",
+   "nje7*",
+   "naj7*",
+   "rbe7*"
+  ],
+  "literal": [
+   "celebration",
+   "trophy",
+   "raised arms sunset"
+  ],
+  "emotional": [
+   "pure joy"
+  ],
+  "metaphor": [
+   "reaching the summit",
+   "finish line"
+  ],
+  "sfx": [
+   "applause",
+   "crowd cheer"
+  ],
+  "music": [
+   "triumphant"
+  ],
+  "motion": [
+   "confetti burst"
+  ],
+  "icons": [
+   "trophy",
+   "confetti",
+   "medal"
+  ]
+ },
+ {
+  "id": "failure",
+  "label": {
+   "ar": "الفشل",
+   "fr": "Échec",
+   "en": "Failure"
+  },
+  "aliases": [
+   "فشل*",
+   "الفشل",
+   "خسر*",
+   "ماصدقاتش",
+   "سقطت",
+   "echec",
+   "echoue*",
+   "perdu",
+   "raté",
+   "fail*",
+   "failure",
+   "lost",
+   "lose",
+   "crashed",
+   "collapse*",
+   "khser*",
+   "fchel*"
+  ],
+  "literal": [
+   "head in hands",
+   "crumpled paper",
+   "closed shop"
+  ],
+  "emotional": [
+   "disappointment"
+  ],
+  "metaphor": [
+   "domino falling",
+   "broken glass"
+  ],
+  "sfx": [
+   "glass break",
+   "paper crumple"
+  ],
+  "music": [
+   "sad piano"
+  ],
+  "motion": [
+   "error screen"
+  ],
+  "icons": [
+   "trending-down",
+   "mood-sad",
+   "x"
+  ]
+ },
+ {
+  "id": "growth",
+  "label": {
+   "ar": "النمو",
+   "fr": "Croissance",
+   "en": "Growth"
+  },
+  "aliases": [
+   "كيكبر",
+   "النمو",
+   "تطور*",
+   "التطور",
+   "زاد*",
+   "croissance",
+   "progres*",
+   "grandir",
+   "growth",
+   "grow*",
+   "progress",
+   "improve*",
+   "scale"
+  ],
+  "literal": [
+   "chart going up",
+   "plant growing",
+   "climbing stairs"
+  ],
+  "emotional": [],
+  "metaphor": [
+   "seedling to tree"
+  ],
+  "sfx": [
+   "riser"
+  ],
+  "music": [
+   "uplifting corporate"
+  ],
+  "motion": [
+   "bar chart growing"
+  ],
+  "icons": [
+   "chart-line",
+   "trending-up",
+   "plant"
+  ]
+ },
+ {
+  "id": "handshake",
+  "label": {
+   "ar": "الاتفاق",
+   "fr": "Accord",
+   "en": "Agreement"
+  },
+  "aliases": [
+   "اتفاق",
+   "الاتفاق",
+   "تافقنا",
+   "كونطرا",
+   "العقد",
+   "contrat",
+   "accord",
+   "signe",
+   "signer",
+   "partenariat",
+   "contract",
+   "agreement",
+   "deal",
+   "signed",
+   "partnership",
+   "kontra"
+  ],
+  "literal": [
+   "handshake",
+   "signing contract",
+   "business partners"
+  ],
+  "emotional": [
+   "trust"
+  ],
+  "metaphor": [
+   "puzzle pieces"
+  ],
+  "sfx": [
+   "pen signing"
+  ],
+  "music": [
+   "corporate"
+  ],
+  "motion": [],
+  "icons": [
+   "heart-handshake",
+   "contract",
+   "signature"
+  ]
+ },
+ {
+  "id": "customers",
+  "label": {
+   "ar": "الزبائن",
+   "fr": "Clients",
+   "en": "Customers"
+  },
+  "aliases": [
+   "الكليان*",
+   "كليان*",
+   "الزبناء",
+   "الزبون",
+   "client*",
+   "clientele",
+   "customer*",
+   "buyers",
+   "lkliyan"
+  ],
+  "literal": [
+   "customer in shop",
+   "cashier",
+   "customer service"
+  ],
+  "emotional": [
+   "happy customer"
+  ],
+  "metaphor": [
+   "magnet"
+  ],
+  "sfx": [
+   "shop ambience"
+  ],
+  "music": [],
+  "motion": [],
+  "icons": [
+   "users",
+   "shopping-bag",
+   "cash-register"
+  ]
+ },
+ {
+  "id": "ecommerce",
+  "label": {
+   "ar": "التجارة الإلكترونية",
+   "fr": "E-commerce",
+   "en": "Online shopping"
+  },
+  "aliases": [
+   "الطلبيه",
+   "التجاره الالكترونيه",
+   "ليفريزون",
+   "الكوموند",
+   "e-commerce",
+   "ecommerce",
+   "commande*",
+   "livraison",
+   "online shopping",
+   "online store",
+   "dropshipping",
+   "delivery",
+   "order",
+   "package",
+   "livrizon"
+  ],
+  "literal": [
+   "online shopping laptop",
+   "delivery package",
+   "warehouse"
+  ],
+  "emotional": [
+   "unboxing"
+  ],
+  "metaphor": [],
+  "sfx": [
+   "box opening",
+   "doorbell"
+  ],
+  "music": [],
+  "motion": [
+   "cart animation"
+  ],
+  "icons": [
+   "shopping-cart",
+   "package",
+   "truck-delivery"
+  ]
+ },
+ {
+  "id": "shopping",
+  "label": {
+   "ar": "التسوق",
+   "fr": "Shopping",
+   "en": "Shopping"
+  },
+  "aliases": [
+   "نشري",
+   "كنشري",
+   "شريت",
+   "التسوق",
+   "acheter",
+   "achats",
+   "courses",
+   "supermarche",
+   "shopping",
+   "buy*",
+   "grocer*",
+   "supermarket",
+   "chrit",
+   "nechri"
+  ],
+  "literal": [
+   "supermarket aisle",
+   "shopping bags",
+   "market stall"
+  ],
+  "emotional": [],
+  "metaphor": [],
+  "sfx": [
+   "shopping cart",
+   "supermarket"
+  ],
+  "music": [],
+  "motion": [],
+  "icons": [
+   "shopping-cart",
+   "basket"
+  ]
+ },
+ {
+  "id": "sadness",
+  "label": {
+   "ar": "الحزن",
+   "fr": "Tristesse",
+   "en": "Sadness"
+  },
+  "aliases": [
+   "حزين*",
+   "الحزن",
+   "بكيت",
+   "كنبكي",
+   "بكا",
+   "مقلق*",
+   "triste*",
+   "pleur*",
+   "chagrin",
+   "sad*",
+   "cry*",
+   "tears",
+   "grief",
+   "7zin*",
+   "bkit"
+  ],
+  "literal": [
+   "person alone window",
+   "tears close up",
+   "empty street"
+  ],
+  "emotional": [
+   "grief"
+  ],
+  "metaphor": [
+   "wilted flower",
+   "rain on glass"
+  ],
+  "sfx": [
+   "crying",
+   "rain"
+  ],
+  "music": [
+   "sad piano"
+  ],
+  "motion": [],
+  "icons": [
+   "mood-sad",
+   "mood-cry"
+  ]
+ },
+ {
+  "id": "happiness",
+  "label": {
+   "ar": "الفرح",
+   "fr": "Joie",
+   "en": "Happiness"
+  },
+  "aliases": [
+   "فرحان*",
+   "الفرح",
+   "فرحت",
+   "السعاده",
+   "سعيد*",
+   "heureu*",
+   "joie",
+   "bonheur",
+   "content",
+   "contente",
+   "happy",
+   "happiness",
+   "joy",
+   "fer7an*",
+   "ferhan*",
+   "fr7t"
+  ],
+  "literal": [
+   "friends laughing",
+   "family smiling",
+   "jumping for joy"
+  ],
+  "emotional": [
+   "pure joy"
+  ],
+  "metaphor": [
+   "sunlight",
+   "balloons"
+  ],
+  "sfx": [
+   "laughter",
+   "children laughing"
+  ],
+  "music": [
+   "happy ukulele"
+  ],
+  "motion": [
+   "confetti"
+  ],
+  "icons": [
+   "mood-happy",
+   "confetti"
+  ]
+ },
+ {
+  "id": "anger",
+  "label": {
+   "ar": "الغضب",
+   "fr": "Colère",
+   "en": "Anger"
+  },
+  "aliases": [
+   "معصب*",
+   "الغضب",
+   "غضبان",
+   "عصبني",
+   "colere",
+   "enerve*",
+   "furieu*",
+   "angry",
+   "anger",
+   "furious",
+   "rage",
+   "m3esseb*",
+   "m3asseb*"
+  ],
+  "literal": [
+   "angry person",
+   "clenched fist",
+   "argument"
+  ],
+  "emotional": [
+   "rage"
+  ],
+  "metaphor": [
+   "fire",
+   "boiling water"
+  ],
+  "sfx": [
+   "door slam",
+   "shout"
+  ],
+  "music": [
+   "aggressive drums"
+  ],
+  "motion": [],
+  "icons": [
+   "mood-angry",
+   "flame"
+  ]
+ },
+ {
+  "id": "fear",
+  "label": {
+   "ar": "الخوف",
+   "fr": "La peur",
+   "en": "Fear"
+  },
+  "aliases": [
+   "الخوف",
+   "خايف*",
+   "خفت",
+   "خوف",
+   "peur",
+   "angoisse",
+   "effray*",
+   "afraid",
+   "fear*",
+   "scared",
+   "scary",
+   "khayf*",
+   "khouf",
+   "khft"
+  ],
+  "literal": [
+   "dark corridor",
+   "scared eyes",
+   "shadow"
+  ],
+  "emotional": [
+   "anxiety"
+  ],
+  "metaphor": [
+   "shadow growing"
+  ],
+  "sfx": [
+   "heartbeat",
+   "suspense hit"
+  ],
+  "music": [
+   "horror drone"
+  ],
+  "motion": [],
+  "icons": [
+   "ghost",
+   "alert-triangle"
+  ]
+ },
+ {
+  "id": "loneliness",
+  "label": {
+   "ar": "الوحدة",
+   "fr": "Solitude",
+   "en": "Loneliness"
+  },
+  "aliases": [
+   "بوحدي",
+   "وحدي",
+   "الوحده",
+   "وحيد*",
+   "solitude",
+   "seul",
+   "seule",
+   "lonely",
+   "loneliness",
+   "alone",
+   "bou7di",
+   "bo7di",
+   "bouhdi"
+  ],
+  "literal": [
+   "person alone bench",
+   "single figure street",
+   "empty room"
+  ],
+  "emotional": [
+   "loneliness"
+  ],
+  "metaphor": [
+   "single tree",
+   "empty chair"
+  ],
+  "sfx": [
+   "wind",
+   "room tone"
+  ],
+  "music": [
+   "lonely piano"
+  ],
+  "motion": [],
+  "icons": [
+   "user",
+   "armchair",
+   "cloud"
+  ]
+ },
+ {
+  "id": "love",
+  "label": {
+   "ar": "الحب",
+   "fr": "L'amour",
+   "en": "Love"
+  },
+  "aliases": [
+   "الحب",
+   "كنبغيك",
+   "حبيب*",
+   "عشق",
+   "amour",
+   "aime",
+   "amoureu*",
+   "love",
+   "romance",
+   "couple",
+   "l7ob",
+   "hob",
+   "7oub"
+  ],
+  "literal": [
+   "couple holding hands",
+   "heart shape",
+   "love letter"
+  ],
+  "emotional": [
+   "tenderness"
+  ],
+  "metaphor": [
+   "two paths joining"
+  ],
+  "sfx": [
+   "heartbeat"
+  ],
+  "music": [
+   "romantic strings"
+  ],
+  "motion": [
+   "heart pulse"
+  ],
+  "icons": [
+   "heart",
+   "hearts"
+  ]
+ },
+ {
+  "id": "family",
+  "label": {
+   "ar": "العائلة",
+   "fr": "La famille",
+   "en": "Family"
+  },
+  "aliases": [
+   "العائله",
+   "عائله",
+   "الوالدين",
+   "ماما",
+   "بابا",
+   "يما",
+   "الواليد",
+   "خوتي",
+   "خويا",
+   "جدتي",
+   "حنا",
+   "famille",
+   "parents",
+   "mere",
+   "pere",
+   "frere*",
+   "soeur*",
+   "grand-mere",
+   "grand-pere",
+   "family",
+   "mother",
+   "father",
+   "brother*",
+   "sister*",
+   "grandmother",
+   "grandfather",
+   "l3a2ila",
+   "3a2ila",
+   "lwalidin",
+   "walidin",
+   "mama",
+   "khoya"
+  ],
+  "literal": [
+   "family dinner",
+   "parents and child",
+   "grandmother"
+  ],
+  "emotional": [
+   "family warmth"
+  ],
+  "metaphor": [
+   "tree roots"
+  ],
+  "sfx": [
+   "family chatter"
+  ],
+  "music": [
+   "warm acoustic"
+  ],
+  "motion": [
+   "family tree"
+  ],
+  "icons": [
+   "users",
+   "home-heart"
+  ]
+ },
+ {
+  "id": "kids",
+  "label": {
+   "ar": "الأطفال",
+   "fr": "Enfants",
+   "en": "Children"
+  },
+  "aliases": [
+   "الدراري",
+   "ولدي",
+   "بنتي",
+   "ولادي",
+   "الاطفال",
+   "طفل",
+   "drari",
+   "enfant*",
+   "bebe",
+   "fils",
+   "fille",
+   "kid",
+   "kids",
+   "child",
+   "children",
+   "baby",
+   "son",
+   "daughter",
+   "wldi",
+   "wlidi",
+   "bnti"
+  ],
+  "literal": [
+   "children playing",
+   "child drawing",
+   "baby hands"
+  ],
+  "emotional": [
+   "innocence"
+  ],
+  "metaphor": [
+   "paper boat"
+  ],
+  "sfx": [
+   "children playing",
+   "children laughing"
+  ],
+  "music": [
+   "playful"
+  ],
+  "motion": [],
+  "icons": [
+   "baby-carriage",
+   "horse-toy",
+   "balloon"
+  ]
+ },
+ {
+  "id": "friends",
+  "label": {
+   "ar": "الأصدقاء",
+   "fr": "Amis",
+   "en": "Friends"
+  },
+  "aliases": [
+   "صحابي",
+   "صاحبي",
+   "الاصدقاء",
+   "صديق*",
+   "amis",
+   "ami",
+   "copain*",
+   "friend*",
+   "s7abi",
+   "sa7bi",
+   "sahbi"
+  ],
+  "literal": [
+   "friends laughing",
+   "friends cafe",
+   "group walking"
+  ],
+  "emotional": [
+   "belonging"
+  ],
+  "metaphor": [],
+  "sfx": [
+   "cafe ambience"
+  ],
+  "music": [
+   "happy indie"
+  ],
+  "motion": [],
+  "icons": [
+   "users-group",
+   "friends"
+  ]
+ },
+ {
+  "id": "conflict",
+  "label": {
+   "ar": "الخلاف",
+   "fr": "Conflit",
+   "en": "Conflict"
+  },
+  "aliases": [
+   "تخاصم*",
+   "الخصام",
+   "مشكل مع",
+   "الصداع",
+   "dispute*",
+   "conflit",
+   "divorce",
+   "argu*",
+   "conflict",
+   "fight*",
+   "haven't spoken",
+   "not speaking",
+   "silence between",
+   "tkhasem*"
+  ],
+  "literal": [
+   "couple arguing",
+   "back to back",
+   "broken phone call"
+  ],
+  "emotional": [
+   "resentment"
+  ],
+  "metaphor": [
+   "cracked wall",
+   "broken bridge"
+  ],
+  "sfx": [
+   "door slam",
+   "argument"
+  ],
+  "music": [
+   "tense strings"
+  ],
+  "motion": [],
+  "icons": [
+   "heart-broken",
+   "swords"
+  ]
+ },
+ {
+  "id": "idea",
+  "label": {
+   "ar": "فكرة",
+   "fr": "Une idée",
+   "en": "An idea"
+  },
+  "aliases": [
+   "فكره",
+   "الفكره",
+   "افكار",
+   "idee*",
+   "idea*",
+   "inspiration",
+   "creativ*",
+   "fikra"
+  ],
+  "literal": [
+   "light bulb",
+   "sketching notebook",
+   "sticky notes"
+  ],
+  "emotional": [
+   "eureka"
+  ],
+  "metaphor": [
+   "light bulb",
+   "spark"
+  ],
+  "sfx": [
+   "ding",
+   "pencil writing"
+  ],
+  "music": [
+   "inspiring"
+  ],
+  "motion": [
+   "light bulb on"
+  ],
+  "icons": [
+   "bulb",
+   "pencil"
+  ]
+ },
+ {
+  "id": "question",
+  "label": {
+   "ar": "سؤال",
+   "fr": "Une question",
+   "en": "A question"
+  },
+  "aliases": [
+   "علاش",
+   "واش",
+   "كيفاش",
+   "السؤال",
+   "سؤال",
+   "pourquoi",
+   "comment",
+   "question*",
+   "why",
+   "how",
+   "what if",
+   "3lach",
+   "kifach",
+   "wach"
+  ],
+  "literal": [
+   "thinking person",
+   "question mark",
+   "searching laptop"
+  ],
+  "emotional": [
+   "confusion"
+  ],
+  "metaphor": [
+   "maze",
+   "fog"
+  ],
+  "sfx": [
+   "ding"
+  ],
+  "music": [
+   "curious pizzicato"
+  ],
+  "motion": [
+   "question marks"
+  ],
+  "icons": [
+   "question-mark",
+   "help-circle",
+   "search"
+  ]
+ },
+ {
+  "id": "decision",
+  "label": {
+   "ar": "القرار",
+   "fr": "La décision",
+   "en": "Decision"
+  },
+  "aliases": [
+   "القرار",
+   "قررت",
+   "نختار",
+   "تختار",
+   "الاختيار",
+   "decision",
+   "choisir",
+   "choix",
+   "decid*",
+   "decision",
+   "choose",
+   "choice",
+   "qrar",
+   "9errert",
+   "9rar"
+  ],
+  "literal": [
+   "crossroads",
+   "person thinking",
+   "two doors"
+  ],
+  "emotional": [
+   "hesitation"
+  ],
+  "metaphor": [
+   "crossroads",
+   "chess move"
+  ],
+  "sfx": [
+   "suspense hit"
+  ],
+  "music": [
+   "tense minimal"
+  ],
+  "motion": [
+   "fork in path"
+  ],
+  "icons": [
+   "arrows-split",
+   "directions",
+   "chess"
+  ]
+ },
+ {
+  "id": "warning",
+  "label": {
+   "ar": "تحذير",
+   "fr": "Attention",
+   "en": "Warning"
+  },
+  "aliases": [
+   "حضي*",
+   "عنداك",
+   "رد بالك",
+   "خطر",
+   "النصب",
+   "نصاب*",
+   "attention",
+   "danger*",
+   "arnaque*",
+   "warning",
+   "danger*",
+   "scam*",
+   "beware",
+   "fraud",
+   "3ndak",
+   "red balk"
+  ],
+  "literal": [
+   "warning sign",
+   "red light",
+   "phone scam"
+  ],
+  "emotional": [
+   "alarm"
+  ],
+  "metaphor": [
+   "red flag",
+   "trap"
+  ],
+  "sfx": [
+   "alarm",
+   "suspense hit"
+  ],
+  "music": [
+   "suspense"
+  ],
+  "motion": [
+   "warning popup"
+  ],
+  "icons": [
+   "alert-triangle",
+   "shield-exclamation"
+  ]
+ },
+ {
+  "id": "secret",
+  "label": {
+   "ar": "السر",
+   "fr": "Le secret",
+   "en": "Secret"
+  },
+  "aliases": [
+   "السر",
+   "سر",
+   "اسرار",
+   "الحقيقه",
+   "secret*",
+   "mystere",
+   "verite",
+   "hidden",
+   "mystery",
+   "truth",
+   "sser",
+   "serr"
+  ],
+  "literal": [
+   "keyhole",
+   "closed envelope",
+   "whispering"
+  ],
+  "emotional": [
+   "suspicion"
+  ],
+  "metaphor": [
+   "iceberg",
+   "curtain"
+  ],
+  "sfx": [
+   "whoosh",
+   "whisper"
+  ],
+  "music": [
+   "mystery"
+  ],
+  "motion": [
+   "reveal curtain"
+  ],
+  "icons": [
+   "lock",
+   "eye-off",
+   "key"
+  ]
+ },
+ {
+  "id": "technology",
+  "label": {
+   "ar": "التكنولوجيا",
+   "fr": "Technologie",
+   "en": "Technology"
+  },
+  "aliases": [
+   "التكنولوجيا",
+   "تكنولوجيا",
+   "technologie*",
+   "numerique",
+   "technology",
+   "tech",
+   "digital",
+   "robot*",
+   "innovation",
+   "application",
+   "app"
+  ],
+  "literal": [
+   "circuit board",
+   "server room",
+   "robot hand"
+  ],
+  "emotional": [],
+  "metaphor": [
+   "network of light"
+  ],
+  "sfx": [
+   "digital beeps"
+  ],
+  "music": [
+   "electronic"
+  ],
+  "motion": [
+   "network nodes",
+   "hud interface"
+  ],
+  "icons": [
+   "cpu",
+   "robot",
+   "circuit-switch-open"
+  ]
+ },
+ {
+  "id": "ai",
+  "label": {
+   "ar": "الذكاء الاصطناعي",
+   "fr": "Intelligence artificielle",
+   "en": "Artificial intelligence"
+  },
+  "aliases": [
+   "الذكاء الاصطناعي",
+   "ذكاء اصطناعي",
+   "intelligence artificielle",
+   "ia",
+   "ai",
+   "artificial intelligence",
+   "chatgpt",
+   "machine learning",
+   "algorithm*"
+  ],
+  "literal": [
+   "robot hand",
+   "data center",
+   "code on screen"
+  ],
+  "emotional": [
+   "uncanny"
+  ],
+  "metaphor": [
+   "brain network"
+  ],
+  "sfx": [
+   "digital beeps"
+  ],
+  "music": [
+   "electronic ambient"
+  ],
+  "motion": [
+   "neural network nodes"
+  ],
+  "icons": [
+   "brain",
+   "robot",
+   "cpu"
+  ]
+ },
+ {
+  "id": "computer",
+  "label": {
+   "ar": "الحاسوب",
+   "fr": "Ordinateur",
+   "en": "Computer"
+  },
+  "aliases": [
+   "البيسي",
+   "الحاسوب",
+   "الاورديناتور",
+   "لابتوب",
+   "ordinateur",
+   "ordi",
+   "pc",
+   "laptop*",
+   "computer*",
+   "typing",
+   "screen",
+   "lpc",
+   "ordinater"
+  ],
+  "literal": [
+   "laptop typing",
+   "computer screen",
+   "error on screen"
+  ],
+  "emotional": [
+   "frustrated at laptop"
+  ],
+  "metaphor": [],
+  "sfx": [
+   "keyboard typing",
+   "computer error"
+  ],
+  "music": [
+   "lofi beat"
+  ],
+  "motion": [
+   "screen mockup"
+  ],
+  "icons": [
+   "device-laptop",
+   "device-desktop",
+   "bug"
+  ]
+ },
+ {
+  "id": "history",
+  "label": {
+   "ar": "التاريخ",
+   "fr": "Histoire",
+   "en": "History"
+  },
+  "aliases": [
+   "التاريخ",
+   "تاريخ",
+   "القديم",
+   "histoire",
+   "historique",
+   "histor*",
+   "ancient",
+   "archive",
+   "past",
+   "tarikh"
+  ],
+  "literal": [
+   "old map",
+   "archive photo",
+   "ancient ruins"
+  ],
+  "emotional": [],
+  "metaphor": [
+   "old book opening"
+  ],
+  "sfx": [
+   "film projector"
+  ],
+  "music": [
+   "epic documentary"
+  ],
+  "motion": [
+   "old map route"
+  ],
+  "icons": [
+   "history",
+   "building-monument",
+   "scroll"
+  ]
+ },
+ {
+  "id": "law",
+  "label": {
+   "ar": "القانون",
+   "fr": "La loi",
+   "en": "Law"
+  },
+  "aliases": [
+   "القانون",
+   "المحكمه",
+   "العداله",
+   "loi",
+   "tribunal",
+   "justice",
+   "avocat",
+   "law",
+   "court",
+   "judge",
+   "lawyer",
+   "police",
+   "lqanoun",
+   "bolis",
+   "البوليس"
+  ],
+  "literal": [
+   "courthouse",
+   "judge gavel",
+   "police lights"
+  ],
+  "emotional": [],
+  "metaphor": [
+   "scales of justice"
+  ],
+  "sfx": [
+   "gavel",
+   "siren"
+  ],
+  "music": [
+   "serious"
+  ],
+  "motion": [],
+  "icons": [
+   "gavel",
+   "scale",
+   "shield"
+  ]
+ },
+ {
+  "id": "news",
+  "label": {
+   "ar": "الأخبار",
+   "fr": "Actualités",
+   "en": "News"
+  },
+  "aliases": [
+   "الاخبار",
+   "خبر",
+   "الجريده",
+   "actualite*",
+   "journal",
+   "infos",
+   "news",
+   "newspaper",
+   "headline*",
+   "akhbar"
+  ],
+  "literal": [
+   "newspaper",
+   "tv news studio",
+   "microphones press"
+  ],
+  "emotional": [],
+  "metaphor": [],
+  "sfx": [
+   "typewriter",
+   "news intro"
+  ],
+  "music": [
+   "news intro"
+  ],
+  "motion": [
+   "lower third",
+   "breaking news"
+  ],
+  "icons": [
+   "news",
+   "broadcast"
+  ]
+ },
+ {
+  "id": "nature",
+  "label": {
+   "ar": "الطبيعة",
+   "fr": "Nature",
+   "en": "Nature"
+  },
+  "aliases": [
+   "الطبيعه",
+   "الغابه",
+   "الاشجار",
+   "nature",
+   "foret",
+   "arbre*",
+   "forest",
+   "trees",
+   "river",
+   "waterfall",
+   "jungle",
+   "tabi3a"
+  ],
+  "literal": [
+   "forest aerial",
+   "river",
+   "trees sunlight"
+  ],
+  "emotional": [
+   "peace"
+  ],
+  "metaphor": [
+   "roots"
+  ],
+  "sfx": [
+   "forest birds",
+   "river stream"
+  ],
+  "music": [
+   "ambient nature"
+  ],
+  "motion": [],
+  "icons": [
+   "trees",
+   "leaf"
+  ]
+ },
+ {
+  "id": "crowd",
+  "label": {
+   "ar": "الناس",
+   "fr": "La foule",
+   "en": "People"
+  },
+  "aliases": [
+   "الناس",
+   "الزحام",
+   "foule",
+   "gens",
+   "crowd*",
+   "people",
+   "nas",
+   "bnadem"
+  ],
+  "literal": [
+   "crowd walking",
+   "busy street people",
+   "audience"
+  ],
+  "emotional": [],
+  "metaphor": [
+   "one person in crowd"
+  ],
+  "sfx": [
+   "crowd"
+  ],
+  "music": [],
+  "motion": [],
+  "icons": [
+   "users-group",
+   "users"
+  ]
+ }
+]

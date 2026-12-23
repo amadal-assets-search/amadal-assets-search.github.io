@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "ESNext", "moduleResolution": "bundler", "lib": ["ES2023", "DOM", "DOM.Iterable", "WebWorker"],
+    "jsx": "react-jsx", "jsxImportSource": "preact", "strict": true, "skipLibCheck": true, "noEmit": true,
+    "resolveJsonModule": true, "types": ["vite/client", "node", "wicg-file-system-access"], "noUnusedLocals": true
+  },
+  "include": ["src", "worker/src", "tests", "vite.config.ts"]
+}

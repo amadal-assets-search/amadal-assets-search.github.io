@@ -1,0 +1,356 @@
+{
+ "traveller-walking": [
+  -123,
+  25,
+  1115,
+  2925
+ ],
+ "person-walking-away": [
+  -123,
+  -32,
+  1115,
+  2982
+ ],
+ "walking-with-confidence": [
+  -123,
+  -137,
+  1115,
+  3087
+ ],
+ "relaxed-standing-pose": [
+  -230,
+  2,
+  1155,
+  2984
+ ],
+ "leaning-back-at-ease": [
+  -230,
+  -39,
+  1155,
+  3025
+ ],
+ "standing-with-crossed-arms": [
+  -239,
+  28,
+  1151,
+  2945
+ ],
+ "confident-founder": [
+  -251,
+  -74,
+  1170,
+  3048
+ ],
+ "presenter-pointing": [
+  -56,
+  22,
+  1380,
+  2687
+ ],
+ "speaker-making-a-point": [
+  -55,
+  12,
+  1380,
+  2697
+ ],
+ "doctor": [
+  -37,
+  16,
+  1022,
+  2996
+ ],
+ "doctor-with-stethoscope": [
+  -38,
+  7,
+  1022,
+  3004
+ ],
+ "healthcare-worker-in-protective-clothing": [
+  -37,
+  -25,
+  1012,
+  3036
+ ],
+ "office-worker-in-blazer": [
+  -115,
+  15,
+  1126,
+  2918
+ ],
+ "manager-in-suit": [
+  -115,
+  5,
+  1126,
+  2923
+ ],
+ "business-owner": [
+  -115,
+  9,
+  1126,
+  2920
+ ],
+ "consultant-in-dark-blazer": [
+  -115,
+  15,
+  1126,
+  2916
+ ],
+ "dancing-the-robot": [
+  -186,
+  -40,
+  1430,
+  3069
+ ],
+ "dance-move": [
+  -186,
+  -28,
+  1430,
+  3056
+ ],
+ "hands-resting-thinking": [
+  -33,
+  -82,
+  1354,
+  3063
+ ],
+ "waiting-patiently": [
+  -33,
+  25,
+  1354,
+  2957
+ ],
+ "person-in-shirt-and-pants": [
+  4,
+  -12,
+  974,
+  3048
+ ],
+ "friend-in-polka-dots": [
+  2,
+  -160,
+  910,
+  3099
+ ],
+ "riding-a-bike": [
+  -1072,
+  25,
+  3400,
+  3243
+ ],
+ "wheelchair-user": [
+  -198,
+  18,
+  1878,
+  2444
+ ],
+ "sitting-cross-legged": [
+  49,
+  -74,
+  1501,
+  2419
+ ],
+ "sitting-with-one-leg-up": [
+  -112,
+  25,
+  1385,
+  1997
+ ],
+ "sitting-and-relaxing": [
+  -128,
+  -8,
+  1338,
+  1917
+ ],
+ "sitting-quietly": [
+  -42,
+  22,
+  1427,
+  2046
+ ],
+ "sitting-looking-worried": [
+  -42,
+  28,
+  1427,
+  2040
+ ],
+ "sitting-on-the-floor": [
+  -325,
+  -23,
+  1402,
+  1958
+ ],
+ "gamer-with-controller": [
+  -10,
+  15,
+  826,
+  1193
+ ],
+ "person-using-a-phone": [
+  8,
+  8,
+  827,
+  1197
+ ],
+ "shocked-by-a-phone": [
+  8,
+  -32,
+  827,
+  1237
+ ],
+ "coffee-break": [
+  -16,
+  -74,
+  864,
+  1274
+ ],
+ "reading-a-paper": [
+  -5,
+  -34,
+  852,
+  1244
+ ],
+ "worried-about-a-bill": [
+  -5,
+  25,
+  852,
+  1185
+ ],
+ "explaining-with-hands": [
+  6,
+  -25,
+  802,
+  1222
+ ],
+ "pointing-up-with-an-idea": [
+  -9,
+  2,
+  952,
+  1195
+ ],
+ "shrugging-no-idea": [
+  -129,
+  22,
+  1245,
+  1163
+ ],
+ "arms-crossed-annoyed": [
+  2,
+  5,
+  879,
+  1228
+ ],
+ "student-in-hoodie": [
+  -38,
+  -39,
+  893,
+  1274
+ ],
+ "tired-creator-in-hoodie": [
+  -38,
+  18,
+  893,
+  1217
+ ],
+ "geek-with-glasses": [
+  -21,
+  28,
+  1082,
+  1181
+ ],
+ "woman-in-dress": [
+  -24,
+  7,
+  866,
+  1218
+ ],
+ "winter-jacket": [
+  -28,
+  11,
+  877,
+  1217
+ ],
+ "woman-with-headscarf": [
+  -9,
+  -3,
+  901,
+  1234
+ ],
+ "woman-with-headscarf-explaining": [
+  6,
+  -3,
+  802,
+  1200
+ ],
+ "doctor-with-headscarf": [
+  -38,
+  -3,
+  1022,
+  3014
+ ],
+ "man-with-turban": [
+  -16,
+  -39,
+  872,
+  1270
+ ],
+ "elder-smiling": [
+  -26,
+  12,
+  897,
+  1213
+ ],
+ "grandmother": [
+  -32,
+  -34,
+  883,
+  1266
+ ],
+ "in-love": [
+  -10,
+  9,
+  841,
+  1195
+ ],
+ "crying-with-laughter": [
+  -26,
+  25,
+  886,
+  1195
+ ],
+ "very-angry-person": [
+  -21,
+  -40,
+  863,
+  1245
+ ],
+ "furious-facing-a-problem": [
+  -31,
+  15,
+  868,
+  1197
+ ],
+ "surprised-face": [
+  -277,
+  -106,
+  1251,
+  1309
+ ],
+ "skeptical-friend": [
+  7,
+  -82,
+  1003,
+  1280
+ ],
+ "calm-with-closed-eyes": [
+  -13,
+  2,
+  869,
+  1216
+ ],
+ "in-a-hurry": [
+  -3,
+  25,
+  850,
+  1206
+ ]
+}
