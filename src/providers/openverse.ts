@@ -13,7 +13,7 @@ export function openverseUrl(kind: Kind, text: string, page: number, f: Filters,
   const audio = kind === 'sfx' || kind === 'music', u = new URL((audio ? 'audio/' : 'images/'), API), p = u.searchParams;
   p.set('q', text.slice(0, 180)); p.set('page', String(page)); p.set('page_size', '20');
   if (kind === 'illustration') p.set('category', 'illustration');
-  if (kind === 'sfx') p.set('category', 'sound_effect');
+  if (kind === 'sfx') p.set('length', 'shortest,short'); // most effects, all of Freesound included, carry no category there
   if (kind === 'music') p.set('category', 'music');
   const l = client ? (f.license === 'cc0' ? LICENSE.cc0 : LICENSE.by) : LICENSE[f.license]; if (l) p.set('license', l);
   if (!audio && f.orientation) p.set('aspect_ratio', f.orientation);

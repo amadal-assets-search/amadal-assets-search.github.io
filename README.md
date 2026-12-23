@@ -25,9 +25,9 @@ npm run e2e        # browser tests against the build (set CHROME_PATH to use an 
 | Tabler Icons | Bundled at build time. Works offline after the page has loaded. |
 | Open Peeps | People illustrations rendered at build time. |
 | Wikimedia Commons | Asked directly from the browser: video, photos, drawings, audio. |
-| Openverse | Asked directly from the browser: photos, illustrations, audio. Visitors without an account get about ten searches a day, so each search asks it once. |
+| Openverse | Asked directly from the browser: photos, illustrations, music and sound effects, including Freesound previews. Visitors without an account get about ten searches a day, so each search asks it once. |
 | Your own files | Read in the browser and never uploaded. |
-| Freesound, Pixabay | Off until the private backend below is running. |
+| Freesound and Pixabay directly | Off until the private backend below is running. |
 | Other sites | Plain links that open a search in a new tab. |
 
 Script text stays in the browser. Only the short keywords shown on screen are sent to a source.

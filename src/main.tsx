@@ -8,7 +8,7 @@ import { lang, railOpen, semanticOn, theme, toggleFav } from './lib/prefs';
 import { dir, t } from './lib/i18n';
 import { pruneCache } from './lib/net';
 import { favorites } from './lib/prefs';
-import { groups, KINDS, localResults, teach } from './engine';
+import { groups, KINDS, localResults, tab, teach } from './engine';
 import { finishPopup, initBackend } from './providers/backend';
 import { loadSaved, projects, setMark } from './board';
 import { turnOn } from './semantic';
@@ -27,7 +27,7 @@ import type { Asset } from './types';
 const NAV: [string, Glyph, 'home' | 'results' | 'sound' | 'board' | 'favorites' | 'localTab' | 'settings', () => void][] = [
   ['home', 'home', 'home', () => go('home')], ['search', 'search', 'results', () => go('search', { tab: 'all' })], ['sound', 'volume', 'sound', () => go('search', { tab: 'sfx' })], ['local', 'folder', 'localTab', () => go('search', { tab: 'local' })], ['board', 'layout-kanban', 'board', () => go('board')], ['favorites', 'star', 'favorites', () => go('favorites')], ['settings', 'settings', 'settings', () => go('settings')],
 ];
-const where = () => { if (screen.value !== 'search') return screen.value; const m = /tab=(\w+)/.exec(location.hash)?.[1]; return m === 'sfx' || m === 'music' ? 'sound' : m === 'local' ? 'local' : 'search'; };
+const where = () => { if (screen.value !== 'search') return screen.value; const m = tab.value; return m === 'sfx' || m === 'music' ? 'sound' : m === 'local' ? 'local' : 'search'; };
 const Rail = () => { const on = where(); return <nav class={'rail' + (railOpen.value ? ' open' : '')} aria-label="Amadal">
   <a class="brand" href="#/" aria-label="Amadal"><Mark /><b lang="en">Amadal</b></a>
   {NAV.map(([k, g, l, run]) => <button type="button" class={'k-' + k} aria-current={on === k ? 'page' : undefined} title={t(l)} onClick={run}><Icon n={g} s={22} /><span>{t(l)}</span></button>)}
