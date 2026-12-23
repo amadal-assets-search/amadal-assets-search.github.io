@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { handle, sign, type Env } from '../worker/src/index';
 const O = 'https://site.test', env: Env = { ALLOWED_ORIGIN: O, OWNER_GITHUB_ID: '42', GITHUB_CLIENT_ID: 'cid', GITHUB_CLIENT_SECRET: 'csecret', SESSION_SECRET: 'unit-test-session', FREESOUND_API_KEY: 'fs-test-value', PIXABAY_API_KEY: 'pb-test-value' };
 const get = (p: string, h: Record<string, string> = {}, e = env) => handle(new Request('https://api.test' + p, { headers: { origin: O, ...h } }), e);
-const session = async (exp = Date.now() + 1e5, kind: 'session' | 'code' = 'session') => ({ authorization: 'Bearer ' + await sign({ kind, exp, sub: 'owner' }, env.SESSION_SECRET) });
+const session = async (exp = Date.now() + 1e5, kind: 'session' | 'code' = 'session') => ({ authorization: 'Bearer ' + await sign({ kind, exp, sub: 'owner' }, 'amadal-session:' + env.SESSION_SECRET) });
 const b64 = (b: ArrayBuffer) => Buffer.from(b).toString('base64url');
 afterEach(() => vi.unstubAllGlobals());
 describe('private routes', () => {
@@ -27,6 +27,7 @@ describe('private routes', () => {
     expect((await get('/v1/pixabay/images?q=a', await session(), { ...env, PIXABAY_API_KEY: undefined })).status).toBe(503);
   });
 });
+it('does nothing until sign-in is configured', async () => { for (const p of ['/auth/login?challenge=' + 'a'.repeat(43), '/v1/freesound?q=x']) expect((await get(p, {}, { ...env, GITHUB_CLIENT_SECRET: '' })).status).toBe(503); });
 describe('sign-in', () => {
   const verifier = 'v'.repeat(43); const start = async () => { const challenge = b64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))), r = await get('/auth/login?challenge=' + challenge), state = new URL(r.headers.get('location')!).searchParams.get('state')!, cookie = r.headers.get('set-cookie')!.split(';')[0]; return { state: encodeURIComponent(state), cookie }; };
   const gh = (id: number) => vi.stubGlobal('fetch', async (u: string) => Response.json(String(u).includes('access_token') ? { access_token: 't' } : { id }));

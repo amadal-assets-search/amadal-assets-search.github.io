@@ -27,6 +27,11 @@ var headers = (env, req, extra = {}) => {
   return h;
 };
 var json = (env, req, data, status = 200, extra = {}) => new Response(JSON.stringify(data), { status, headers: headers(env, req, { "content-type": "application/json", ...extra }) });
+var signer = (env) => {
+  const s = env.SESSION_SECRET || env.GITHUB_CLIENT_SECRET;
+  if (!s) throw new Error("not configured");
+  return "amadal-session:" + s;
+};
 var FS = "https://freesound.org/apiv2/search/";
 var PB = "https://pixabay.com/api/";
 var local = /* @__PURE__ */ new Map();
@@ -46,16 +51,17 @@ async function handle(req, env, wait = () => {
   if (req.method === "OPTIONS") return req.headers.get("origin") === env.ALLOWED_ORIGIN ? new Response(null, { status: 204, headers: headers(env, req, { "access-control-allow-methods": "GET, POST", "access-control-allow-headers": "authorization, content-type", "access-control-max-age": "600" }) }) : no(403, "origin");
   const freesound = !!env.FREESOUND_API_KEY && env.COMMERCIAL_MODE !== "true", pixabay = !!env.PIXABAY_API_KEY;
   if (u.pathname === "/health" && req.method === "GET") return json(env, req, { ok: true, providers: [freesound && "freesound", pixabay && "pixabay"].filter(Boolean) });
+  if (!env.GITHUB_CLIENT_SECRET || !env.GITHUB_CLIENT_ID || !env.OWNER_GITHUB_ID) return no(503, "not configured");
   if (u.pathname === "/auth/login" && req.method === "GET") {
     const challenge = u.searchParams.get("challenge") ?? "";
     if (!/^[\w-]{43}$/.test(challenge)) return no(400, "challenge");
-    const nonce = b64(crypto.getRandomValues(new Uint8Array(16))), state = await sign({ kind: "state", exp: Date.now() + 6e5, challenge, sub: nonce }, env.SESSION_SECRET), g = new URL("https://github.com/login/oauth/authorize");
+    const nonce = b64(crypto.getRandomValues(new Uint8Array(16))), state = await sign({ kind: "state", exp: Date.now() + 6e5, challenge, sub: nonce }, signer(env)), g = new URL("https://github.com/login/oauth/authorize");
     g.search = new URLSearchParams({ client_id: env.GITHUB_CLIENT_ID, redirect_uri: `${u.origin}/auth/callback`, state, allow_signup: "false" }).toString();
     return new Response(null, { status: 302, headers: { location: g.href, "cache-control": "no-store", "set-cookie": `__Host-amadal=${nonce}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=600` } });
   }
   if (u.pathname === "/auth/callback" && req.method === "GET") {
     const home = (q2) => new Response(null, { status: 302, headers: { location: `${env.ALLOWED_ORIGIN}/#/auth?${q2}`, "cache-control": "no-store", "referrer-policy": "no-referrer", "set-cookie": "__Host-amadal=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0" } });
-    const st = await verify(u.searchParams.get("state") ?? "", "state", env.SESSION_SECRET), cookie = /(?:^|;\s*)__Host-amadal=([\w-]+)/.exec(req.headers.get("cookie") ?? "")?.[1];
+    const st = await verify(u.searchParams.get("state") ?? "", "state", signer(env)), cookie = /(?:^|;\s*)__Host-amadal=([\w-]+)/.exec(req.headers.get("cookie") ?? "")?.[1];
     if (!st || !cookie || cookie !== st.sub) return no(400, "state");
     if (u.searchParams.get("error") || !u.searchParams.get("code")) return home("error=cancelled");
     try {
@@ -63,21 +69,21 @@ async function handle(req, env, wait = () => {
       if (!t.access_token) return home("error=failed");
       const me = await (await fetch("https://api.github.com/user", { headers: { authorization: `Bearer ${t.access_token}`, "user-agent": "amadal-assets-search", accept: "application/vnd.github+json" } })).json();
       if (!me.id || String(me.id) !== env.OWNER_GITHUB_ID) return home("error=owner");
-      return home("code=" + await sign({ kind: "code", exp: Date.now() + 6e4, challenge: st.challenge, sub: "owner" }, env.SESSION_SECRET));
+      return home("code=" + await sign({ kind: "code", exp: Date.now() + 6e4, challenge: st.challenge, sub: "owner" }, signer(env)));
     } catch {
       return home("error=failed");
     }
   }
   if (u.pathname === "/auth/exchange" && req.method === "POST") {
     if (req.headers.get("origin") !== env.ALLOWED_ORIGIN) return no(403, "origin");
-    const b = await req.json().catch(() => ({})), c = await verify(String(b.code ?? ""), "code", env.SESSION_SECRET);
+    const b = await req.json().catch(() => ({})), c = await verify(String(b.code ?? ""), "code", signer(env));
     if (!c || typeof b.verifier !== "string" || b.verifier.length > 100 || b64(await crypto.subtle.digest("SHA-256", enc.encode(b.verifier))) !== c.challenge) return no(401, "code");
-    return json(env, req, { token: await sign({ kind: "session", exp: Date.now() + 8 * 36e5, sub: "owner" }, env.SESSION_SECRET) });
+    return json(env, req, { token: await sign({ kind: "session", exp: Date.now() + 8 * 36e5, sub: "owner" }, signer(env)) });
   }
   const route = /^\/v1\/(freesound|pixabay\/(images|illustrations|videos))$/.exec(u.pathname);
   if (!route || req.method !== "GET") return no(404, "not found");
   if (req.headers.get("origin") !== env.ALLOWED_ORIGIN) return no(403, "origin");
-  const s = await verify((req.headers.get("authorization") ?? "").replace(/^Bearer /, ""), "session", env.SESSION_SECRET);
+  const s = await verify((req.headers.get("authorization") ?? "").replace(/^Bearer /, ""), "session", signer(env));
   if (!s) return no(401, "sign in");
   if (await limited(env, s.sub)) return no(429, "slow down", { "retry-after": "60" });
   const q = (u.searchParams.get("q") ?? "").trim().slice(0, 100), page = Number(u.searchParams.get("page") ?? 1), newest = u.searchParams.get("sort") === "newest";

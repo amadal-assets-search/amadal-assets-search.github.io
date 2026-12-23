@@ -38,7 +38,7 @@ Script text stays in the browser. Only the short keywords shown on screen are se
 
 1. Create a GitHub OAuth app with the callback `https://<your-worker>/auth/callback`.
 2. In `worker/`, run `npx wrangler deploy`. Without a terminal, create a Worker in the Cloudflare dashboard, paste `worker/worker.js` into its editor and add `ALLOWED_ORIGIN` as a variable. After changing `worker/src`, run `npm run worker` to rebuild that file.
-3. Add each secret with `npx wrangler secret put NAME`: `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `OWNER_GITHUB_ID` (the numeric id), `SESSION_SECRET` (a long random value), and either or both of `FREESOUND_API_KEY` and `PIXABAY_API_KEY`.
+3. Add each secret with `npx wrangler secret put NAME`: `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `OWNER_GITHUB_ID` (the numeric id), and either or both of `FREESOUND_API_KEY` and `PIXABAY_API_KEY`. `SESSION_SECRET` (a long random value) is optional.
 4. Put the Worker address in `public/config.json` as `backendUrl`, and add it to `connect-src` in `index.html`.
 
 Never put a key in this repository, in `config.json` or in GitHub Actions. Freesound's free API is for non-commercial use: set `COMMERCIAL_MODE` to `"true"` in `wrangler.toml` to switch it off for client work. The Worker returns Freesound previews and links to the original; it does not download originals.
