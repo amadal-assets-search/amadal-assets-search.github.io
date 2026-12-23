@@ -33,8 +33,10 @@ export interface GetOptions { signal?: AbortSignal; ttl?: number; headers?: Reco
 
 /** Each caller can cancel on its own, so a shared request never dies because one of its readers left. */
 export async function getJson<T>(url: string, o: GetOptions = {}): Promise<T> {
-  try { return await request<T>(url, o); }
-  catch (e) { if (e instanceof ProviderError && e.kind === 'quota' && e.retryAt && e.retryAt - Date.now() <= SHORT) return request<T>(url, o); throw e; }
+  for (let left = 2; ; left--) {
+    try { return await request<T>(url, o); }
+    catch (e) { if (!left || !(e instanceof ProviderError) || e.kind !== 'quota' || !e.retryAt || e.retryAt - Date.now() > SHORT) throw e; }
+  }
 }
 async function request<T>(url: string, o: GetOptions): Promise<T> {
   const u0 = new URL(url), /* one key per provider, also behind the shared backend address */ host = u0.host + (/^\/v1\/(freesound|pixabay)/.exec(u0.pathname)?.[1] ?? ''), ttl = o.ttl ?? 6 * 3600e3;
@@ -55,10 +57,10 @@ async function request<T>(url: string, o: GetOptions): Promise<T> {
       throw new ProviderError(navigator.onLine ? 'failed' : 'offline', 'network error');
     }
     if (r.status === 429) {
-      const ra = r.headers.get('retry-after'), s = ra ? (/^\d+$/.test(ra) ? +ra * 1000 : Date.parse(ra) - Date.now()) : undefined, at = Date.now() + Math.min(Math.max(s || 600000, 1000), 86400e3);
+      const ra = r.headers.get('retry-after'), s = ra ? (/^\d+$/.test(ra) ? +ra * 1000 : Date.parse(ra) - Date.now()) : undefined, known = s !== undefined && !Number.isNaN(s), at = Date.now() + Math.min(Math.max(known ? s + 1000 : 600000, 1000), 86400e3);
       // A provider that hides Retry-After from browsers gets no invented countdown.
-      blockedUntil.set(host, at); if (!s) unknownWait.add(host); else unknownWait.delete(host);
-      throw new ProviderError('quota', 'rate limited', s ? at : undefined);
+      blockedUntil.set(host, at); if (!known) unknownWait.add(host); else unknownWait.delete(host);
+      throw new ProviderError('quota', 'rate limited', known ? at : undefined);
     }
     if (r.status === 401 || r.status === 403) throw new ProviderError('auth', `refused (${r.status})`);
     if (!r.ok) throw new ProviderError('failed', `error ${r.status}`);
