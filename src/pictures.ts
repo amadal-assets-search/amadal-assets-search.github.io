@@ -81,7 +81,7 @@ export async function findPictures(wordings: string[], files: Asset[]): Promise<
   return [...best.values()].sort((x, y) => y.s - x.s);
 }
 /** Pictures compared with a picture score far higher than pictures compared with words, so they have their own floor. */
-export const LIKE = .72;
+export const LIKE = .65;
 export async function likePicture(f: Blob, files: Asset[]): Promise<Hit[]> { const [q] = await ask({ pictures: [await createImageBitmap(f, small)] }); return closest(q, indexed.value, files, LIKE); }
 /** How close each online thumbnail is in subject. The thumbnails are ones the browser already shows, and the comparison stays on this device. */
 export async function subjectScores(f: Blob, items: Asset[], signal: AbortSignal, step: (m: Map<string, number>) => void) {

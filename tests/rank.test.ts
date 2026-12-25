@@ -34,3 +34,7 @@ describe('related topics', () => {
   it('come from the results, keep the subject and skip housekeeping words', () => { const l = f.map(x => x.label); expect(l).toEqual(expect.arrayContaining(['Sidi Bou Said', 'Djerba', 'Beaches', 'Map'])); expect(f.every(x => x.query.startsWith('Tunisia '))).toBe(true); expect(l.join(' ')).not.toMatch(/Files|CC-BY|Flag|Drone/); });
   it('nothing supports them: none are shown', () => expect(facets('Tunisia', [a('Port'), a('Street')], true)).toEqual([]));
 });
+it('real titles: a drone conference by an army is not aerial footage of Agadir, and a price chart beats Price House', () => {
+  const w = { query: 'Agadir drone', placed: true }; expect(score(w, { ...a('African Lion 26 debuts inaugural drone academics', ['Agadir']), creator: 'U.S. Army photo' }, 0).off).toBe(true); expect(score(w, a('Aerial photograph of Agadir'), 5).strong).toBe(true); expect(score({ query: 'US Army drone' }, { ...a('Drone test'), creator: 'U.S. Army photo' }, 0).off).toBe(false);
+  expect(score({ query: 'house prices' }, a('Brisbane house price graph'), 3).score).toBeGreaterThan(score({ query: 'house prices' }, a('Price House, Spartanburg'), 0).score);
+});

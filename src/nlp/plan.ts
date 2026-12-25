@@ -83,7 +83,7 @@ function modifierOf(ws: string[]) { const s = ws.join(' '); return MODIFIERS.fin
 /** Is this someone talking, or a name or keyword? Keywords keep their own words; only a sentence is turned into ideas. */
 export function isSentence(text: string): boolean {
   const w = tokenize(text); if (/["“«].+["”»]/.test(text) && w.length <= 8) return false;
-  return w.length > 5 || w.some((x, i) => SPEECH.has(x) || (negatedVerb(x) && !findConcepts(x).length) || /\d[a-z]|[a-z]\d[a-z]/.test(x) || (/^\d+$/.test(x) && DAY_WORDS.has(w[i + 1] ?? ''))) || negationScope(w).some(Boolean) && findConcepts(text).some(h => h.negated) || (w.length > 2 && /[.!؟?…]\s*$/.test(text));
+  return w.length > 5 || w.some((x, i) => SPEECH.has(x) || (negatedVerb(x) && !findConcepts(x).length && !placeOf([x], true)) || /\d[a-z]|[a-z]\d[a-z]/.test(x) || (/^\d+$/.test(x) && DAY_WORDS.has(w[i + 1] ?? ''))) || negationScope(w).some(Boolean) && findConcepts(text).some(h => h.negated) || (w.length > 2 && /[.!؟?…]\s*$/.test(text));
 }
 /** Two or more capitalised words in a row inside a sentence are almost always somebody's or something's name. */
 const namesIn = (text: string) => [...text.matchAll(/\p{Lu}[\p{L}'’-]+(?:\s+(?:\p{Lu}[\p{L}'’-]+|[IVX]{1,4}\b|\d{1,4}\b))+/gu)].map(m => m[0]);

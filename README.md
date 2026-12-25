@@ -1,6 +1,6 @@
-# Amadal Assets Search
+# Amadal Creative
 
-A search page for short-form video: paste a line of script in Darija, Arabic, French or English and get icons, people illustrations, photos, clips and sounds with their licences, then arrange them on a scene board that exports a shot list (CSV), credits and a project file.
+A World of Creative Assets. Search photos, clips, illustrations, icons, sounds and fonts in Darija, Arabic, French or English, each with its licence. Turn a script or a voice-over into scenes, find shots for each one, and export a shot list (CSV), credits, files and the project.
 
 Live: https://amadal-assets-search.github.io/
 
@@ -23,6 +23,10 @@ npm run e2e        # browser tests against the build (set CHROME_PATH to use an 
 | Source | How it works |
 | --- | --- |
 | Tabler Icons | Bundled at build time. Works offline after the page has loaded. |
+| Fluent Emoji and flags | Bundled at build time, in colour. |
+| Google Fonts | The list is bundled. A font file is asked for only when its card is on screen; the sample text never leaves the page. |
+| Internet Archive | Asked directly from the browser. |
+| Your own SearXNG | Optional and experimental, through the companion in `companion/`. Results are references only. |
 | Open Peeps | People illustrations rendered at build time. |
 | Wikimedia Commons | Asked directly from the browser: video, photos, drawings, audio. |
 | Openverse | Asked directly from the browser: photos, illustrations, music and sound effects, including Freesound previews. Visitors without an account get about ten searches a day, so each search asks it once. |
@@ -31,6 +35,14 @@ npm run e2e        # browser tests against the build (set CHROME_PATH to use an 
 | Other sites | Plain links that open a search in a new tab. |
 
 Script text stays in the browser. Only the short keywords shown on screen are sent to a source. Sentences and Arabic text are kept out of the address bar too: only short keywords can appear in a link.
+
+## The companion (optional, experimental)
+
+`companion/` holds a small Python program for Windows, macOS and Linux that serves this same build on `127.0.0.1` and can pass searches to a SearXNG already running on the same computer. It has no other network access, needs a pairing code, installs nothing and never starts by itself. Test it with `python -m unittest companion/test_companion.py`. See `companion/README.md`.
+
+## Scene Board
+
+A script is split in the browser, never sent. Timings say whether they are estimated (from length and pauses) or measured (from an optional transcription that runs in the browser). Projects saved by earlier versions open unchanged.
 
 ## How results are chosen
 

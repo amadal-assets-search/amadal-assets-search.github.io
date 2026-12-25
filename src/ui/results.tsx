@@ -71,7 +71,7 @@ function Status({ kinds }: { kinds: Kind[] }) {
     {aside && <SetAside kinds={kinds} />}
   </div>;
   // With results on screen the details fold into one button, so the gallery starts at the top.
-  return !have ? said : <div class={'popwrap srcnote' + (open_ ? ' open' : '')} onKeyDown={ev => { if (ev.key === 'Escape' && open_) { ev.stopPropagation(); show(false); } }}><button type="button" class={'tool' + (fails.length ? ' warn' : '')} aria-expanded={open_} onClick={() => show(!open_)}><Icon n={fails.length ? 'alert-triangle' : 'info-circle'} s={18} /><span>{fails.length ? t('paused_', { p: e.providerName(fails[0].provider) }) : t('notes_')}</span></button>{open_ && <div class="pop">{said}</div>}</div>;
+  return !have ? said : <div class={'popwrap srcnote' + (open_ ? ' open' : '')} onKeyDown={ev => { if (ev.key === 'Escape' && open_) { ev.stopPropagation(); show(false); } }}><button type="button" class={'tool' + (fails.length ? ' warn' : '')} aria-expanded={open_} onClick={() => show(!open_)}><Icon n={fails.length ? 'alert-triangle' : 'info-circle'} s={18} /><span>{fails.length ? t(fails[0].kind === 'quota' ? 'limit_' : 'paused_', { p: e.providerName(fails[0].provider) }) : t('notes_')}</span></button>{open_ && <div class="pop">{said}</div>}</div>;
 }
 const Skeleton = ({ kind }: { kind: Kind }) => kind === 'sfx' || kind === 'music' ? <div class="sounds">{Array.from({ length: 5 }, () => <div class="srow sk" />)}</div> : <div class={'grid' + (kind === 'icon' ? ' icons' : '')} style={{ '--w': (kind === 'icon' ? Math.max(84, thumbSize.value * .42) : thumbSize.value) + 'px' }}>{Array.from({ length: kind === 'icon' ? 10 : 6 }, () => <div class="sk" style={{ aspectRatio: kind === 'icon' ? '1' : '16/10' }} />)}</div>;
 

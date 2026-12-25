@@ -39,11 +39,18 @@ export function coverage(query: string, a: Asset): number {
   const near = q.length > 1 && q.some((w, i) => i && title.some((x, k) => x === q[i - 1] && title[k + 1] === w));
   return Math.min(1, got / all + (near ? .1 : 0));
 }
+/** The words side by side and in the order they were typed: "house prices" is a price chart, "Price House" is somebody's house. */
+export function together(query: string, a: Asset): boolean {
+  const q = words(query), title = words(a.title); return q.length > 1 && title.some((_, k) => q.every((w, i) => title[k + i] === w));
+}
+/** Press releases from armed forces fill open archives and carry the names of the places where units trained. */
+const OFFICIAL = /\b(?:u\.?s\.? (?:army|navy|marine corps|air force|coast guard)|dvids|defense visual information|african lion|nato exercise|armed forces)\b/i;
 /** Topics nobody asked for, 0 to 1. Asking for "police" or "fire" switches the matching words off. */
 export function offTopic(w: Wanted, a: Asset): number {
   const asked = new Set(words([w.query, ...(w.also ?? []), w.allow ?? ''].join(' '))), own = new Set([...words(a.title), ...a.tags.flatMap(words)]);
   if ((w.avoid ?? []).some(p => { const v = words(p); return v.length && v.every(x => own.has(x)); })) return 1;
-  return [...own].some(x => OFFTOPIC.has(x) && !asked.has(x)) ? .6 : 0;
+  const force = OFFICIAL.test([a.title, a.creator ?? '', a.about ?? '', ...a.tags].join(' | ')) && ![...asked].some(x => OFFTOPIC.has(x) || OFFICIAL.test(w.query));
+  return force || [...own].some(x => OFFTOPIC.has(x) && !asked.has(x)) ? .6 : 0;
 }
 export const STRONG = .6;
 /** Does the asset name the place that was asked for? True when no place was asked for. */
@@ -59,5 +66,5 @@ export function quoted(query: string, a: Asset): boolean {
 /** `at` is the asset's place in its own source's list. `taste` is the small nudge learned inside this project. */
 export function score(w: Wanted, a: Asset, at: number, taste = 0): Scored {
   const own = coverage(w.query, a), side = Math.max(0, ...(w.also ?? []).map(q => coverage(q, a) * .85)), fit = Math.max(own, side), off = offTopic(w, a);
-  return { asset: a, off: off > 0, strong: fit >= STRONG && !off && (!w.placed || inPlace(w.query, a)) && (!w.query.includes('"') || quoted(w.query, a)), score: fit * (1 - off) + .35 * (8 / (8 + at)) + taste * .1 };
+  return { asset: a, off: off > 0, strong: fit >= STRONG && !off && (!w.placed || inPlace(w.query, a)) && (!w.query.includes('"') || quoted(w.query, a)), score: (fit + (together(w.query, a) ? .25 : 0)) * (1 - off) + .35 * (8 / (8 + at)) + taste * .1 };
 }

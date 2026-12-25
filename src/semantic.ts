@@ -5,7 +5,7 @@ import { MODEL } from './semantic-model';
 
 export const semantic = signal<{ state: 'off' | 'loading' | 'ready' | 'error'; loaded: number; total: number; error?: string; loadMs?: number }>({ state: 'off', loaded: 0, total: 0 });
 /** Names, places and things that belong to no idea in the list. Some ideas sit close to everything in this model ("heart health" is near most country names), so each idea is measured against how close it is to these. */
-const UNRELATED = ['Peru', 'Oslo', 'البيرو', 'Lisbonne', 'Marie Dubois', 'Kenji Tanaka', 'سعيد الناصري', 'Bluetooth', 'Saturn', 'Picasso', 'xylophone', 'Acme Corp', '1987', 'purple', 'Slovakia', 'نهر النيل', 'triangle', 'Sahel', 'Norwegian', 'Beethoven', 'Toyota Corolla', 'كوريا', 'Galaxy S9', 'Brésil'];
+export const UNRELATED = ['Peru', 'Oslo', 'البيرو', 'Lisbonne', 'Marie Dubois', 'Kenji Tanaka', 'سعيد الناصري', 'Bluetooth', 'Saturn', 'Picasso', 'xylophone', 'Acme Corp', '1987', 'purple', 'Slovakia', 'نهر النيل', 'triangle', 'Sahel', 'Norwegian', 'Beethoven', 'Toyota Corolla', 'كوريا', 'Galaxy S9', 'Brésil'];
 let base: number[] = [];
 let worker: Worker | null = null, seq = 0, vectors: Float32Array[] = [], idle: ReturnType<typeof setTimeout> | undefined;
 const waiting = new Map<number, { ok: (v: Float32Array[]) => void; no: (e: Error) => void }>();
