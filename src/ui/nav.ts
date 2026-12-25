@@ -51,11 +51,11 @@ export function route(force = false) {
   const [path, qs = ''] = location.hash.replace(/^#\/?/, '').split('?'), p = new URLSearchParams(qs), s = (['search', 'favorites', 'board', 'settings', 'auth'].includes(path) ? path : 'home') as Screen;
   if (s === 'auth') { authParams.value = p; screen.value = s; return; }
   if (s === 'search') {
-    const id = p.get('s'), q = id ? texts.get(id) ?? '' : p.get('q') ?? '', tb = TABS.includes(p.get('tab') as Tab) ? p.get('tab') as Tab : 'all', m = p.get('mode'); if (m === 'quick' || m === 'smart') mode.value = m;
+    const id = p.get('s'), q = id ? texts.get(id) ?? '' : p.get('q') ?? '', tb = TABS.includes(p.get('tab') as Tab) ? p.get('tab') as Tab : 'all', m = p.get('mode'), before = eng.mode.value; if (m === 'quick' || m === 'smart') mode.value = m;
     textGone.value = !!id && !texts.has(id);
     // An older link may hold a whole sentence. It still opens, then leaves the address bar and the history entry.
     if (!id && q && !isShareable(q)) { history.replaceState(null, '', address(q, tb)); last = location.hash; }
-    const same = q === eng.query.value && tb === eng.tab.value && !force && Object.values(eng.groups.value).some(g => g.started);
+    const same = eng.mode.value === before && q === eng.query.value && tb === eng.tab.value && !force && Object.values(eng.groups.value).some(g => g.started);
     eng.tab.value = tb; if (!same) eng.runSearch(q, true); else eng.query.value = q;
   }
   const y = scrolls.get(last) ?? 0; screen.value = s; if (from !== last) requestAnimationFrame(() => scrollTo(0, s === 'search' && from.startsWith('#/search') ? 0 : y));
