@@ -25,6 +25,11 @@ export function stem(w: string): string {
   if (w.endsWith('ing') && w.length > 6) { w = w.slice(0, -3); if (/(.)\1$/.test(w) && !/[ls]{2}$/.test(w)) w = w.slice(0, -1); return w; }
   return w.endsWith('e') && w.length > 4 ? w.slice(0, -1) : w;
 }
+/** Typed words with their first one dropped, or nothing when too little would be left: "in Morocco" says nothing about a homecoming. */
+export function shorter(asked: string): string | undefined {
+  const w = asked.trim().split(/\s+/).slice(1); while (w.length && SMALL.has(normalize(w[0]))) w.shift();
+  return w.filter(x => !SMALL.has(normalize(x))).length > 1 ? w.join(' ') : undefined;
+}
 export const words = (s: string) => tokenize(s).filter(w => !SMALL.has(w)).map(stem);
 const GEN = new Set([...GENERIC].map(stem)), weight = (w: string) => GEN.has(w) ? .45 : 1;
 

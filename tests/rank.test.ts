@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { coverage, offTopic, score, stem, STRONG } from '../src/rank';
+import { coverage, offTopic, score, shorter, stem, STRONG } from '../src/rank';
 import type { Asset } from '../src/types';
 
 let n = 0;
@@ -18,5 +18,6 @@ describe('ranking on what titles say', () => {
   it('Agadir: the named place beats another coast', () => expect(first({ query: 'Agadir aerial' }, ['Aerial of Lisbon', 'Beach of Agadir aerial'])).toBe('Beach of Agadir aerial'));
   it('time flies: an hourglass beats a flying plane', () => expect(first({ query: 'hourglass', also: ['clock timelapse'] }, ['Plane flies over town', 'Hourglass running'])).toBe('Hourglass running'));
   it('asking for police or fire keeps police and fire', () => { expect(offTopic({ query: 'house fire' }, a('House fire'))).toBe(0); expect(score({ query: 'police patrol' }, a('Police patrol car'), 0).score).toBeGreaterThan(STRONG); });
+  it('never widens to a phrase that lost its subject', () => { expect(shorter('Homecoming in Morocco')).toBeUndefined(); expect(shorter('blank notebook')).toBeUndefined(); expect(shorter('old city street')).toBe('city street'); });
   it('weak matches are kept, only marked', () => expect(order({ query: 'mosque' }, ['Untitled 1', 'Untitled 2'])).toHaveLength(2));
 });

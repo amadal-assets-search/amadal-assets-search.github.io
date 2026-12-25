@@ -13,7 +13,7 @@ import { peeps } from './providers/peeps';
 import { local, localFiles, searchLocal } from './providers/local';
 import { freesound, pixabay } from './providers/backend';
 import { semantic } from './semantic';
-import { coverage, score as rate, STRONG, type Wanted } from './rank';
+import { coverage, score as rate, STRONG, type Wanted, shorter } from './rank';
 import type { Asset, Chip, Filters, Kind, Provider, Tab } from './types';
 
 const isClient = () => prefs.clientMode.value;
@@ -92,7 +92,7 @@ export function askFor(kind: Kind): string[] {
 function otherWording(kind: Kind, asked: string): { q: string; place?: string }[] {
   const c = mode.value === 'smart' ? live().find(x => wordsFor(kind, x) === asked) : undefined;
   if (c) { const list = (kind === 'sfx' ? c.sfx?.slice(1) : kind === 'music' ? c.music?.slice(1) : kind === 'motion' ? c.motion?.slice(1) : kind === 'image' && c.photo ? [...(c.place ? [c.photo[0]] : []), ...c.photo.slice(1)] : c.alts) ?? []; return [...new Set(list)].filter(q => q && q !== asked).map(q => ({ q, place: c.place && !q.includes(c.place) ? c.place : undefined })); }
-  const w = asked.split(/\s+/); return w.length > 2 ? [{ q: w.slice(1).join(' ') }] : []; // typed words: only drop a leading qualifier, and keep at least two
+  const less = shorter(asked); return less ? [{ q: less }] : []; // typed words: only drop a leading qualifier
 }
 /** Local people illustrations are tagged with plain words, so they are matched by the idea, not by the outbound phrase. */
 const peepWords = () => chips.value.filter(c => c.active && !c.negated).map(c => [c.concept?.replace(/_/g, ' '), c.query].filter(Boolean).join(' '));
