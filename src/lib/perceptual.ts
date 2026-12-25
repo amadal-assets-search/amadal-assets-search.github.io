@@ -32,7 +32,8 @@ export function look(a: Asset): Promise<Look | null> {
 }
 export const hamming = (a: Uint8Array, b: Uint8Array) => a.reduce((n, v, i) => n + (v ^ b[i]), 0);
 /** 0 to 1. Colour carries more weight than layout, because crops and mirrored frames change the layout most. */
-export const likeness = (a: Look, b: Look) => .6 * a.hist.reduce((n, v, i) => n + Math.min(v, b.hist[i]), 0) + .4 * (1 - hamming(a.hash, b.hash) / 64);
+export const palette = (a: Look, b: Look) => a.hist.reduce((n, v, i) => n + Math.min(v, b.hist[i]), 0), layout = (a: Look, b: Look) => 1 - hamming(a.hash, b.hash) / 64;
+export const likeness = (a: Look, b: Look, by = 'all') => by === 'palette' ? palette(a, b) : by === 'layout' ? layout(a, b) : .6 * palette(a, b) + .4 * layout(a, b);
 export const fileLook = async (f: Blob) => { const b = await createImageBitmap(f); try { return lookAt(b); } finally { b.close(); } };
 
 /** Up to 12 evenly spaced frames of one local video. */

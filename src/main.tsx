@@ -1,8 +1,9 @@
 import { render } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { effect } from '@preact/signals';
-import '@fontsource-variable/archivo/wdth.css';
-import '@fontsource-variable/noto-sans-arabic/index.css';
+import '@fontsource-variable/red-hat-display/index.css';
+import '@fontsource-variable/red-hat-text/index.css';
+import '@fontsource-variable/alexandria/index.css';
 import './styles.css';
 import { lang, panel, semanticOn, theme, toggleFav } from './lib/prefs';
 import { dir, t } from './lib/i18n';
@@ -15,7 +16,7 @@ import { turnOn } from './semantic';
 import * as player from './player';
 import { authParams, closePreview, focusId, go, helpOpen, open, route, screen, selected } from './ui/nav';
 import { Home } from './ui/home';
-import { Results } from './ui/results';
+import { Library, Results } from './ui/results';
 import { Board } from './ui/board';
 import { Favorites, Settings } from './ui/settings';
 import { currentTime, download, Preview, similar, stageVideo, step } from './ui/preview';
@@ -24,16 +25,16 @@ import { signInNow } from './ui/results';
 import { Compare, Dock } from './ui/dock';
 import { comparing, pick, picked } from './selection';
 import { Wave } from './ui/tile';
-import { Icon, IconBtn, Mark, toastMsg, type Glyph } from './ui/bits';
+import { Icon, IconBtn, Logo, toastMsg, type Glyph } from './ui/bits';
 import type { Asset } from './types';
 
-const NAV: [string, Glyph, 'discover' | 'board' | 'favorites' | 'settings', () => void][] = [
-  ['discover', 'search', 'discover', () => go(query.value || chips.value.length ? 'search' : 'home')], ['board', 'movie', 'board', () => go('board')], ['favorites', 'heart', 'favorites', () => go('favorites')], ['settings', 'settings', 'settings', () => go('settings')],
+const NAV: [string, Glyph, 'discover' | 'board' | 'favorites' | 'library' | 'settings', () => void][] = [
+  ['discover', 'search', 'discover', () => go(query.value || chips.value.length ? 'search' : 'home')], ['board', 'movie', 'board', () => go('board')], ['favorites', 'bookmark', 'favorites', () => go('favorites')], ['library', 'folder', 'library', () => go('library')], ['settings', 'settings', 'settings', () => go('settings')],
 ];
 const Nav = () => { const on = screen.value === 'search' || screen.value === 'home' ? 'discover' : screen.value; return <nav class="mainnav" aria-label="Amadal">{NAV.map(([k, g, l, run]) => <button type="button" key={k} class={'k-' + k} aria-current={on === k ? 'page' : undefined} onClick={run}><Icon n={g} s={22} /><span>{t(l)}</span></button>)}</nav>; };
 /** Shows the real sign-in state. With no backend there is no account, so nothing is shown. */
 const Account = () => { const s = backend.value.state; return s === 'signed-in' ? <span class="me" role="img" aria-label={t('ghOn')} title={t('ghOn')}><Icon n="brand-github" s={18} /><i /></span> : s === 'signed-out' ? <button type="button" class="tool signin" aria-label={t('ghIn')} onClick={signInNow}><Icon n="brand-github" /><span>{t('ghIn')}</span></button> : null; };
-const TopBar = () => <header class="topbar"><a class="brand" href="#/" aria-label={'Amadal, ' + t('home')}><Mark /><b lang="en">amadal</b></a><Nav /><div class="tools"><IconBtn n="keyboard" cls="k-help" label={t('help')} onClick={() => (helpOpen.value = true)} /><IconBtn n="settings" cls="k-set" label={t('settings')} pressed={screen.value === 'settings'} onClick={() => go('settings')} /><Account /></div></header>;
+const TopBar = () => <header class="topbar"><a class="brand" href="#/" aria-label={'Amadal Creative, ' + t('home')} dir="ltr"><Logo /></a><Nav /><div class="tools"><IconBtn n="keyboard" cls="k-help" label={t('help')} onClick={() => (helpOpen.value = true)} /><IconBtn n="settings" cls="k-set" label={t('settings')} pressed={screen.value === 'settings'} onClick={() => go('settings')} /><Account /></div></header>;
 /** The search row stays in reach and gets smaller once the page has moved under it. */
 function StickySearch() { const at = useRef<HTMLDivElement>(null), [small, set] = useState(false); useEffect(() => { const o = new IntersectionObserver(x => set(!x[0].isIntersecting)); o.observe(at.current!); return () => o.disconnect(); }, []); return <><div ref={at} class="edge" /><div class={'searchrow' + (small ? ' small' : '')}><SearchBox /></div></>; }
 const PlayerBar = () => { const a = player.now.value; if (!a) return null; return <div class="player" role="region" aria-label={t('sound')}><IconBtn n={player.playing.value ? 'player-pause' : 'player-play'} cls="pp" label={player.playing.value ? t('pause') : t('play')} onClick={() => player.toggle(a)} /><button type="button" class="who" onClick={() => open(a)}><b dir="auto">{a.title}</b><small>{player.failed.value === a.id ? t('mediaFail') : a.previewIs === 'preview' ? t('isPreview') : t('isOriginal')}</small></button><Wave key={a.id} a={a} h={36} big /><label class="vol"><Icon n="volume" s={18} /><input type="range" min="0" max="1" step="0.05" value={player.volume.value} aria-label={t('volume')} onInput={e => player.setVolume(+e.currentTarget.value)} /></label><IconBtn n="x" label={t('close')} onClick={player.stop} /></div>; };
@@ -44,8 +45,8 @@ function Help() {
 }
 function App() {
   const s = screen.value, tm = toastMsg.value; if (s === 'auth') { finishPopup(authParams.value); return <p class="lead">{t('close')}</p>; }
-  return <div class={'app' + (selected.value ? ' drawer-on' : '') + (player.now.value ? ' playing' : '') + (picked.value.length ? ' docked' : '')} style={{ '--panel-w': panel.value + 'px' }}><a class="skip" href="#main" onClick={e => { e.preventDefault(); const m = document.getElementById('main'); m?.setAttribute('tabindex', '-1'); m?.focus(); }}>{t('skip')}</a><TopBar />
-    <div class="page">{s === 'home' ? <Home /> : s === 'search' ? <><StickySearch /><Results /></> : s === 'board' ? <Board /> : s === 'favorites' ? <Favorites /> : <Settings />}</div>
+  return <div class={'app' + (selected.value ? ' drawer-on' : '') + (player.now.value ? ' playing' : '') + (picked.value.length ? ' docked picking' : '')} style={{ '--panel-w': panel.value + 'px' }}><a class="skip" href="#main" onClick={e => { e.preventDefault(); const m = document.getElementById('main'); m?.setAttribute('tabindex', '-1'); m?.focus(); }}>{t('skip')}</a><TopBar />
+    <div class="page">{s === 'home' ? <Home /> : s === 'search' ? <><StickySearch /><Results /></> : s === 'board' ? <Board /> : s === 'favorites' ? <Favorites /> : s === 'library' ? <Library /> : <Settings />}</div>
     {selected.value && <Preview />}<Dock /><PlayerBar />{comparing.value && <Compare />}{helpOpen.value && <Help />}<div class="toast" role="status">{tm && <span>{tm.text}{tm.act && <button type="button" class="link" onClick={() => { tm.act!.run(); toastMsg.value = null; }}>{tm.act.label}</button>}</span>}</div></div>;
 }
 
@@ -72,7 +73,7 @@ window.addEventListener('keydown', e => {
   else if ((k === 'i' || k === 'o') && (selected.value || player.now.value?.id === a.id)) setMark(a, k === 'i' ? 'in' : 'out', currentTime(a));
 });
 
-effect(() => { const d = document.documentElement; d.lang = lang.value; d.dir = dir(); d.dataset.theme = theme.value; document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme.value === 'dark' ? '#101110' : '#F6F7F3'); });
+effect(() => { const d = document.documentElement; d.lang = lang.value; d.dir = dir(); d.dataset.theme = theme.value; document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme.value === 'dark' ? '#0B1122' : '#FAFAF7'); });
 let booted = false; effect(() => { lang.value; if (booted && screen.peek() === 'search') setTimeout(() => route(true)); });
 addEventListener('hashchange', () => { if (selected.value && innerWidth < 900) selected.value = null; route(); });
 addEventListener('beforeunload', e => { if (projects.value.some(p => !p.saved && p.scenes.some(s => s.items.length || s.text))) e.preventDefault(); });

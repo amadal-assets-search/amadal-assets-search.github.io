@@ -1,7 +1,7 @@
 import { AutoProcessor, AutoTokenizer, CLIPTextModelWithProjection, CLIPVisionModelWithProjection, env, pipeline, RawImage, type FeatureExtractionPipeline } from '@huggingface/transformers';
 import wasmUrl from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url';
 import mjsUrl from 'onnxruntime-web/ort-wasm-simd-threaded.mjs?url';
-import { CLIP, MODEL } from './semantic-model';
+import { CLIP, MODEL, WHISPER } from './semantic-model';
 
 env.allowLocalModels = false; env.useBrowserCache = true; env.cacheKey = 'amadal-search-models';
 env.backends.onnx.wasm!.wasmPaths = { wasm: new URL(wasmUrl, self.location.href).href, mjs: new URL(mjsUrl, self.location.href).href };
@@ -29,7 +29,14 @@ async function answer(a: Ask): Promise<Float32Array[]> {
   if (a.pictures) { const [prep, run] = await loadEyes(); return unit((await run(await prep(a.pictures.map(pixels)))).image_embeds); }
   const p = await load(), t = await p(a.texts!, { pooling: 'mean', normalize: true }), d = t.dims[1], all = t.data as Float32Array; return a.texts!.map((_, i) => all.slice(i * d, (i + 1) * d));
 }
-onmessage = async ({ data }: MessageEvent<Ask>) => {
+/* ---- voice: one recording, then the worker is ended by the page ---- */
+async function hear(samples: Float32Array, language?: string) {
+  const run = await pipeline('automatic-speech-recognition', WHISPER.id, { revision: WHISPER.revision, dtype: 'q8', device: 'wasm', progress_callback: progress }) as unknown as (x: Float32Array, o: object) => Promise<{ chunks?: { text: string; timestamp: [number, number | null] }[] }>;
+  postMessage({ type: 'loaded' }); const r = await run(samples, { return_timestamps: 'word', chunk_length_s: 30, stride_length_s: 5, task: 'transcribe', ...(language ? { language } : {}) });
+  return (r.chunks ?? []).map(c => ({ text: c.text.trim(), start: c.timestamp[0], end: c.timestamp[1] ?? c.timestamp[0] + .3 })).filter(c => c.text);
+}
+onmessage = async ({ data }: MessageEvent<Ask & { voice?: Float32Array; language?: string }>) => {
+  if (data.voice) { try { postMessage({ id: data.id, words: await hear(data.voice, data.language) }); } catch (e) { postMessage({ id: data.id, error: (e as Error).message }); } return; }
   try { postMessage({ id: data.id, vectors: await answer(data) }); }
   catch (e) { pipe = words = eyes = undefined; postMessage({ id: data.id, error: (e as Error).message }); }
 };

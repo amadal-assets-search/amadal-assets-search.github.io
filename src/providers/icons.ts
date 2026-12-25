@@ -35,7 +35,7 @@ export const icons: Provider = {
     const hits = q.text.trim() ? ms.search(q.text, { combineWith: 'AND' }) : [];
     const found = hits.length ? hits : ms.search(q.text, { combineWith: 'OR' });
     const list = [...new Set([...(exact ? [exact] : []), ...found.map(h => rows[h.id as number])])];
-    const styles = q.filters.style ? [q.filters.style] : (['outline', 'filled'] as const);
+    const one = q.filters.style; if (one === 'colour') return { items: [], more: false }; const styles: ('outline' | 'filled')[] = one === 'outline' || one === 'filled' ? [one] : ['outline', 'filled'];
     // An icon named exactly after the idea beats one that only lists it as a tag. "-off", "-minus" and similar are interface states, not pictures.
     const names = q.text.trim().toLowerCase().split(/\s+/), STATE = /-(off|minus|plus|x|check|cancel|pause|search|share|cog|code|dollar|exclamation|question|bolt|pin|star|heart|up|down|edit|spark)$/, value = (r: Row) => { const own = r[0].split('-'), hit = names.filter(n => own.includes(n)).length / names.length, asked = names.includes(own[own.length - 1]); return (r === exact ? 1.6 : .35 + hit * .75) * (!asked && STATE.test(r[0]) ? .45 : 1); };
     list.sort((a, b) => value(b) - value(a));

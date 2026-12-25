@@ -12,7 +12,7 @@ export function stored<T>(key: string, fallback: T) {
 let resetting = false;
 const guess = (navigator.languages ?? [navigator.language]).map(l => l.slice(0, 2)).find(l => ['ar', 'fr', 'en'].includes(l)) as Lang | undefined;
 export const lang = stored<Lang>('lang', guess ?? 'en');
-export const theme = stored<'dark' | 'light'>('theme', 'dark');
+export const theme = stored<'dark' | 'light'>('theme', 'light');
 export const mode = stored<'auto' | 'quick' | 'smart'>('mode', 'auto');
 export const clientMode = stored('client', false);
 export const localOnly = stored('localOnly', false);
@@ -20,11 +20,18 @@ export const dataSaver = stored('dataSaver', !!(navigator as Navigator & { conne
 export const keepRecent = stored('keepRecent', false);
 export const recent = stored<string[]>('recent', []);
 export const learn = stored('learn', true);
-export const view = stored<'film' | 'grid' | 'compact'>('view', 'film');
+export const view = stored<'film' | 'masonry' | 'grid' | 'compact'>('view', 'film');
+/** Where to look, which is a separate choice from how the words are read. */
+export const where = stored<'all' | 'web' | 'stock' | 'local'>('where', 'all');
+export const fontSample = stored('fontSample', '');
 export const panel = stored('panel', 440);
 export const thumbSize = stored('thumb', 260);
 export const visualStyle = stored('style', '');
 export const personal = stored<Record<string, string>>('personal', {});
+/** Words explained inside a project stay with that project. Older ones, saved before projects had their own, keep working everywhere. */
+export const personalBy = stored<Record<string, Record<string, string>>>('personalBy', {});
+export const wordsFor = (project: string) => ({ ...personal.value, ...personalBy.value[project] });
+export function learnWord(project: string, word: string, keyword: string) { if (project === 'none') personal.value = { ...personal.value, [word]: keyword }; else personalBy.value = { ...personalBy.value, [project]: { ...personalBy.value[project], [word]: keyword } }; }
 export const semanticOn = stored('semantic', false);
 const isAsset = (a: unknown): a is Asset => { const x = a as Asset; return !!x && typeof x.id === 'string' && typeof x.title === 'string' && typeof x.kind === 'string' && Array.isArray(x.tags); };
 export const favorites = stored<Asset[]>('favorites', []);

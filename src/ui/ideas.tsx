@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { localOnly, personal } from '../lib/prefs';
+import { learnWord, localOnly } from '../lib/prefs';
 import { t } from '../lib/i18n';
 import * as e from '../engine';
 import { normalize } from '../nlp/normalize';
@@ -16,7 +16,7 @@ function Edit({ c, close }: { c: Chip; close: () => void }) {
   const [v, set] = useState(c.query), [keep, setKeep] = useState(false);
   return <form class="sugedit" onSubmit={ev => {
     ev.preventDefault(); const q = v.trim(); if (!q) return; close();
-    if (keep && c.unknown && c.why) personal.value = { ...personal.value, [normalize(c.why.split(' ')[0])]: q };
+    if (keep && c.unknown && c.why) learnWord(e.scope.value, normalize(c.why.split(' ')[0]), q);
     if (q === c.query && c.active) return;
     put(c, { key: c.key === 'new' ? 'own:' + q : c.key, query: q, label: q, active: true, unknown: false, excluded: false, negated: false, icons: undefined, sfx: undefined, music: undefined, motion: undefined, photo: undefined, drawing: undefined, alts: undefined });
   }} onKeyDown={ev => { if (ev.key === 'Escape') { ev.stopPropagation(); close(); } }}>

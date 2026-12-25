@@ -7,7 +7,7 @@ interface Hit {
   source?: string; provider?: string; tags?: { name: string }[] | null; width?: number | null; height?: number | null; filetype?: string | null; filesize?: number | null; thumbnail?: string | null;
   duration?: number | null; waveform?: string | null; category?: string | null; alt_files?: { url: string; filetype?: string; filesize?: number; bit_rate?: number }[] | null;
 }
-const LICENSE: Record<string, string> = { cc0: 'cc0,pdm', by: 'cc0,pdm,by', sa: 'by-sa', nc: 'by-nc,by-nc-sa,by-nc-nd' };
+const LICENSE: Record<string, string> = { free: 'cc0,pdm,by,by-sa', client: 'cc0,pdm,by', cc0: 'cc0,pdm', by: 'cc0,pdm,by', sa: 'by-sa', nc: 'by-nc,by-nc-sa,by-nc-nd' };
 
 export function openverseUrl(kind: Kind, text: string, page: number, f: Filters, client: boolean) {
   const audio = kind === 'sfx' || kind === 'music', u = new URL((audio ? 'audio/' : 'images/'), API), p = u.searchParams;

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { panel } from '../lib/prefs';
+import { fontSample, localOnly, panel } from '../lib/prefs';
+import { archiveMedia } from '../providers/archive';
 import { isPicked, pick } from '../selection';
 import { useSignal } from '@preact/signals';
 import { credit, lic, licName } from '../lib/license';
@@ -14,19 +15,18 @@ import { addToScene, marks, setMark } from '../board';
 import * as player from '../player';
 import type { Asset, Kind } from '../types';
 import { closePreview, go, screen, selected, startAt } from './nav';
-import { FavBtn, IconArt, Wave } from './tile';
+import { FavBtn, IconArt, Spec, Wave } from './tile';
 import { Icon, IconBtn, bytes, copy, fmtFine, toast } from './bits';
 
-export async function openSource(a: Asset) { if (a.page) window.open(a.page, '_blank', 'noopener,noreferrer'); }
 const progress = { ctl: null as AbortController | null };
 export async function download(a: Asset, url?: string) {
-  if (!canDownload(a)) { openSource(a); return; }
+  if (!canDownload(a)) { toast(t('dlBlocked')); return; }
   progress.ctl?.abort(); const ctl = progress.ctl = new AbortController();
   try {
     toast(t('downloading', { p: '' })); let shown = 0;
     const { blob, name } = await assetBlob(a, url, ctl.signal, (d, total) => { if (Date.now() - shown < 200) return; shown = Date.now(); toast(t('downloading', { p: total ? Math.round(d / total * 100) + '%' : bytes(d) }), { label: t('cancel'), run: () => ctl.abort() }); });
     save(blob, name); toast(t('downloaded'));
-  } catch { if (ctl.signal.aborted) return toast(t('cancel')); if (a.page) { openSource(a); toast(t('dlBlocked')); } else toast(t('mediaFail')); }
+  } catch { if (ctl.signal.aborted) return toast(t('cancel')); toast(a.page ? t('dlBlocked') : t('mediaFail')); }
 }
 export function similar(a: Asset) { similarTo(a); if (selected.value) selected.value = null; toast(t('similarNote')); if (screen.value !== 'search') go('search', { tab: a.kind }); else history.replaceState(null, '', location.hash.replace(/tab=\w+/, 'tab=' + tab.value)); scrollTo({ top: 0 }); }
 export function putInScene(a: Asset) { const n = addToScene(a, a.matchedBy ?? ''); toast(t('addedScene', { x: t('sceneN', { n }) })); }
@@ -74,28 +74,29 @@ function Grip() {
     onKeyDown={e => { const out = e.key === (rtl ? 'ArrowRight' : 'ArrowLeft'), into = e.key === (rtl ? 'ArrowLeft' : 'ArrowRight'); if (out || into) { e.preventDefault(); e.stopPropagation(); by(out ? 24 : -24); } }} />;
 }
 /** Says when a shot was found with a wider wording than the place that was asked for. */
-function placeOpen(a: Asset) { const c = chips.value.find(x => x.active && x.place && (a.matchedBy === x.query || x.alts?.includes(a.matchedBy ?? '') || x.photo?.some(p => a.matchedBy?.startsWith(p)))); return c?.place && a.provider !== 'peeps' && !a.file && !coverage(c.place, a) ? c.place : ''; }
+function placeOpen(a: Asset) { const c = chips.value.find(x => x.active && x.place && (a.matchedBy === x.query || x.alts?.includes(a.matchedBy ?? '') || x.photo?.some(p => a.matchedBy?.startsWith(p)))); return c?.place && a.kind !== 'icon' && a.provider !== 'peeps' && !a.file && !coverage(c.place, a) ? c.place : ''; }
 export function Preview() {
   const a = selected.value!, box = useRef<HTMLDivElement>(null), [q, setQ] = useState(-1), [z, setZ] = useState(false), [bad, setBad] = useState(false), ink = useSignal(INKS[0]), stroke = useSignal(1.75);
+  useEffect(() => { if (a.provider === 'archive' && !a.preview) archiveMedia(a).then(m => { if (selected.value?.id === a.id) selected.value = { ...selected.value, ...m }; }, () => {}); }, [a.id]);
   useEffect(() => { setQ(-1); setZ(false); setBad(false); box.current?.scrollTo(0, 0); box.current?.focus({ preventScroll: true }); }, [a.id]);
   const snd = a.kind === 'sfx' || a.kind === 'music', lottie = a.format === 'json', vid = !lottie && (a.kind === 'video' || a.kind === 'motion'), playable = a.variants?.filter(v => !/\.(mov|avi)$/i.test(v.url)) ?? [];
-  const src = localUrl(a) ?? (q >= 0 ? playable[q]?.url : a.preview) ?? '', vector = !!a.svg || a.provider === 'peeps', playingNow = player.now.value?.id === a.id && player.playing.value, big = a.kind !== 'icon' && !vid && !snd && !lottie;
+  const src = localUrl(a) ?? (q >= 0 ? playable[q]?.url : a.preview) ?? '', art = ['peeps', 'fluent', 'flags'].includes(a.provider), font = a.kind === 'font', vector = !!a.svg || art, playingNow = player.now.value?.id === a.id && player.playing.value, big = a.kind !== 'icon' && !font && !vid && !snd && !lottie;
   const row = (k: string, v?: preact.ComponentChildren) => <><dt>{k}</dt><dd>{v || <i>{t('unknown')}</i>}</dd></>;
   return <div ref={box} class="drawer" role="dialog" aria-label={a.title} tabIndex={-1}><Grip />
     <header><IconBtn n="chevron-left" cls="flip" label={t('prev')} onClick={() => step(-1)} /><IconBtn n="chevron-right" cls="flip" label={t('next')} onClick={() => step(1)} /><span class="gap" /><IconBtn n={isPicked(a.id) ? 'check' : 'plus'} cls={'pick-one' + (isPicked(a.id) ? ' on' : '')} label={isPicked(a.id) ? t('unpick') : t('pick')} pressed={isPicked(a.id)} onClick={() => pick(a)} /><FavBtn a={a} /><IconBtn n="x" label={t('close')} onClick={closePreview} /></header>
     <div class={'stagebox' + (a.provider === 'peeps' ? ' paper' : '') + (z ? ' z' : '')}>
-      {a.kind === 'icon' ? <IconArt a={a} size={150} color={ink.value} stroke={stroke.value} /> : lottie ? <Lottie a={a} /> : vid ? <Video key={a.id + q} a={a} src={src} /> : snd ? <div class="snd"><IconBtn n={playingNow ? 'player-pause' : 'player-play'} cls="pp" label={playingNow ? t('pause') : t('play')} onClick={() => player.toggle(a)} /><Wave key={a.id} a={a} h={72} big />{player.failed.value === a.id && <p class="bad">{t('mediaFail')}</p>}</div>
-        : bad ? <p class="bad"><Icon n="alert-triangle" />{t('mediaFail')}</p> : <img src={a.provider === 'peeps' || a.file ? src : z ? src : a.thumb ?? src} alt={a.title} onError={() => setBad(true)} onClick={() => setZ(!z)} />}
+      {font ? <Spec a={a} size={46} /> : a.kind === 'icon' ? <IconArt a={a} size={150} color={ink.value} stroke={stroke.value} /> : lottie ? <Lottie a={a} /> : vid ? <Video key={a.id + q} a={a} src={src} /> : snd ? <div class="snd"><IconBtn n={playingNow ? 'player-pause' : 'player-play'} cls="pp" label={playingNow ? t('pause') : t('play')} onClick={() => player.toggle(a)} /><Wave key={a.id} a={a} h={72} big />{player.failed.value === a.id && <p class="bad">{t('mediaFail')}</p>}</div>
+        : bad ? <p class="bad"><Icon n="alert-triangle" />{t('mediaFail')}</p> : <img src={art || a.file ? src : z ? src : a.thumb ?? src} alt={a.title} onError={() => setBad(true)} onClick={() => setZ(!z)} />}
       {big && <IconBtn n="zoom-in" cls="zoom" label={t('zoom')} pressed={z} onClick={() => setZ(!z)} />}
     </div>
     <div class="info"><h2 dir="auto">{a.title}</h2>
       <div class="acts"><button type="button" class={'btn' + (vector ? ' soft' : '')} onClick={() => putInScene(a)}><Icon n="plus" s={18} />{t('addScene')}</button>{!vector && (canDownload(a) ? <button type="button" class="btn soft" onClick={() => download(a, q >= 0 ? playable[q]?.url : undefined)}><Icon n="download" s={18} />{t('download')}</button> : null)}{a.page && <a class="btn soft" href={a.page} target="_blank" rel="noopener noreferrer"><Icon n="external-link" s={18} />{t('openSource')}</a>}</div>
-      {vector && <VectorTools a={a} ink={ink} stroke={stroke} />}{(vid || snd) && <Marks a={a} />}
+      {vector && <VectorTools a={a} ink={ink} stroke={stroke} />}{font && !localOnly.value && <label class="sample"><span>{t('sampleL')}</span><input dir="auto" value={fontSample.value} onInput={x => (fontSample.value = x.currentTarget.value.slice(0, 80))} /></label>}{a.license === 'unknown' && !a.file && <p class="hint warnt"><Icon n="alert-triangle" s={16} />{t('refOnly')}</p>}{(vid || snd) && <Marks a={a} />}
       {vid && playable.length > 1 && <label class="sel on"><span>{t('quality')}</span><select value={q} onChange={e => setQ(+e.currentTarget.value)}><option value={-1}>{a.previewIs === 'preview' ? t('isPreview') : t('isOriginal')}</option>{playable.map((v, i) => <option value={i}>{v.label}{v.height ? ` · ${v.height}p` : ''}{v.bytes ? ` · ${bytes(v.bytes)}` : ''}</option>)}</select></label>}
       <dl>{row(t('creator'), a.creator && (a.creatorUrl ? <a href={a.creatorUrl} target="_blank" rel="noopener noreferrer"><bdi>{a.creator}</bdi></a> : <bdi>{a.creator}</bdi>))}
         {a.license !== 'local' && row(t('license'), licName(a) && a.license !== 'unknown' && (a.licenseUrl ?? lic(a).url ? <a href={a.licenseUrl ?? lic(a).url} target="_blank" rel="noopener noreferrer"><bdi>{licName(a)}</bdi></a> : licName(a)))}
         {row(t('provider'), a.file ? <bdi>{a.path}</bdi> : [providerName(a.provider), a.source].filter(Boolean).join(' · '))}
-        {!snd && a.kind !== 'icon' && row(t('dimensions'), a.width && a.height && !vector ? <bdi>{a.width} × {a.height}</bdi> : vector ? 'SVG' : undefined)}{(vid || snd) && row(t('duration'), a.duration ? <bdi>{fmtFine(a.duration)}</bdi> : undefined)}
+        {!snd && !font && a.kind !== 'icon' && row(t('dimensions'), a.width && a.height && !vector ? <bdi>{a.width} × {a.height}</bdi> : vector ? 'SVG' : undefined)}{(vid || snd) && row(t('duration'), a.duration ? <bdi>{fmtFine(a.duration)}</bdi> : undefined)}
         {row(t('format'), a.format?.toUpperCase())}{!vector && row(t('fileSize'), a.bytes && <bdi>{bytes(a.bytes)}</bdi>)}{a.date && row(t('added'), new Date(a.date).toLocaleDateString(lang.value === 'ar' ? 'ar-MA-u-nu-latn' : lang.value))}
         {(snd || vid) && !a.file && row(t('quality'), a.previewIs === 'preview' ? t('isPreview') : t('isOriginal'))}{a.matchedBy && row(t('foundBy'), <bdi>{a.matchedBy}</bdi>)}</dl>
       {placeOpen(a) && <p class="hint"><Icon n="info-circle" s={16} />{t('placeOpen', { p: placeOpen(a) })}</p>}

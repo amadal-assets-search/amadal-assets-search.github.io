@@ -1,23 +1,25 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { dataSaver, isFav, thumbSize, toggleFav } from '../lib/prefs';
+import { dataSaver, fontSample, isFav, localOnly, thumbSize, toggleFav } from '../lib/prefs';
 import { licName } from '../lib/license';
 import { isPicked, pick, pickTo, remember } from '../selection';
 import { signal } from '@preact/signals';
-import { num, t } from '../lib/i18n';
+import { num, t, type Key } from '../lib/i18n';
 import { iconSvg } from '../providers/icons';
 import { localUrl, setLocalMeta } from '../providers/local';
 import { waveform } from '../providers/openverse';
-import { peaks, canFetch, fetchBlob } from '../lib/download';
-import { looksReady, providerName, reference, teach } from '../engine';
-import { likeness } from '../lib/perceptual';
+import { peaks, canDownload, canFetch, fetchBlob } from '../lib/download';
+import { loadFont } from '../providers/fonts';
+import { groups, matchOf, providerName, query, refBy, reference, tab, teach } from '../engine';
 import * as player from '../player';
 import type { Asset } from '../types';
 import { focusId, open, selected } from './nav';
-import { Icon, IconBtn, fmt } from './bits';
+import { REFBY } from './results';
+import { download, putInScene, similar } from './preview';
+import { Icon, IconBtn, fmt, type Glyph } from './bits';
 
-export function FavBtn({ a }: { a: Asset }) { const on = isFav(a.id); return <IconBtn n={on ? 'heart-filled' : 'heart'} cls={'fav' + (on ? ' on' : '')} label={on ? t('unfav') : t('fav')} pressed={on} onClick={e => { e.stopPropagation(); if (toggleFav(a)) teach(a, 1); }} />; }
+export function FavBtn({ a }: { a: Asset }) { const on = isFav(a.id); return <IconBtn n={on ? 'bookmark-filled' : 'bookmark'} cls={'fav' + (on ? ' on' : '')} label={on ? t('unfav') : t('fav')} pressed={on} onClick={e => { e.stopPropagation(); if (toggleFav(a)) teach(a, 1); }} />; }
 /** Picks a shot for the dock. With Shift it picks everything since the last one. */
-export function PickBtn({ a, list }: { a: Asset; list: string }) { const on = isPicked(a.id); return <IconBtn n={on ? 'check' : 'plus'} cls={'pick-one' + (on ? ' on' : '')} label={`${on ? t('unpick') : t('pick')}: ${a.title}`} pressed={on} onClick={e => { e.stopPropagation(); e.shiftKey ? pickTo(a, list) : pick(a, list); }} />; }
+export function PickBtn({ a, list }: { a: Asset; list: string }) { const on = isPicked(a.id); return <IconBtn n="check" cls={'pick-one' + (on ? ' on' : '')} label={`${on ? t('unpick') : t('pick')}: ${a.title}`} pressed={on} onClick={e => { e.stopPropagation(); e.shiftKey ? pickTo(a, list) : pick(a, list); }} />; }
 
 export function IconArt({ a, size = 40, color, stroke }: { a: Asset; size?: number; color?: string; stroke?: number }) {
   const [svg, set] = useState('');
@@ -47,22 +49,42 @@ const ratio = (a: Asset) => a.width && a.height ? Math.max(.5, Math.min(2.4, a.w
 const sizeOf = (a: Asset) => !a.width || !a.height || a.format === 'svg' ? '' : a.kind === 'video' ? (Math.min(a.width, a.height) >= 2160 ? '4K' : Math.min(a.width, a.height) + 'p') : `${a.width} × ${a.height}`;
 const from = (a: Asset) => a.file ? t('localTab') : providerName(a.provider);
 
+const AddBtn = ({ a }: { a: Asset }) => <IconBtn n="plus" cls="add-one" label={t('addScene')} onClick={e => { e.stopPropagation(); putInScene(a); }} />;
+const icon0 = (a: Asset) => a.kind === 'icon';
+const KIND: Partial<Record<Asset['kind'], [Glyph, Key]>> = { image: ['photo', 'photo1'], video: ['movie', 'video'], motion: ['sparkles', 'motion'], illustration: ['brush', 'illustration'] };
+
 export function Tile({ a, list, box, whole }: { a: Asset; list: string; box?: { w: number; h: number }; whole?: boolean }) {
-  const [bad, setBad] = useState(false), ref = reference.value, l = ref ? looksReady.value.get(a.id) : null, sel = selected.value?.id === a.id, picked = isPicked(a.id); remember(a);
-  const video = a.kind === 'video' || (a.kind === 'motion' && a.format !== 'json'), icon = a.kind === 'icon';
-  return <article class={'tile ' + a.kind + (sel ? ' picked' : '') + (picked ? ' chosen' : '') + (a.provider === 'peeps' ? ' paper' : '') + (whole ? ' whole' : '') + (box && box.w < 210 ? ' tiny' : '')} data-id={a.id} data-list={list}>
+  const [bad, setBad] = useState(false), ref = reference.value, match = ref && !icon0(a) ? matchOf(a) : -1, sel = selected.value?.id === a.id, picked = isPicked(a.id), kind = KIND[a.kind]; remember(a);
+  const video = a.kind === 'video' || (a.kind === 'motion' && a.format !== 'json'), icon = a.kind === 'icon', px = sizeOf(a), short = a.kind === 'video' ? px : Math.max(a.width ?? 0, a.height ?? 0) >= 3840 && a.format !== 'svg' ? '4K' : '';
+  return <article class={'tile ' + a.kind + (sel ? ' picked' : '') + (picked ? ' chosen' : '') + (a.provider === 'peeps' ? ' paper' : '') + (whole ? ' whole' : '') + (box && box.w < 200 ? ' tiny' : '')} data-id={a.id} data-list={list}>
     <button type="button" class="open" onClick={e => e.shiftKey ? pickTo(a, list) : e.ctrlKey || e.metaKey ? pick(a, list) : open(a)} onFocus={() => (focusId.value = a.id)} onPointerEnter={() => (focusId.value = a.id)} aria-label={a.title}>
       <div class="frame" style={box ? { height: box.h + 'px' } : { aspectRatio: icon ? '1' : video ? '16/9' : String(ratio(a)) }}>
         {icon ? <IconArt a={a} size={Math.round(thumbSize.value / 6)} /> : video ? <HoverVideo a={a} /> : a.format === 'json' ? <span class="ph"><Icon n="sparkles" s={32} /></span>
-          : bad ? <span class="ph"><Icon n="alert-triangle" /></span> : <img src={localUrl(a) ?? a.thumb} alt="" loading="lazy" decoding="async" onError={() => setBad(true)} onLoad={e => a.file && setLocalMeta(a.id, { width: e.currentTarget.naturalWidth, height: e.currentTarget.naturalHeight })} />}
-        {!icon && <span class="scrim"><b dir="auto">{a.title}</b><small>{[sizeOf(a), from(a), licName(a) || (a.file ? '' : t('unknown'))].filter(Boolean).join(' · ')}</small></span>}
-        {a.duration !== undefined && video && <span class="dur">{fmt(a.duration)}</span>}
-        {a.provider === 'pixabay' && <span class="src">Pixabay</span>}
-        {l && ref && <span class="dur like">{num(Math.round(likeness(ref.look, l) * 100))}</span>}
+          : bad || !(a.thumb || a.file) ? <span class="ph"><Icon n="alert-triangle" /></span> : <img src={localUrl(a) ?? a.thumb} alt="" loading="lazy" decoding="async" onError={() => setBad(true)} onLoad={e => a.file && setLocalMeta(a.id, { width: e.currentTarget.naturalWidth, height: e.currentTarget.naturalHeight })} />}
+        {!icon && <span class="scrim"><b dir="auto">{a.title}</b><small>{[px, from(a), licName(a) || (a.file ? '' : t('unknown'))].filter(Boolean).join(' · ')}</small></span>}
+        {!icon && <span class="tags2">{a.duration !== undefined && video ? <span class="pill time"><Icon n="player-play" s={13} />{fmt(a.duration)}</span> : <i />}{ref && match >= 0 ? <span class="pill like">{t(REFBY[refBy.value])} {num(Math.round(match * 100))}</span> : kind && <span class="pill"><Icon n={kind[0]} s={14} />{a.provider === 'pixabay' ? <span class="src">Pixabay</span> : t(kind[1])}{short && <><s /><span class="q">{short}</span></>}</span>}</span>}
       </div>
       {icon && <span class="cap"><b dir="auto">{a.title}</b></span>}
-    </button><div class="over"><FavBtn a={a} /><PickBtn a={a} list={list} /></div>
+    </button><PickBtn a={a} list={list} /><div class="over"><FavBtn a={a} /><AddBtn a={a} /></div>{!icon && <div class="under"><IconBtn n="sparkles" label={t('findSimilar')} onClick={() => similar(a)} />{canDownload(a) && !a.file && <IconBtn n="download" label={t('download')} onClick={() => download(a)} />}</div>}
   </article>;
+}
+/** A font's own letters, loaded once the card is on screen. */
+export function Spec({ a, size }: { a: Asset; size?: number }) {
+  const box = useRef<HTMLDivElement>(null), [face, set] = useState(''), [bad, setBad] = useState(false), ar = a.tags.includes('arabic'), typed = fontSample.value || (tab.value === 'font' && groups.value.font.pulls.some(p => p.sample) ? query.value.slice(0, 60) : ''), text = typed || (ar ? 'أهلا بالعالم Hello' : 'Amadal Creative');
+  useEffect(() => { if (localOnly.value) return; const o = new IntersectionObserver(x => { if (x.some(i => i.isIntersecting)) { o.disconnect(); loadFont(a).then(set, () => setBad(true)); } }, { rootMargin: '200px' }); o.observe(box.current!); return () => o.disconnect(); }, [a.id, localOnly.value]);
+  return <div ref={box} class="spec" dir="auto" style={{ fontFamily: face || 'inherit', opacity: face ? 1 : .35, ...(size ? { fontSize: size + 'px' } : {}) }}>{localOnly.value ? <small>{t('sampleOff')}</small> : bad ? <small>{t('mediaFail')}</small> : text}</div>;
+}
+export function FontTile({ a, list }: { a: Asset; list: string }) {
+  remember(a); return <article class={'tile font' + (selected.value?.id === a.id ? ' picked' : '') + (isPicked(a.id) ? ' chosen' : '')} data-id={a.id} data-list={list}>
+    <button type="button" class="open" onClick={() => open(a)} onFocus={() => (focusId.value = a.id)} onPointerEnter={() => (focusId.value = a.id)} aria-label={a.title}><div class="frame"><Spec a={a} /></div><span class="cap"><b>{a.title}</b><small>{[a.tags.includes('arabic') && t('arabicF'), licName(a).replace('SIL Open Font License', 'OFL'), a.format?.toUpperCase()].filter(Boolean).join(' · ')}</small></span></button>
+    <PickBtn a={a} list={list} /><div class="over"><FavBtn a={a} /><AddBtn a={a} /></div></article>;
+}
+/** A sound inside the mixed gallery. */
+export function SoundCard({ a, list }: { a: Asset; list: string }) {
+  remember(a); const mine = player.now.value?.id === a.id, on = mine && player.playing.value;
+  return <article class={'tile sound' + (isPicked(a.id) ? ' chosen' : '')} data-id={a.id} data-list={list} style={{ height: '100%' }}><div class="scard frame">
+    <IconBtn n={on ? 'player-pause' : 'player-play'} cls="pp" label={(on ? t('pause') : t('play')) + ' ' + a.title} onClick={() => player.toggle(a)} /><Wave a={a} />
+    <button type="button" class="open" onClick={() => open(a)} onFocus={() => (focusId.value = a.id)} onPointerEnter={() => (focusId.value = a.id)}><b dir="auto">{a.title}</b><span dir="ltr">{a.duration ? fmt(a.duration) : ''}</span></button></div><PickBtn a={a} list={list} /><div class="over"><FavBtn a={a} /><AddBtn a={a} /></div></article>;
 }
 
 const waves = new Map<string, Promise<number[]>>();
