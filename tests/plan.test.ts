@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { plan, splitScript, topConcepts } from '../src/nlp/plan';
+import { plan, splitScript, topConcepts, wider } from '../src/nlp/plan';
 import { normalize } from '../src/nlp/normalize';
 import holdout from './holdout.json';
 const p = (t: string) => plan(t, { lang: 'en' });
@@ -56,4 +56,8 @@ describe('acceptance queries', () => {
     const semantic = [{ id: 'heart_health', score: .09, sure: true }, { id: 'news', score: .08, sure: true }];
     for (const q of ['Tunisia', 'تونس', 'Cristiano Ronaldo', 'blank notebook']) { const r = plan(q, { lang: 'en', semantic }); expect(r.chips.filter(c => c.active).map(c => c.query)).toEqual(active(q)); expect(r.chips.some(c => c.concept === 'heart_health')).toBe(false); }
   });
+});
+it('a drone search with nothing clear asks wider without losing the shot or the town', () => {
+  expect(wider('Agadir drone').map(x => x.q)).toEqual(['Agadir aerial', 'Morocco drone', 'Agadir']); expect(wider('Agadir drone').map(x => x.whole)).toEqual([true, false, false]);
+  expect(wider('Agadir beach')).toEqual([]); expect(wider('"Agadir drone"')).toEqual([]);
 });

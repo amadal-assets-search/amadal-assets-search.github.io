@@ -93,6 +93,18 @@ export function relax(asked: string): string | undefined {
   while (keep.length && STOP.has(normalize(keep[0]))) keep.shift(); while (keep.length && STOP.has(normalize(keep[keep.length - 1]))) keep.pop();
   return keep.length < raw.length && keep.filter(w => !STOP.has(normalize(w))).length > 1 ? keep.join(' ') : undefined;
 }
+const MOROCCAN = new Set('Agadir Marrakech Casablanca Rabat Fes Tangier Essaouira Meknes Ouarzazate Merzouga Chefchaouen Tetouan Oujda Laayoune Dakhla Taroudant'.split(' '));
+/**
+ * Free footage of one town from the air is rare. When such a search finds nothing clear: the other name for the shot, then the same
+ * shot across the country, then the town filmed any other way. `whole` marks a wording that still says everything that was typed.
+ */
+export function wider(asked: string): { q: string; whole: boolean; place?: string }[] {
+  if (/"/.test(asked)) return []; const raw = asked.trim().split(/\s+/), shot = raw.findIndex(w => modifierOf([normalize(w)]) === 'aerial'); if (shot < 0 || raw.length < 2) return [];
+  const rest = raw.filter((_, i) => i !== shot).join(' '), town = placeOf(tokenize(rest))?.name, swap = /^drone?$/i.test(raw[shot]) ? 'aerial' : 'drone', out: { q: string; whole: boolean; place?: string }[] = [{ q: `${town ?? rest} ${swap}`, whole: true }];
+  if (town && MOROCCAN.has(town)) out.push({ q: 'Morocco drone', whole: false, place: town });
+  if (town) out.push({ q: town, whole: false });
+  return out;
+}
 export interface PlanOptions { lang: Lang; style?: string; semantic?: { id: string; score: number; sure?: boolean }[]; personal?: Record<string, string> }
 
 const uniq = <T,>(a: T[]) => [...new Set(a)];

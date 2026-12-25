@@ -1,5 +1,5 @@
 import { batch, computed, signal } from '@preact/signals';
-import { byId, isSentence, plan, splitScript, type Plan } from './nlp/plan';
+import { byId, isSentence, plan, splitScript, type Plan, wider } from './nlp/plan';
 import { isArabic, normalize, tokenize } from './nlp/normalize';
 import { facets, type Facet } from './facets';
 import { ProviderError } from './lib/net';
@@ -17,7 +17,7 @@ import { web } from './providers/companion';
 import { local, localFiles, searchLocal } from './providers/local';
 import { freesound, pixabay } from './providers/backend';
 import { semantic } from './semantic';
-import { coverage, score as rate, STRONG, type Wanted } from './rank';
+import { coverage, score as rate, type Wanted } from './rank';
 import type { Asset, Chip, Filters, Kind, Provider, Tab } from './types';
 
 const isClient = () => prefs.clientMode.value;
@@ -49,7 +49,7 @@ export async function findSubjects(f: Blob, items: Asset[]) { comparing?.abort()
 export const matchOf = (a: Asset): number => { const r = reference.value, l = looksReady.value.get(a.id); if (!r) return -1; if (refBy.value === 'subject') return subjects.value.get(a.id) ?? -1; return l ? likeness(r.look, l, refBy.value) : -1; };
 
 export interface Fail { provider: string; kind: ProviderError['kind']; retryAt?: number }
-interface Pull { provider: Provider; q: string; asked: string; chip: number; page: number; more: boolean; items: Asset[]; sample?: boolean }
+interface Pull { provider: Provider; q: string; asked: string; /** What was really wanted, when the wording had to leave part of it out. */ meant?: string; chip: number; page: number; more: boolean; items: Asset[]; sample?: boolean }
 export interface Group { kind: Kind; pulls: Pull[]; items: Asset[]; pending: number; fails: Fail[]; notes: { from: string; to: string; place?: string }[]; loose: number; total?: number; started: boolean }
 const empty = (kind: Kind): Group => ({ kind, pulls: [], items: [], pending: 0, fails: [], notes: [], loose: 0, started: false });
 export const groups = signal<Record<Kind, Group>>(Object.fromEntries(KINDS.map(k => [k, empty(k)])) as Record<Kind, Group>);
@@ -67,7 +67,7 @@ const canonical = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/
 /** What a candidate is measured against: the idea it was asked for, other names for the same idea, and what to keep away from. */
 function wantedFor(p: Pull): Wanted {
   const c = mode.value === 'smart' ? chips.value.find(x => x.active && (x.alts?.includes(p.asked) || x.query === p.asked || [x.sfx, x.music, x.motion, x.photo, x.drawing].some(l => l?.includes(p.asked)))) : undefined, idea = c?.concept ? byId.get(c.concept) : undefined;
-  const own = !c || /^(?:typed|place|name):/.test(c.key); return { query: p.asked, placed: own, also: own ? [] : [...(c?.place ? [c.query.replace(c.place, '').trim()] : []), ...(idea?.literal ?? []), ...(idea?.photo ?? [])], avoid: chips.value.filter(x => x.negated && !x.excluded).flatMap(x => x.concept ? byId.get(x.concept)?.literal ?? [] : [x.query]), allow: [query.value, ...chips.value.filter(x => x.active).map(x => `${x.label} ${x.query}`)].join(' ') };
+  const own = !c || /^(?:typed|place|name):/.test(c.key); return { query: p.meant ?? p.asked, placed: own, also: own ? [] : [...(c?.place ? [c.query.replace(c.place, '').trim()] : []), ...(idea?.literal ?? []), ...(idea?.photo ?? [])], avoid: chips.value.filter(x => x.negated && !x.excluded).flatMap(x => x.concept ? byId.get(x.concept)?.literal ?? [] : [x.query]), allow: [query.value, ...chips.value.filter(x => x.active).map(x => `${x.label} ${x.query}`)].join(' ') };
 }
 export function merge(g: Pick<Group, 'kind' | 'pulls'>): Asset[] {
   const best = new Map<string, { asset: Asset; score: number; strong: boolean; off: boolean }>(), pages = new Map<string, string>(), own = g.kind === 'icon' || g.kind === 'font';
@@ -82,6 +82,8 @@ export function merge(g: Pick<Group, 'kind' | 'pulls'>): Asset[] {
       if (!had) best.set(id, r); else { had.strong ||= r.strong; had.off &&= r.off; had.score = Math.max(had.score, r.score) + .03; } // found twice: a small vote of confidence
     });
   }
+  // One event uploaded as twenty files with one name takes one good place, not five.
+  const seen = new Map<string, number>(); if (!own) [...best.values()].sort((x, y) => y.score - x.score).forEach(r => { const t = r.asset.title.trim().toLowerCase(); if (t.split(/\s+/).length < 3 || BUNDLED.has(r.asset.provider) || r.asset.file) return; const n = seen.get(t) ?? 0; seen.set(t, n + 1); r.score -= Math.min(.6, n * .2); });
   return [...best.values()].sort((x, y) => +y.strong - +x.strong || y.score - x.score).map(r => ({ ...r.asset, loose: !r.strong, off: r.off && !r.strong }));
 }
 const update = (k: Kind, f: (g: Group) => Group) => { groups.value = { ...groups.value, [k]: f(groups.value[k]) }; };
@@ -96,7 +98,10 @@ export function askFor(kind: Kind): string[] {
   return [...new Set(list)].slice(0, kind === 'icon' ? 9 : 3);
 }
 /** The next best wording for the same idea. Never a phrase with a word chopped off: "blank notebook" must not become "blank". */
-function otherWording(kind: Kind, asked: string): { q: string; place?: string }[] {
+function otherWording(kind: Kind, asked: string): { q: string; place?: string; whole?: boolean }[] {
+  return [...sameIdea(kind, asked), ...(kind === 'video' ? wider(asked) : [])];
+}
+function sameIdea(kind: Kind, asked: string): { q: string; place?: string }[] {
   const c = mode.value === 'smart' ? live().find(x => wordsFor(kind, x) === asked) : undefined;
   if (c) { const list = (kind === 'sfx' ? c.sfx?.slice(1) : kind === 'music' ? c.music?.slice(1) : kind === 'motion' ? c.motion?.slice(1) : kind === 'image' && c.photo ? [...(c.place ? [c.photo[0]] : []), ...c.photo.slice(1)] : c.alts) ?? []; return [...new Set(list)].filter(q => q && q !== asked).map(q => ({ q, place: c.place && !q.includes(c.place) ? c.place : undefined })); }
   const typed = currentPlan.value?.chips.find(x => x.key.startsWith('typed:') && x.query === asked); return (typed?.alts ?? []).map(q => ({ q })); // typed words: only another spelling, or the same words without a broad noun
@@ -126,16 +131,17 @@ async function load(kind: Kind, asks: string[], light: boolean, sig: AbortSignal
     if (scrollY > 240 && g.items.length) { const have = new Set(g.items.map(a => a.id)); n.items = [...g.items, ...all.filter(a => !have.has(a.id))]; } else n.items = all;
     n.loose = n.items.filter(a => a.loose).length; return n;
   };
+  const asked = new Map<Provider, Set<string>>(); // two ideas may widen to the same words: each source is asked once
   await Promise.all(jobs.map(async j => {
     try {
-      let q = j.q; const tried = new Set([q]);
+      let q = j.q, meant: string | undefined, extra = j.p.id === 'archive' ? 1 : 3; const tried = asked.get(j.p) ?? new Set(asks); asked.set(j.p, tried);
       for (;;) {
         const r = await j.p.search({ text: q, kind, page: 1, filters: filters.value, signal: sig }); if (sig.aborted) return;
         const items = r.items.map(a => ({ ...a, matchedBy: q })), used = q;
-        if (items.length) update(kind, g => add(g, { provider: j.p, q: used, asked: used, chip: j.chip, page: 1, more: r.more, items, sample: r.note === 'sample' }, r.total));
+        if (items.length) update(kind, g => add(g, { provider: j.p, q: used, asked: used, meant, chip: j.chip, page: 1, more: r.more, items, sample: r.note === 'sample' }, r.total));
         // Judge this idea on its own results, so a full first idea does not hide an empty second one.
-        const clear = items.filter(a => coverage(used, a) >= STRONG).length, next = j.p.local || (j.p.scarce && (items.length > 0 || j.p.id === 'openverse')) || kind === 'icon' || clear >= ENOUGH || spare < 1 ? undefined : otherWording(kind, j.q).find(o => !tried.has(o.q)); if (!next) break;
-        spare--; tried.add(next.q); q = next.q; update(kind, g => ({ ...g, notes: [...g.notes, { from: j.q, to: next.q, place: next.place }] }));
+        const clear = items.filter(a => rate({ query: meant ?? used, allow: query.value }, a, 0).strong).length, next = j.p.local || (j.p.scarce && (items.length > 0 || j.p.id === 'openverse')) || kind === 'icon' || clear >= ENOUGH ? undefined : otherWording(kind, j.q).find(o => !tried.has(o.q) && (o.whole === undefined ? spare > 0 : extra > 0 && !clear)); if (!next) break;
+        if (next.whole === undefined) spare--; else extra--; meant = next.whole === false ? j.q : undefined; tried.add(next.q); q = next.q; update(kind, g => ({ ...g, notes: [...g.notes, { from: j.q, to: next.q, place: next.place }] }));
         if (!outbound.value.includes(q)) outbound.value = [...outbound.value, q];
       }
       update(kind, g => ({ ...g, pending: g.pending - 1 }));

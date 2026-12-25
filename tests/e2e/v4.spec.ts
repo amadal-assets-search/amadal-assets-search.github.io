@@ -49,3 +49,11 @@ test('the library finds files by name and reads nothing out', async ({ page, con
   await page.getByRole('button', { name: 'Discover' }).first().click(); await expect.poll(() => sent.length).toBeGreaterThan(0);
 });
 test('Internet Archive is asked for titled, licensed files only', async ({ page, context }) => { const sent = await mock(context); await page.goto(url('Tunisia', 'video', 'auto')); await expect(page.locator('.tile').first()).toBeVisible(); const q = new URL(sent.find(u => u.startsWith('https://archive.org/'))!).searchParams.get('q')!; expect(q).toContain('title:"Tunisia"'); expect(q).toContain('licenseurl:*'); expect(q).not.toContain('subject:'); });
+test('a drone search answered only by army briefings asks wider and says so', async ({ page, context }) => {
+  const sent = await mock(context); await context.route('https://commons.wikimedia.org/**', async r => {
+    const s = new URL(r.request().url()).searchParams.get('gsrsearch') ?? ''; sent.push(s); const title = s.startsWith('Agadir drone') ? 'Inaugural drone academics during African Lion 26 in Agadir' : s.startsWith('Morocco drone') ? 'Morocco Swim Trek Drone' : s.startsWith('Agadir filetype') ? "Carnaval d'Agadir 2024" : '';
+    await r.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: title ? { query: { pages: [{ pageid: title.length, title: `File:${title}.webm`, index: 1, videoinfo: [{ url: 'https://upload.wikimedia.org/t.webm', descriptionurl: 'https://commons.wikimedia.org/wiki/' + title.length, mime: 'video/webm', thumburl: 'https://upload.wikimedia.org/t.png', extmetadata: {} }] }] } } : {} });
+  });
+  await page.goto(url('Agadir drone', 'video', 'auto')); await expect(page.locator('.tile')).toHaveCount(2); await expect(page.locator('.tile .open[aria-label*="Swim Trek"]')).toHaveCount(1);
+  await expect(page.getByText('Set aside, about something else: 1.')).toBeVisible(); await page.locator('.srcnote > button').click(); await expect(page.locator('.srcnote .pop')).toContainText('Morocco drone'); expect(sent.filter(s => / filetype:video/.test(s)).sort()).toEqual(['Agadir aerial filetype:video', 'Agadir drone filetype:video', 'Agadir filetype:video', 'Morocco drone filetype:video']);
+});
