@@ -34,7 +34,7 @@ export async function turnOn() {
 }
 export function turnOff() { clearTimeout(idle); worker?.terminate(); worker = null; vectors = []; semantic.value = { state: 'off', loaded: 0, total: 0 }; }
 /** Removes one model's files and leaves the other model alone. */
-export async function dropFiles(model: string) { try { const c = await caches.open('amadal-search-models'); for (const r of await c.keys()) if (r.url.includes(model)) await c.delete(r); } catch { /* nothing cached */ } }
+export async function dropFiles(model: string) { try { const c = await caches.open('amadal-search-models'); for (const r of await c.keys()) if (r.url.includes(model)) await c.delete(r); if (!(await c.keys()).some(r => r.url.includes('/resolve/'))) await caches.delete('amadal-search-models'); } catch { /* nothing cached */ } }
 export async function deleteModel() { turnOff(); await dropFiles(MODEL.id); }
 const digest = async (s: string) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].slice(0, 8).map(b => b.toString(16).padStart(2, '0')).join('');
 

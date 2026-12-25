@@ -26,7 +26,8 @@ export function open(a: Asset) {
 export function closePreview() {
   const id = selected.value?.id ?? '', o = opened, exact = o && o.id === id && Math.abs(scrollY - o.after) < 4 ? o.before : undefined; opened = null;
   hold(id, () => { selected.value = null; }, () => { if (exact !== undefined) scrollTo(0, exact); });
-  requestAnimationFrame(() => { const el = tileOf(id)?.querySelector<HTMLElement>('.open') ?? back; el?.focus({ preventScroll: true }); });
+  // If the person has already moved on, for example to the search box, their focus is left alone.
+  requestAnimationFrame(() => { if (document.activeElement && document.activeElement !== document.body && !document.activeElement.closest('.drawer')) return; const el = tileOf(id)?.querySelector<HTMLElement>('.open') ?? back; el?.focus({ preventScroll: true }); });
 }
 
 /* ---- addresses ---- */

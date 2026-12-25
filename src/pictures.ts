@@ -12,6 +12,7 @@ export const pictures = signal<{ state: 'off' | 'loading' | 'ready' | 'indexing'
 export const indexed = signal<Map<string, Entry>>(new Map());
 let worker: Worker | null = null, seq = 0, ctl: AbortController | null = null, idle: ReturnType<typeof setTimeout> | undefined;
 const waiting = new Map<number, { ok: (v: Float32Array[]) => void; no: (e: Error) => void }>();
+const state = (): string => pictures.value.state;
 const set = (n: Partial<typeof pictures.value>) => { pictures.value = { ...pictures.value, ...n }; };
 
 function start() {
@@ -23,7 +24,7 @@ function start() {
 function stop(why = new Error('stopped')) { clearTimeout(idle); worker?.terminate(); worker = null; waiting.forEach(w => w.no(why)); waiting.clear(); }
 const ask = (m: { warm?: boolean; captions?: string[]; pictures?: ImageBitmap[] }) => new Promise<Float32Array[]>((ok, no) => { clearTimeout(idle); const id = ++seq; waiting.set(id, { ok, no }); start().postMessage({ id, ...m }, m.pictures ?? []); }).finally(() => { idle = setTimeout(() => { if (!waiting.size) stop(); }, 120e3); }); // the memory is given back after two quiet minutes
 
-export async function turnOnPictures() { if (pictures.value.state === 'loading') return; set({ state: 'loading', loaded: 0, total: 0, error: undefined }); try { await ask({ warm: true }); set({ state: 'ready' }); } catch (e) { stop(); if (pictures.value.state === 'loading') set({ state: 'error', error: (e as Error).message.slice(0, 160) }); } }
+export async function turnOnPictures() { if (pictures.value.state === 'loading') return; set({ state: 'loading', loaded: 0, total: 0, error: undefined }); try { await ask({ warm: true }); set({ state: 'ready' }); } catch (e) { stop(); if (state() === 'loading') set({ state: 'error', error: (e as Error).message.slice(0, 160) }); } }
 export function cancelPictures() { ctl?.abort(); if (pictures.value.state === 'loading') { stop(); set({ state: 'off' }); } }
 /** Deletes the model files and every stored vector. The person's own files are never touched. */
 export async function deletePictures() {
@@ -55,12 +56,16 @@ export async function indexPictures(all: Asset[]) {
     } catch { if (!sig.aborted) bad++; }
     set({ done: ++done, bad });
   }
-  if (pictures.value.state === 'indexing') set({ state: 'ready' });
+  if (state() === 'indexing') set({ state: 'ready' });
 }
-/** Scores of this model for a true match sit around 0.25 to 0.35 and for anything else below about 0.22. */
-export const FLOOR = .23;
+/** Measured on 16 photos: right answers scored 0.245 to 0.310, and 16 subjects that no photo shows stayed at 0.241 or less, bar one near miss. A small sample, so matches are shown as possible ones. */
+export const FLOOR = .243;
 /** The best moment of each file, best file first. Text and pictures are compared only with this model's own vectors. */
 export function closest(q: Float32Array, index: Map<string, Entry>, files: Asset[]): Hit[] {
   return files.flatMap(a => { const e = index.get(a.id); if (!e) return []; let s = -1, k = 0; e.v.forEach((v, i) => { let d = 0; for (let j = 0; j < v.length; j++) d += v[j] * q[j]; if (d > s) { s = d; k = i; } }); return s >= FLOOR ? [{ a, s, t: a.kind === 'video' ? e.t[k] : undefined }] : []; }).sort((x, y) => y.s - x.s);
 }
-export async function findPictures(words: string, files: Asset[]) { const [q] = await ask({ captions: [`a photo of ${words}`] }); return closest(q, indexed.value, files); }
+/** Each wording is tried and a file keeps its best one, so plain English still counts when the planner has swapped it for an idea. */
+export async function findPictures(wordings: string[], files: Asset[]): Promise<Hit[]> {
+  const best = new Map<string, Hit>(); for (const q of await ask({ captions: wordings.map(w => `a photo of ${w}`) })) for (const h of closest(q, indexed.value, files)) if (h.s > (best.get(h.a.id)?.s ?? 0)) best.set(h.a.id, h);
+  return [...best.values()].sort((x, y) => y.s - x.s);
+}

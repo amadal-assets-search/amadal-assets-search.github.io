@@ -82,7 +82,7 @@ function Section({ kind, limit, children }: { kind: Kind; limit?: number; childr
       {limit && items.length > 0 && <button type="button" class="link" onClick={() => go('search', { tab: kind })}>{t('seeAll')}</button>}</header>
     {!items.length && busy ? <Skeleton kind={kind} /> : shown.length > 0 && <AssetList kind={kind} items={shown} />}
     {rest.length > 0 && !(busy && !clear.length) && <div class="weak"><p class="divide"><b>{clear.length ? t('looseT') : t('looseOnly')}</b> <span>{t('looseD')}</span></p><AssetList kind={kind} items={rest} list={kind + '-weak'} /></div>}
-    {!limit && !busy && !items.length && !g.fails.length && (e.askFor(kind).length ? <div class="none"><h2>{t('noResults', { x: e.askFor(kind)[0] })}</h2><p>{t('noResultsHint')}</p></div> : <div class="none"><h2>{e.query.value ? t('noKeywordKind') : t('startHint')}</h2></div>)}
+    {!limit && !busy && !items.length && !g.fails.length && (e.askFor(kind).length ? <div class="none"><h2>{t('noResults', { x: e.askFor(kind)[0] })}</h2><p>{t('noResultsHint')}</p></div> : <div class="none"><h2>{e.query.value ? t('noKeywordKind') : textGone.value ? t('textGone') : t('startHint')}</h2></div>)}
     {!limit && items.length > 0 && e.hasMore(kind) && <button type="button" class="btn soft morebtn" disabled={busy} onClick={() => e.loadMore(kind)}>{busy ? t('loading') : t('more')}</button>}{children}
   </section>;
 }
@@ -104,8 +104,8 @@ function LocalTab() {
 }
 /** Optional search inside the person's own pictures and clips. */
 function Pictures() {
-  const s = pictures.value, all = readable(localFiles.value), n = all.filter(a => indexed.value.has(a.id)).length, [hits, setHits] = useState<Hit[] | null>(null), words = e.chips.value.filter(c => c.active && !c.negated).map(c => c.query).slice(0, 3).join(' and ') || (/[\u0600-\u06ff]/.test(e.query.value) ? '' : e.query.value.trim());
-  useEffect(() => { if (!words || !n || s.state !== 'ready') { setHits(null); return; } let on = true; findPictures(words, all).then(h => on && setHits(h), () => {}); return () => { on = false; }; }, [words, n, s.state]);
+  const s = pictures.value, all = readable(localFiles.value), n = all.filter(a => indexed.value.has(a.id)).length, [hits, setHits] = useState<Hit[] | null>(null), typed = e.query.value.trim(), planned = e.chips.value.filter(c => c.active && !c.negated).map(c => c.query).slice(0, 3).join(' and '), wordings = [...new Set([typed.length < 40 && /^[\x20-\x7e]+$/.test(typed) ? typed.toLowerCase() : '', planned.toLowerCase()])].filter(Boolean), words = wordings.join(' · ');
+  useEffect(() => { if (!words || !n || s.state !== 'ready') { setHits(null); return; } let on = true; findPictures(wordings, all).then(h => on && setHits(h), () => {}); return () => { on = false; }; }, [words, n, s.state]);
   if (!all.length) return null;
   return <section class="note see"><div><b>{t('clipTitle')}</b><p>{t('clipBody')}</p></div>
     <div class="chips">{s.state === 'off' || s.state === 'error' ? <button type="button" class="btn soft" onClick={turnOnPictures}><Icon n="cpu-2" s={18} />{t('clipOn', { x: CLIP.mb })}</button> : s.state === 'loading' ? <><span class="tag">{t('semLoading', { x: s.total ? `${bytes(s.loaded)} / ${bytes(s.total)}` : '…' })}</span><button type="button" class="link" onClick={cancelPictures}>{t('cancel')}</button></>
