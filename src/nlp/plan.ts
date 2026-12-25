@@ -1,11 +1,11 @@
 import data from './concepts.json';
-import { DAY_WORDS, MODIFIERS, NEG, PLACES, STOP, STYLES, negatedVerb } from './lexicon';
+import { DAY_WORDS, MODIFIERS, NEG, OUTRANKS, PLACED, PLACES, STOP, STYLES, TOGETHER, negatedVerb } from './lexicon';
 import { distance, isArabic, normalize, tokenize, variants } from './normalize';
 import type { Chip, Lang, Lens } from '../types';
 
 export interface Concept {
   id: string; label: Record<Lang, string>; aliases: string[];
-  literal: string[]; emotional: string[]; metaphor: string[]; sfx: string[]; music: string[]; motion: string[]; icons: string[];
+  literal: string[]; emotional: string[]; metaphor: string[]; sfx: string[]; music: string[]; motion: string[]; icons: string[]; photo?: string[]; drawing?: string[];
 }
 export const CONCEPTS = data as Concept[];
 export const byId = new Map(CONCEPTS.map(c => [c.id, c]));
@@ -35,6 +35,8 @@ function negationScope(tokens: string[]): boolean[] {
       neg[j] = true;
     }
     if (t === 'pas' && i > 0) neg[i - 1] = true;
+    // Arabizi writes the wrapper as two words: "ma safertch". French "ma" (my) is never followed by such a verb.
+    if (t === 'ma' && /^[a-z0-9]{3,}(?:ch|sh|x)$/.test(tokens[i + 1] ?? '')) neg[i + 1] = true;
   });
   return neg;
 }
@@ -93,7 +95,9 @@ export function plan(text: string, opts: PlanOptions): Plan {
   let hits = findConcepts(text);
   // "Home" next to "came back to Morocco" is the same idea twice; and a named place should not also read as a generic word.
   hits = hits.filter(h => !(h.len === 1 && taken.has(h.at) && placeOf([tokens[h.at]]) && !h.concept.id.startsWith('home')));
-  const lexical = hits.filter(h => !h.negated), negated = hits.filter(h => h.negated);
+  for (const [a, b, id] of TOGETHER) { const x = hits.find(h => !h.negated && a.includes(h.concept.id)), y = hits.find(h => !h.negated && b.includes(h.concept.id)); if (x && y && !hits.some(h => h.concept.id === id)) hits.unshift({ ...x, concept: byId.get(id)!, score: x.score + y.score, via: `${x.via} + ${y.via}` }); }
+  const lower = new Set(hits.filter(h => !h.negated).flatMap(h => OUTRANKS[h.concept.id] ?? []));
+  const found = hits.filter(h => !h.negated), lexical = [...found.filter(h => !lower.has(h.concept.id)), ...found.filter(h => lower.has(h.concept.id))], negated = hits.filter(h => h.negated);
   const negIds = new Set(negated.map(h => h.concept.id));
 
   // Reciprocal rank fusion of the dictionary ranking and, when the model is on, the meaning ranking.
@@ -104,14 +108,14 @@ export function plan(text: string, opts: PlanOptions): Plan {
 
   const dayAt = tokens.findIndex((t, i) => /^\d+$/.test(t) && DAY_WORDS.has(tokens[i + 1] ?? ''));
   const L = opts.lang, place = places[0], suffix = [place, ...modifiers].filter(Boolean).join(' '), style = opts.style ? STYLES[opts.style] : '';
-  const compose = (q: string) => uniq([q, ...suffix.split(' ').filter(w => w && !q.toLowerCase().includes(w.toLowerCase())), style].filter(Boolean)).join(' ');
-  const chips: Chip[] = [];
+  const compose = (q: string, placed = true) => uniq([q, ...(placed ? suffix : modifiers.join(' ')).split(' ').filter(w => w && !q.toLowerCase().includes(w.toLowerCase())), style].filter(Boolean)).join(' ');
+  const chips: Chip[] = [], alt = (c: Concept, q: string) => uniq([compose(q, PLACED.has(c.id)) !== q ? q : '', ...c.literal.filter(x => x !== q)].filter(Boolean)).slice(0, 2);
   const add = (c: Concept, lens: Lens, q: string, active: boolean, why: string, label = lens === 'literal' ? c.label[L] : q) => {
-    const query = compose(q); if (chips.some(x => x.query === query)) return;
-    chips.push({ key: `${c.id}:${lens}:${q}`, concept: c.id, label, query, lens, why, active, place, sfx: c.sfx, music: c.music, motion: c.motion, icons: c.icons });
+    const here = PLACED.has(c.id), query = compose(q, here); if (chips.some(x => x.query === query)) return;
+    chips.push({ key: `${c.id}:${lens}:${q}`, concept: c.id, label, query, lens, why, active, place: here ? place : undefined, sfx: c.sfx, music: c.music, motion: c.motion, icons: c.icons, photo: c.photo, drawing: c.drawing, alts: lens === 'literal' ? alt(c, q) : query !== q ? [q] : undefined });
   };
   const viaOf = (c: Concept) => { const h = lexical.find(x => x.concept === c); return h ? h.via : '≈'; };
-  ordered.forEach((c, i) => c.literal[0] && add(c, 'literal', c.literal[0], i < 3, viaOf(c)));
+  ordered.forEach((c, i) => c.literal[0] && add(c, 'literal', c.literal[0], i < 3 && !lower.has(c.id), viaOf(c)));
   if (dayAt >= 0) { const c = byId.get('day_counter')!; add(c, 'literal', c.literal[0], ordered.length < 2, `${tokens[dayAt]} ${tokens[dayAt + 1]}`, `${c.label[L]} · ${tokens[dayAt]}`); }
   ordered.slice(0, 4).forEach(c => c.literal.slice(1, 3).forEach(q => add(c, 'similar', q, false, viaOf(c))));
   ordered.slice(0, 3).forEach(c => { c.emotional.slice(0, 1).forEach(q => add(c, 'emotional', q, false, viaOf(c))); c.metaphor.slice(0, 2).forEach(q => add(c, 'metaphor', q, false, viaOf(c))); });

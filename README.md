@@ -1,6 +1,6 @@
 # Amadal Assets Search
 
-A search page for short-form video: paste a line of script in Darija, Arabic, French or English and get icons, people illustrations, photos, clips and sounds with their licences, then arrange them on a scene board.
+A search page for short-form video: paste a line of script in Darija, Arabic, French or English and get icons, people illustrations, photos, clips and sounds with their licences, then arrange them on a scene board that exports a shot list (CSV), credits and a project file.
 
 Live: https://amadal-assets-search.github.io/
 
@@ -30,7 +30,15 @@ npm run e2e        # browser tests against the build (set CHROME_PATH to use an 
 | Freesound and Pixabay directly | Off until the private backend below is running. |
 | Other sites | Plain links that open a search in a new tab. |
 
-Script text stays in the browser. Only the short keywords shown on screen are sent to a source.
+Script text stays in the browser. Only the short keywords shown on screen are sent to a source. Sentences and Arabic text are kept out of the address bar too: only short keywords can appear in a link.
+
+## How results are chosen
+
+`src/nlp/plan.ts` turns the text into a few visual ideas, `src/engine.ts` asks the sources, and `src/rank.ts` orders what comes back by how well each title, tag and description covers the idea. A source's own order only breaks ties. Weak matches are shown under a divider instead of being removed.
+
+## Search inside your own pictures (experimental)
+
+In the Local tab, a person can turn on a picture model (CLIP, about 157 MB, downloaded once from Hugging Face after a click). It runs on their computer and matches keywords with photos and with frames taken from videos. File names, folders and pictures are never sent anywhere. The vectors stay in the browser, and one button deletes them with the model.
 
 ## Private backend (optional)
 

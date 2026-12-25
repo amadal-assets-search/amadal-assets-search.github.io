@@ -33,7 +33,9 @@ export async function turnOn() {
   } catch (e) { worker?.terminate(); worker = null; semantic.value = { state: 'error', loaded: 0, total: 0, error: (e as Error).message.slice(0, 160) }; }
 }
 export function turnOff() { clearTimeout(idle); worker?.terminate(); worker = null; vectors = []; semantic.value = { state: 'off', loaded: 0, total: 0 }; }
-export async function deleteModel() { turnOff(); try { await caches.delete('amadal-search-models'); } catch { /* nothing cached */ } }
+/** Removes one model's files and leaves the other model alone. */
+export async function dropFiles(model: string) { try { const c = await caches.open('amadal-search-models'); for (const r of await c.keys()) if (r.url.includes(model)) await c.delete(r); if (!(await c.keys()).some(r => r.url.includes('/resolve/'))) await caches.delete('amadal-search-models'); } catch { /* nothing cached */ } }
+export async function deleteModel() { turnOff(); await dropFiles(MODEL.id); }
 const digest = async (s: string) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].slice(0, 8).map(b => b.toString(16).padStart(2, '0')).join('');
 
 /** Cosine similarity on normalised vectors. Only the order is used: E5 scores sit close together and are not a confidence. */
