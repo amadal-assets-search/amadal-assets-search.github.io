@@ -10,10 +10,10 @@ import type { Asset } from '../types';
 import * as player from '../player';
 import { save } from '../lib/download';
 import { go } from './nav';
-import { IconArt } from './tile';
+import { IconArt, Spec } from './tile';
 import { copy, fmt, Icon, IconBtn, toast } from './bits';
 
-const Small = ({ a }: { a: Asset }) => a.kind === 'icon' ? <IconArt a={a} size={26} /> : a.kind === 'sfx' || a.kind === 'music' ? <Icon n="wave-sine" s={22} /> : a.kind === 'video' && a.file ? <video src={localUrl(a) + '#t=0.5'} muted preload="metadata" /> : <img src={localUrl(a) ?? a.thumb} alt="" />;
+const Small = ({ a }: { a: Asset }) => a.kind === 'icon' ? <IconArt a={a} size={26} /> : a.kind === 'font' ? <Icon n="typography" s={22} /> : a.kind === 'sfx' || a.kind === 'music' ? <Icon n="wave-sine" s={22} /> : a.kind === 'video' && a.file ? <video src={localUrl(a) + '#t=0.5'} muted preload="metadata" /> : <img src={localUrl(a) ?? a.thumb} alt="" />;
 /** Puts every picked shot in the current scene. Originals and collections are left alone. */
 function addAll() { const l = picked.value; let n = 1; l.forEach(a => { n = addToScene(a, a.matchedBy ?? ''); }); clearPicked(); toast(t('addedN', { n: num(l.length), x: t('sceneN', { n }) }), { label: t('board'), run: () => go('board') }); }
 
@@ -27,7 +27,7 @@ export function Dock() {
     {scenes.length > 1 && <label class="scenesel"><select aria-label={t('inScene')} value={scene.value?.id} onChange={x => (activeScene.value = x.currentTarget.value)}>{scenes.map((s, i) => <option key={s.id} value={s.id}>{t('sceneN', { n: i + 1 })}</option>)}</select></label>}
     <button type="button" class="btn" onClick={addAll}>{t('addScene')}<Icon n="arrow-up-right" s={18} /></button>
     <div ref={box} class="popwrap" onKeyDown={x => { if (x.key === 'Escape' && more) { x.stopPropagation(); setMore(false); } }}><IconBtn n="dots" label={t('more_')} expanded={more} onClick={() => setMore(!more)} />
-      {more && <div class="pop up menu">{item('heart', t('favAll'), () => { l.filter(a => !isFav(a.id)).forEach(toggleFav); toast(t('favorites')); })}{item('copy', t('copyCredits'), async () => toast(await copy(l.filter(a => !a.file).map(credit).join('\n')) ? t('copied') : t('copyFail')))}{item('table', t('exportCsv'), () => save(new Blob([shotList(l.map(a => ({ scene: '', order: '', text: '', note: '', status: '', asset: a })))], { type: 'text/csv;charset=utf-8' }), 'amadal selection.csv'))}{item('x', t('clearPick'), clearPicked)}</div>}</div>
+      {more && <div class="pop up menu">{item('bookmark', t('favAll'), () => { l.filter(a => !isFav(a.id)).forEach(toggleFav); toast(t('favorites')); })}{item('copy', t('copyCredits'), async () => toast(await copy(l.filter(a => !a.file).map(credit).join('\n')) ? t('copied') : t('copyFail')))}{item('table', t('exportCsv'), () => save(new Blob([shotList(l.map(a => ({ scene: '', order: '', text: '', note: '', status: '', asset: a })))], { type: 'text/csv;charset=utf-8' }), 'amadal selection.csv'))}{item('x', t('clearPick'), clearPicked)}</div>}</div>
   </div>;
 }
 
@@ -35,7 +35,7 @@ export function Dock() {
 export function Compare() {
   const d = useRef<HTMLDialogElement>(null), l = picked.value.slice(0, 4); useEffect(() => { d.current!.showModal(); player.stop(); }, []);
   return <dialog ref={d} class="compare" aria-label={t('compare')} onClose={() => (comparing.value = false)}><header><h2>{t('compare')}</h2><IconBtn n="x" label={t('close')} onClick={() => d.current!.close()} /></header>
-    <div class="pairs" style={{ '--n': l.length }}>{l.map(a => <figure key={a.id}><div class="stagebox">{a.kind === 'video' ? <video src={localUrl(a) ?? a.preview} poster={a.thumb} controls muted playsInline preload="metadata" /> : a.kind === 'icon' ? <IconArt a={a} size={130} /> : a.kind === 'sfx' || a.kind === 'music' ? <audio src={localUrl(a) ?? a.preview} controls preload="none" /> : <img src={localUrl(a) ?? a.thumb} alt={a.title} />}</div>
+    <div class="pairs" style={{ '--n': l.length }}>{l.map(a => <figure key={a.id}><div class="stagebox">{a.kind === 'video' && (a.file || a.preview) ? <video src={localUrl(a) ?? a.preview} poster={a.thumb} controls muted playsInline preload="metadata" /> : a.kind === 'icon' ? <IconArt a={a} size={130} /> : a.kind === 'font' ? <Spec a={a} size={34} /> : a.kind === 'sfx' || a.kind === 'music' ? <audio src={localUrl(a) ?? a.preview} controls preload="none" /> : <img src={localUrl(a) ?? a.thumb} alt={a.title} />}</div>
       <figcaption><b dir="auto">{a.title}</b><small>{[a.width && a.height && `${a.width} × ${a.height}`, a.duration && fmt(a.duration)].filter(Boolean).join(' · ') || t('unknown')}</small><small>{a.file ? t('localTab') : providerName(a.provider)} · {licName(a) || t('unknown')}</small>{a.creator && <small><bdi>{a.creator}</bdi></small>}
         <span class="acts"><button type="button" class="btn soft" onClick={() => { picked.value = [a]; d.current!.close(); }}>{t('keepOne')}</button>{l.length > 2 && <button type="button" class="link" onClick={() => pick(a)}>{t('unpick')}</button>}</span></figcaption></figure>)}</div></dialog>;
 }

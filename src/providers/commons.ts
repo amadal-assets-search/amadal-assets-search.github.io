@@ -1,5 +1,5 @@
 import { getJson } from '../lib/net';
-import { parseLicense } from '../lib/license';
+import { hasRights, parseLicense } from '../lib/license';
 import type { Asset, Kind, Provider, SearchPage, SearchQuery, Variant } from '../types';
 
 const API = 'https://commons.wikimedia.org/w/api.php', PAGE = 20;
@@ -41,7 +41,7 @@ export const commons = (client: () => boolean): Provider => ({
     if (f.sort === 'newest') p.set('gsrsort', 'create_timestamp_desc');
     const d = await getJson<{ continue?: { gsroffset?: number }; query?: { searchinfo?: { totalhits: number }; pages?: Page[] }; error?: { info: string } }>(`${API}?${p}`, { signal: q.signal });
     const items = (d.query?.pages ?? []).sort((a, b) => (a.index ?? 0) - (b.index ?? 0)).map(x => mapCommons(x, q.kind)).filter((a): a is Asset => !!a);
-    const keep = items.filter(a => (!client() || ['cc0', 'pdm', 'by'].includes(a.license)) && (!f.license || (f.license === 'cc0' ? ['cc0', 'pdm'] : f.license === 'by' ? ['cc0', 'pdm', 'by'] : f.license === 'sa' ? ['by-sa'] : ['by-nc']).includes(a.license)));
+    const keep = items.filter(a => (!client() || ['cc0', 'pdm', 'by'].includes(a.license)) && hasRights(a, f.license));
     return { items: keep, total: keep.length === items.length ? d.query?.searchinfo?.totalhits : undefined, more: !!d.continue?.gsroffset };
   },
 });

@@ -1,4 +1,5 @@
 import { normalize, tokenize } from './nlp/normalize';
+import { isPlaceWord, samePlace } from './nlp/places';
 import type { Asset } from './types';
 
 /**
@@ -7,8 +8,8 @@ import type { Asset } from './types';
  * Everything here is plain word matching: a title that never mentions the subject is weak evidence, not proof, so weak
  * matches are shown lower and labelled instead of being removed.
  */
-export interface Wanted { query: string; also?: string[]; avoid?: string[]; allow?: string }
-export interface Scored { asset: Asset; score: number; strong: boolean }
+export interface Wanted { query: string; also?: string[]; avoid?: string[]; allow?: string; /** The place was typed by the person, so a result that never mentions it is not a clear match. */ placed?: boolean }
+export interface Scored { asset: Asset; score: number; strong: boolean; off: boolean }
 
 /** Words that fit almost any picture. Matching only these says little about the subject. */
 const GENERIC = new Set('price rise high cost low big small new old close up view person people man woman day time open opening turn turning blank empty front back busy making start end good best free background video footage clip shot scene photo image picture animation chart'.split(' ').map(stem));
@@ -25,12 +26,9 @@ export function stem(w: string): string {
   if (w.endsWith('ing') && w.length > 6) { w = w.slice(0, -3); if (/(.)\1$/.test(w) && !/[ls]{2}$/.test(w)) w = w.slice(0, -1); return w; }
   return w.endsWith('e') && w.length > 4 ? w.slice(0, -1) : w;
 }
-/** Typed words with their first one dropped, or nothing when too little would be left: "in Morocco" says nothing about a homecoming. */
-export function shorter(asked: string): string | undefined {
-  const w = asked.trim().split(/\s+/).slice(1); while (w.length && SMALL.has(normalize(w[0]))) w.shift();
-  return w.filter(x => !SMALL.has(normalize(x))).length > 1 ? w.join(' ') : undefined;
-}
-export const words = (s: string) => tokenize(s).filter(w => !SMALL.has(w)).map(stem);
+/** Different words for one thing, so a search for "drone" recognises a title that says "aerial". */
+const SAME: Record<string, string> = { drone: 'aerial', uav: 'aerial', dron: 'aerial', aerien: 'aerial', aerienne: 'aerial', mosquee: 'mosque', masjid: 'mosque', مسجد: 'mosque', plage: 'beach', maison: 'house', film: 'video', footage: 'video' };
+export const words = (s: string) => tokenize(s).filter(w => !SMALL.has(w)).map(w => stem(SAME[w] ?? samePlace(w)));
 const GEN = new Set([...GENERIC].map(stem)), weight = (w: string) => GEN.has(w) ? .45 : 1;
 
 /** 0 to 1: how much of what was asked the asset's own words cover, the title counting more than tags and tags more than prose. */
@@ -48,9 +46,18 @@ export function offTopic(w: Wanted, a: Asset): number {
   return [...own].some(x => OFFTOPIC.has(x) && !asked.has(x)) ? .6 : 0;
 }
 export const STRONG = .6;
+/** Does the asset name the place that was asked for? True when no place was asked for. */
+export function inPlace(query: string, a: Asset): boolean {
+  const ps = tokenize(query).filter(isPlaceWord).map(w => stem(samePlace(w))); if (!ps.length) return true;
+  const own = new Set([...words(a.title), ...a.tags.flatMap(words), ...words(a.about ?? '')]); return ps.every(p => own.has(p));
+}
+/** Words in quotes must appear together, in that order. */
+export function quoted(query: string, a: Asset): boolean {
+  const all = ` ${[a.title, ...a.tags, a.about ?? ''].map(x => tokenize(x).join(' ')).join(' | ')} `; return [...query.matchAll(/"([^"]+)"/g)].every(m => all.includes(` ${tokenize(m[1]).join(' ')} `));
+}
 
 /** `at` is the asset's place in its own source's list. `taste` is the small nudge learned inside this project. */
 export function score(w: Wanted, a: Asset, at: number, taste = 0): Scored {
   const own = coverage(w.query, a), side = Math.max(0, ...(w.also ?? []).map(q => coverage(q, a) * .85)), fit = Math.max(own, side), off = offTopic(w, a);
-  return { asset: a, strong: fit >= STRONG && !off, score: fit * (1 - off) + .35 * (8 / (8 + at)) + taste * .1 };
+  return { asset: a, off: off > 0, strong: fit >= STRONG && !off && (!w.placed || inPlace(w.query, a)) && (!w.query.includes('"') || quoted(w.query, a)), score: fit * (1 - off) + .35 * (8 / (8 + at)) + taste * .1 };
 }

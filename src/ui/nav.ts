@@ -3,12 +3,14 @@ import * as eng from '../engine';
 import { mode } from '../lib/prefs';
 import { isArabic, tokenize } from '../nlp/normalize';
 import type { Asset, Tab } from '../types';
-export type Screen = 'home' | 'search' | 'favorites' | 'board' | 'settings' | 'auth';
+export type Screen = 'home' | 'search' | 'favorites' | 'library' | 'board' | 'settings' | 'auth';
 export const screen = signal<Screen>('home'), selected = signal<Asset | null>(null), focusId = signal(''), helpOpen = signal(false), authParams = signal(new URLSearchParams());
 /** The moment a frame match was found at, so the preview opens there. */
 export const startAt = signal<{ id: string; t: number } | null>(null);
 /** True when the address points at a private text this tab no longer holds, for example after a reload. */
 export const textGone = signal(false);
+/** The place for a script is shown on the board, even when a project is open. */
+export const intaking = signal(false);
 
 /* ---- opening and closing the panel without losing the place ---- */
 const tileOf = (id: string) => document.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]`);
@@ -31,7 +33,7 @@ export function closePreview() {
 }
 
 /* ---- addresses ---- */
-const TABS: Tab[] = ['all', 'video', 'image', 'icon', 'illustration', 'sfx', 'music', 'motion', 'local'];
+const TABS: Tab[] = ['all', 'video', 'image', 'icon', 'illustration', 'sfx', 'music', 'motion', 'font', 'local'];
 /** Short keywords may appear in the address. Sentences, scripts and anything in Arabic stay in this tab's memory. */
 export const isShareable = (q: string) => !isArabic(q) && q.length <= 60 && tokenize(q).length <= 5 && !/[.!?;\n]/.test(q.trim());
 const texts = new Map<string, string>();
@@ -48,7 +50,7 @@ export function go(s: Screen, p?: { q?: string; tab?: Tab }) {
 const scrolls = new Map<string, number>();
 export function route(force = false) {
   scrolls.set(last, scrollY); if (last === location.hash && !force) return; const from = last; last = location.hash;
-  const [path, qs = ''] = location.hash.replace(/^#\/?/, '').split('?'), p = new URLSearchParams(qs), s = (['search', 'favorites', 'board', 'settings', 'auth'].includes(path) ? path : 'home') as Screen;
+  const [path, qs = ''] = location.hash.replace(/^#\/?/, '').split('?'), p = new URLSearchParams(qs), s = (['search', 'favorites', 'library', 'board', 'settings', 'auth'].includes(path) ? path : 'home') as Screen;
   if (s === 'auth') { authParams.value = p; screen.value = s; return; }
   if (s === 'search') {
     const id = p.get('s'), q = id ? texts.get(id) ?? '' : p.get('q') ?? '', tb = TABS.includes(p.get('tab') as Tab) ? p.get('tab') as Tab : 'all', m = p.get('mode'), before = eng.mode.value; if (m === 'quick' || m === 'smart') mode.value = m;

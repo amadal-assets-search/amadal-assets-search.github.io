@@ -5015,5 +5015,116 @@
    "chart-candle",
    "coins"
   ]
+ },
+ {
+  "id": "route_map",
+  "label": {
+   "ar": "مسار الرحلة",
+   "fr": "Itinéraire",
+   "en": "Travel route"
+  },
+  "aliases": [
+   "دول",
+   "بلدان",
+   "بلدات",
+   "دوله",
+   "countries",
+   "several countries",
+   "pays visites",
+   "plusieurs pays",
+   "itineraire",
+   "itinerary"
+  ],
+  "literal": [
+   "map with pins",
+   "passport stamps",
+   "world map"
+  ],
+  "emotional": [],
+  "metaphor": [
+   "crossroads",
+   "road trip"
+  ],
+  "sfx": [
+   "pen on paper",
+   "airplane pass by"
+  ],
+  "music": [
+   "adventure upbeat"
+  ],
+  "motion": [
+   "route line across a map"
+  ],
+  "icons": [
+   "map-route",
+   "map-pin",
+   "world"
+  ],
+  "photo": [
+   "passport stamps",
+   "world map"
+  ]
+ },
+ {
+  "id": "cost_income",
+  "label": {
+   "ar": "المصاريف والأرباح",
+   "fr": "Dépenses et revenus",
+   "en": "Costs and income"
+  },
+  "aliases": [
+   "شحال صرفت",
+   "شحال ربحت",
+   "شحال خسرت",
+   "صرفت",
+   "المصاريف",
+   "مصاريف",
+   "الارباح",
+   "ارباح",
+   "المداخيل",
+   "مدخول",
+   "combien j'ai depense",
+   "combien j'ai gagne",
+   "depenses",
+   "revenus",
+   "how much i spent",
+   "how much i earned",
+   "how much i made",
+   "expenses",
+   "income",
+   "earnings",
+   "ch7al srft",
+   "ch7al rb7t"
+  ],
+  "literal": [
+   "calculator and receipts",
+   "counting coins",
+   "household budget"
+  ],
+  "emotional": [],
+  "metaphor": [
+   "balance scale",
+   "two piles of coins"
+  ],
+  "sfx": [
+   "calculator typing",
+   "coins"
+  ],
+  "music": [
+   "neutral documentary"
+  ],
+  "motion": [
+   "two bars compared",
+   "number counter"
+  ],
+  "icons": [
+   "scale",
+   "receipt",
+   "coins"
+  ],
+  "photo": [
+   "calculator receipts",
+   "coins"
+  ]
  }
 ]

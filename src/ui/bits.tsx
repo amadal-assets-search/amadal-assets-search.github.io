@@ -1,10 +1,11 @@
 import { signal } from '@preact/signals';
 import type { ComponentChildren, JSX } from 'preact';
 import glyphs from './glyphs.json';
+import logo from './logo.json';
 
 export type Glyph = keyof typeof glyphs;
 /** Interface icons come from the bundled Tabler set at build time, never from a provider. */
-const SOLID = new Set(['heart-filled']);
+const SOLID = new Set(['heart-filled', 'bookmark-filled']);
 export const Icon = ({ n, s = 20 }: { n: Glyph; s?: number }) => <svg class="i" width={s} height={s} viewBox="0 0 24 24" aria-hidden="true" fill={SOLID.has(n) ? 'currentColor' : 'none'} stroke={SOLID.has(n) ? 'none' : 'currentColor'} stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" dangerouslySetInnerHTML={{ __html: glyphs[n] }} />;
 
 export const toastMsg = signal<{ text: string; act?: { label: string; run: () => void } } | null>(null); let tt: ReturnType<typeof setTimeout>;
@@ -19,8 +20,8 @@ export function Seg<T extends string>({ value, options, onChange, label }: { val
 export const Switch = ({ on, set, title, note }: { on: boolean; set: (v: boolean) => void; title: string; note?: string }) =>
   <label class="switch"><input type="checkbox" role="switch" checked={on} onChange={e => set(e.currentTarget.checked)} /><span><b>{title}</b>{note && <small>{note}</small>}</span></label>;
 
-/** Two film frames side by side, leaning the way time runs. */
-export const Mark = ({ s = 20 }: { s?: number }) => <svg class="mark" width={s * 2} height={s} viewBox="0 0 48 24" aria-hidden="true" fill="none" stroke="var(--key)" stroke-width="2.6" stroke-linejoin="round"><path d="M13.5 2h14L16.5 22H2.500Z" /><path d="M31.5 2h14L34.5 22h-14Z" /></svg>;
+/** The mark and the wordmark are outlines, drawn left to right in every language. */
+export const Logo = () => <><svg class="mark" width="38" height="38" viewBox="0 0 480 480" aria-hidden="true" dangerouslySetInnerHTML={{ __html: logo.mark }} /><svg class="nm" viewBox={`0 0 ${logo.w} 31`} aria-hidden="true" fill="currentColor"><path d={logo.name} /><path d={logo.second} /></svg></>;
 
 export const fmt = (s = 0) => { s = Math.max(0, s); const m = Math.floor(s / 60), x = Math.floor(s % 60); return `${m}:${String(x).padStart(2, '0')}`; };
 export const fmtFine = (s = 0) => `${fmt(s)}.${Math.floor((s % 1) * 10)}`;

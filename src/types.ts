@@ -1,4 +1,4 @@
-export type Kind = 'image' | 'illustration' | 'icon' | 'video' | 'sfx' | 'music' | 'motion';
+export type Kind = 'image' | 'illustration' | 'icon' | 'video' | 'sfx' | 'music' | 'motion' | 'font';
 export type Tab = 'all' | Kind | 'local';
 export type Lens = 'literal' | 'emotional' | 'metaphor' | 'similar';
 export type Lang = 'ar' | 'fr' | 'en';
@@ -36,6 +36,7 @@ export interface Asset {
   matchedBy?: string;      // keywords that found it
   about?: string;          // the source's own description, used for ranking only and never stored
   loose?: boolean;         // found, but its own words do not clearly match the request
+  off?: boolean;           // about something the person ruled out or never asked for; kept back until they ask to see it
 }
 
 export interface SearchQuery { text: string; kind: Kind; page: number; filters: Filters; signal: AbortSignal }
@@ -48,13 +49,17 @@ export interface Provider {
   kinds: Kind[];
   can: { search: boolean; preview: boolean; attribution: boolean; variants: boolean; download: boolean; pagination: boolean; auth: boolean; newest: boolean };
   local?: boolean;
+  /** Ships with the site, so it ranks itself and works offline. */
+  bundled?: boolean;
   ready(): boolean;
   search(q: SearchQuery): Promise<SearchPage>;
 }
 
+/** What the person may do with a result. `sa` and `nc` are kept so older links and settings still work. */
+export type Rights = '' | 'free' | 'client' | 'cc0' | 'by' | 'sa' | 'nc' | 'unknown';
 export interface Filters {
   provider: string; orientation: '' | 'wide' | 'tall' | 'square'; size: '' | 'large'; duration: '' | 'short' | 'medium' | 'long';
-  color: string; style: '' | 'outline' | 'filled'; license: '' | 'cc0' | 'by' | 'sa' | 'nc'; ext: string; sort: 'relevance' | 'newest';
+  color: string; style: string; license: Rights; ext: string; sort: 'relevance' | 'newest';
 }
 
 export interface Chip {
@@ -66,5 +71,14 @@ export interface Chip {
 }
 
 export interface SceneItem { asset: Asset; chosen: boolean; in?: number; out?: number; query: string }
-export interface Scene { id: string; text: string; note: string; items: SceneItem[] }
-export interface Project { id: string; name: string; scenes: Scene[]; saved: boolean; updated: number }
+export type Direction = 'literal' | 'documentary' | 'emotional' | 'cinematic' | 'graphic';
+/** Everything after `items` came later and is optional, so projects saved before still open. */
+export interface Scene {
+  id: string; text: string; note: string; items: SceneItem[];
+  start?: number; end?: number;                  // seconds in the voice-over
+  timed?: 'measured' | 'estimated' | 'edited';   // where those seconds come from
+  direction?: Direction; purpose?: string; shot?: string; metaphor?: string; design?: string; sfx?: string;
+  camera?: boolean;                              // stays on the speaker
+  locked?: boolean; rejected?: string[];         // ids that must not be proposed again
+}
+export interface Project { id: string; name: string; scenes: Scene[]; saved: boolean; updated: number; direction?: Direction }
