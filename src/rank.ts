@@ -45,12 +45,15 @@ export function together(query: string, a: Asset): boolean {
 }
 /** Press releases from armed forces fill open archives and carry the names of the places where units trained. */
 const OFFICIAL = /\b(?:u\.?s\.? (?:army|navy|marine corps|air force|coast guard)|dvids|defense visual information|african lion|nato exercise|armed forces)\b/i;
+/** Recordings of one word or of an encyclopedia article read aloud: named after every subject, useful as a sound for none. */
+const SPOKEN = /\bpronunciations?\b|\bspoken (?:\w+ )?wiki|audio versions of wikipedia/i;
 /** Topics nobody asked for, 0 to 1. Asking for "police" or "fire" switches the matching words off. */
 export function offTopic(w: Wanted, a: Asset): number {
   const asked = new Set(words([w.query, ...(w.also ?? []), w.allow ?? ''].join(' '))), own = new Set([...words(a.title), ...a.tags.flatMap(words)]);
   if ((w.avoid ?? []).some(p => { const v = words(p); return v.length && v.every(x => own.has(x)); })) return 1;
   const force = OFFICIAL.test([a.title, a.creator ?? '', a.about ?? '', ...a.tags].join(' | ')) && ![...asked].some(x => OFFTOPIC.has(x) || OFFICIAL.test(w.query));
-  return force || [...own].some(x => OFFTOPIC.has(x) && !asked.has(x)) ? .6 : 0;
+  const read = a.kind === 'sfx' && SPOKEN.test([a.title, ...a.tags].join(' | ')) && !SPOKEN.test(w.query);
+  return force || read || [...own].some(x => OFFTOPIC.has(x) && !asked.has(x)) ? .6 : 0;
 }
 export const STRONG = .6;
 /** Does the asset name the place that was asked for? True when no place was asked for. */

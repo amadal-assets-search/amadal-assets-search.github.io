@@ -38,3 +38,4 @@ it('real titles: a drone conference by an army is not aerial footage of Agadir, 
   const w = { query: 'Agadir drone', placed: true }; expect(score(w, { ...a('African Lion 26 debuts inaugural drone academics', ['Agadir']), creator: 'U.S. Army photo' }, 0).off).toBe(true); expect(score(w, a('Aerial photograph of Agadir'), 5).strong).toBe(true); expect(score({ query: 'US Army drone' }, { ...a('Drone test'), creator: 'U.S. Army photo' }, 0).off).toBe(false);
   expect(score({ query: 'house prices' }, a('Brisbane house price graph'), 3).score).toBeGreaterThan(score({ query: 'house prices' }, a('Price House, Spartanburg'), 0).score);
 });
+it('a word read aloud is not a sound effect', () => { const s = { ...a('En-us-Ennahdha from Tunisia pronunciation (Voice of America)'), kind: 'sfx' as const }; expect(score({ query: 'Tunisia', placed: true }, s, 0).off).toBe(true); expect(score({ query: 'Tunisia pronunciation' }, s, 0).off).toBe(false); });

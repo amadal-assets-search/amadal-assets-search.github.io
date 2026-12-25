@@ -45,5 +45,6 @@ test('light by default, own name in the title', async ({ page, context }) => { a
 test('the library finds files by name and reads nothing out', async ({ page, context }) => {
   const sent = await mock(context); await page.goto('/#/library'); const [c] = await Promise.all([page.waitForEvent('filechooser'), page.getByRole('button', { name: 'Choose files' }).click()]);
   await c.setFiles([{ name: 'mosque by the sea.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPj/HwADBwIAMCbHYQAAAABJRU5ErkJggg==', 'base64') }, { name: 'IMG_2.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPj/HwADBwIAMCbHYQAAAABJRU5ErkJggg==', 'base64') }]);
-  await expect(page.locator('.tile')).toHaveCount(2); await page.locator('#q').fill('مسجد بجانب البحر'); await page.keyboard.press('Enter'); await expect(page.locator('.tile')).toHaveCount(1); expect(sent).toEqual([]);
+  await expect(page.locator('.tile')).toHaveCount(2); await page.locator('#q').fill('مسجد بجانب البحر'); await page.keyboard.press('Enter'); await expect(page.locator('.tile')).toHaveCount(1); await page.waitForTimeout(700); expect(sent).toEqual([]);
+  await page.getByRole('button', { name: 'Discover' }).first().click(); await expect.poll(() => sent.length).toBeGreaterThan(0);
 });

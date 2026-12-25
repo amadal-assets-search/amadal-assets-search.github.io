@@ -69,6 +69,7 @@ const S = {
   paused_: ['{p} ما جاوبش', '{p} ne répond pas', '{p} is not answering'],
   homeHintS: ['قلب على…', 'Chercher…', 'Search…'],
   limit_: ['{p} سالا الحد ديالو', 'Limite atteinte : {p}', '{p} limit reached'],
+  noNames: ['ما كاين حتى ملف سميتو فيها «{x}»', 'Aucun nom de fichier ne contient « {x} »', 'No file name matches “{x}”'],
   offCount: ['خليناها على جنب، على موضوع آخر: {n}.', 'Mis de côté, sur un autre sujet : {n}.', 'Set aside, about something else: {n}.'],
   showThem: ['بيّنهم', 'Les afficher', 'Show them'],
   hideThem: ['خبّيهم', 'Les masquer', 'Hide them'],

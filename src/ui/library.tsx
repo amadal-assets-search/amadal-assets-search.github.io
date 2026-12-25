@@ -28,7 +28,7 @@ export function LocalPick() {
 export function LocalTab() {
   const items = e.visible(e.localResults.value), kinds = e.KINDS.filter(k => items.some(a => a.kind === k)), ref = e.reference.value;
   useEffect(() => { if (ref || e.filters.value.color) e.ensureLooks(items.filter(a => a.kind === 'image')); }, [ref, items.length, e.filters.value.color]);
-  return <><LocalPick /><Pictures />{ref && items.some(a => a.kind === 'video') && <Frames items={items.filter(a => a.kind === 'video').slice(0, 40)} />}{localFiles.value.length > 0 && !items.length && <div class="none"><h2>{t('noResults', { x: e.query.value })}</h2></div>}{kinds.map(k => <section class="group"><header><h2>{tabName(k)}</h2><p class="count">{num(items.filter(a => a.kind === k).length)}</p></header><AssetList kind={k} list={'local-' + k} items={items.filter(a => a.kind === k)} /></section>)}</>;
+  return <><LocalPick /><Pictures />{ref && items.some(a => a.kind === 'video') && <Frames items={items.filter(a => a.kind === 'video').slice(0, 40)} />}{localFiles.value.length > 0 && !items.length && <p class="count">{t('noNames', { x: e.query.value })}</p>}{kinds.map(k => <section class="group"><header><h2>{tabName(k)}</h2><p class="count">{num(items.filter(a => a.kind === k).length)}</p></header><AssetList kind={k} list={'local-' + k} items={items.filter(a => a.kind === k)} /></section>)}</>;
 }
 /** Optional search inside the person's own pictures and clips. */
 function Pictures() {

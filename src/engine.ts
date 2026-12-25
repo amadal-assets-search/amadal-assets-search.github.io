@@ -149,7 +149,8 @@ async function load(kind: Kind, asks: string[], light: boolean, sig: AbortSignal
 export async function fetchResults() {
   clearTimeout(soon);
   searchId.value++; subjects.value = new Map(); ctl.abort(); ctl = new AbortController(); const sig = ctl.signal, tb = tab.value;
-  const kinds: Kind[] = prefs.where.value === 'local' && tb === 'all' ? [] : tb === 'all' ? ['icon', 'illustration', 'video', 'image', 'sfx'] : tb === 'local' ? [] : [tb];
+  // Words typed in My Library are about the person's own files, so they never reach a source.
+  const kinds: Kind[] = location.hash.startsWith('#/library') || (prefs.where.value === 'local' && tb === 'all') ? [] : tb === 'all' ? ['icon', 'illustration', 'video', 'image', 'sfx'] : tb === 'local' ? [] : [tb];
   batch(() => { groups.value = Object.fromEntries(KINDS.map(k => [k, { ...empty(k), started: !kinds.includes(k) ? false : true, pending: kinds.includes(k) ? 1 : 0 }])) as Record<Kind, Group>; });
   const out = new Set<string>(), online = PROVIDERS.some(p => !p.local && p.ready()) && !prefs.localOnly.value;
   if (online) kinds.filter(k => eligible(k).some(p => !p.local) && !(tb === 'all' && k === 'illustration')).forEach(k => askFor(k).slice(0, tb === 'all' ? 1 : 3).forEach(q => out.add(q)));
