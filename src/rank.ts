@@ -14,7 +14,7 @@ export interface Scored { asset: Asset; score: number; strong: boolean; off: boo
 /** Words that fit almost any picture. Matching only these says little about the subject. */
 const GENERIC = new Set('price rise high cost low big small new old close up view person people man woman day time open opening turn turning blank empty front back busy making start end good best free background video footage clip shot scene photo image picture animation chart'.split(' ').map(stem));
 /** Hard news, military and official footage crowds open archives. It is only pushed down when the request has nothing to do with it. */
-const OFFTOPIC = new Set('arrest robbery robber burglary murder homicide shooting shot gunfire firing gun rifle artillery missile bomb bombing airstrike military army navy marine soldier troops insurgent exercise patrol war combat terror terrorist fire wildfire arson explosion crash president pope minister senator congressman ambassador secretary senate parliament'.split(' ').map(stem));
+const OFFTOPIC = new Set('arrest arrested killed attack attacked robbery robber burglary murder homicide shooting shot gunfire firing gun rifle artillery missile bomb bombing airstrike military army navy marine soldier troops insurgent exercise patrol war combat terror terrorist fire wildfire arson explosion crash president pope minister senator congressman ambassador secretary senate parliament'.split(' ').map(stem));
 const SMALL = new Set('a an the of in on at to for and or with by from my is'.split(' '));
 
 export function stem(w: string): string {

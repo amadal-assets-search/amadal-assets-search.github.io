@@ -48,3 +48,4 @@ test('the library finds files by name and reads nothing out', async ({ page, con
   await expect(page.locator('.tile')).toHaveCount(2); await page.locator('#q').fill('مسجد بجانب البحر'); await page.keyboard.press('Enter'); await expect(page.locator('.tile')).toHaveCount(1); await page.waitForTimeout(700); expect(sent).toEqual([]);
   await page.getByRole('button', { name: 'Discover' }).first().click(); await expect.poll(() => sent.length).toBeGreaterThan(0);
 });
+test('Internet Archive is asked for titled, licensed files only', async ({ page, context }) => { const sent = await mock(context); await page.goto(url('Tunisia', 'video', 'auto')); await expect(page.locator('.tile').first()).toBeVisible(); const q = new URL(sent.find(u => u.startsWith('https://archive.org/'))!).searchParams.get('q')!; expect(q).toContain('title:"Tunisia"'); expect(q).toContain('licenseurl:*'); expect(q).not.toContain('subject:'); });

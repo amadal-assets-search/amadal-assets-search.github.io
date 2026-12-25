@@ -21,11 +21,12 @@ export function archiveMedia(a: Asset): Promise<Partial<Asset>> {
     return { preview: url(pick), duration: sec || undefined, width: +(pick.width ?? 0) || undefined, height: +(pick.height ?? 0) || undefined, format: pick.name.split('.').pop()!.toLowerCase(), bytes: +(pick.size ?? 0) || undefined, variants: list.slice(0, 8).map(f => ({ label: f.format ?? f.name, url: url(f), width: +(f.width ?? 0) || undefined, height: +(f.height ?? 0) || undefined, bytes: +(f.size ?? 0) || undefined })) };
   }).catch(e => { done.delete(id); throw e; })); return p;
 }
+/** Subject tags there are loose and its most downloaded films are often propaganda or whole TV broadcasts, so the title must name the subject and the licence must be stated. */
 export const archive: Provider = {
   id: 'archive', name: 'Internet Archive', home: 'https://archive.org/', kinds: ['video', 'image', 'sfx', 'music'], can: { search: true, preview: true, attribution: true, variants: true, download: false, pagination: true, auth: false, newest: true }, ready: () => true,
   async search(q) {
-    const words = q.text.replace(/[^\p{L}\p{N}\s'-]/gu, ' ').trim().split(/\s+/).slice(0, 8), p = new URLSearchParams({ q: `(${words.map(w => `(title:${JSON.stringify(w)} OR subject:${JSON.stringify(w)})`).join(' AND ')}) AND ${TYPE[q.kind]}`, rows: String(PAGE), page: String(q.page), output: 'json' });
-    ['identifier', 'title', 'creator', 'licenseurl', 'subject', 'description', 'date'].forEach(f => p.append('fl[]', f)); p.append('sort[]', q.filters.sort === 'newest' ? 'publicdate desc' : 'downloads desc');
+    const words = q.text.replace(/[^\p{L}\p{N}\s'-]/gu, ' ').trim().split(/\s+/).slice(0, 8), p = new URLSearchParams({ q: `(${words.map(w => `title:${JSON.stringify(w)}`).join(' AND ')}) AND ${TYPE[q.kind]} AND licenseurl:* AND NOT collection:(tvarchive OR tvnews)`, rows: String(PAGE), page: String(q.page), output: 'json' });
+    ['identifier', 'title', 'creator', 'licenseurl', 'subject', 'description', 'date'].forEach(f => p.append('fl[]', f)); if (q.filters.sort === 'newest') p.append('sort[]', 'publicdate desc');
     const d = await getJson<{ response?: { numFound: number; start: number; docs: Doc[] } }>(`${API}advancedsearch.php?${p}`, { signal: q.signal }), r = d.response; return { items: (r?.docs ?? []).map(x => mapArchive(x, q.kind)), total: r?.numFound, more: !!r && r.start + PAGE < r.numFound };
   },
 };
