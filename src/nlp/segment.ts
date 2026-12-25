@@ -38,6 +38,6 @@ export function propose(text: string, i: number, n: number, direction: Direction
   const queries = direction === 'emotional' ? [...feel, ...literal] : direction === 'cinematic' ? [...literal.slice(0, 1), ...meta, ...literal.slice(1)] : direction === 'graphic' ? [...(first?.drawing ?? []), ...literal] : literal;
   return {
     concept: id, purpose: /[?؟]\s*$/.test(text) ? 'question' : i === 0 ? 'hook' : id && TURN.has(id) ? i === n - 1 ? 'close' : 'turn' : i === n - 1 ? 'close' : numbers ? 'fact' : 'detail',
-    shot: literal[0] ?? '', metaphor: meta[0] ?? '', design, sfx: first?.sfx?.[0] ?? '', queries: [...new Set(queries)].slice(0, 3).map(q => place && direction === 'documentary' && !q.includes(place) ? `${q} ${place}` : q), camera: !id && !typed,
+    shot: literal[0] ?? '', metaphor: (place ? meta[0]?.replace(place, '').trim() : meta[0]) ?? '', design, sfx: first?.sfx?.[0] ?? '', queries: [...new Set(queries)].slice(0, 3).map(q => place && direction === 'documentary' && !q.includes(place) ? `${q} ${place}` : q), camera: !id && !typed,
   };
 }

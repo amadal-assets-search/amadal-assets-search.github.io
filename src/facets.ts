@@ -25,7 +25,7 @@ export function facets(subject: string, pool: Asset[], place: boolean, max = 8):
   for (const a of pool) {
     const caps = [...a.title.matchAll(/\p{Lu}[\p{L}'’-]+(?:[ -](?:\p{Lu}[\p{L}'’-]+))+/gu)].map(m => m[0]);
     for (const raw of new Set([...a.tags, ...caps])) {
-      if (raw.length > 48 || /\d/.test(raw) || JUNK.test(raw)) continue; const label = bare(raw, own), w = words(label); if (!w.length || w.length > 3 || label.length < 3 || w.every(x => own.has(x))) continue;
+      if (raw.length > 48 || /(?:formes|aceae|idae|inae|oidea)\b/i.test(raw) || /^(?:men|women|people|persons?|religious) /i.test(raw) || /\d/.test(raw) || JUNK.test(raw)) continue; const label = bare(raw, own), w = words(label); if (!w.length || w.length > 3 || label.length < 3 || w.every(x => own.has(x))) continue;
       const k = [...w].sort().join(' '), s = seen.get(k); if (s) { s.ids.add(a.id); if (!s.from.thumb && a.thumb) s.from = a; } else seen.set(k, { label: label[0].toUpperCase() + label.slice(1), ids: new Set([a.id]), from: a });
     }
   }

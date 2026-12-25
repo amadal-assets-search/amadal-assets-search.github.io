@@ -29,7 +29,7 @@ export function SearchBox({ big }: { big?: boolean }) {
   return <div class={'findwrap' + (big ? ' big' : '')}><div class="findline"><form class={'find' + (sent ? ' sent' : '')} role="search" onSubmit={x => { x.preventDefault(); submit(); }} onAnimationEnd={() => setSent(false)}
     onDragOver={x => x.preventDefault()} onDrop={x => { x.preventDefault(); const f = x.dataTransfer?.files[0]; if (f) f.type.startsWith('audio/') ? voiceOver(f) : setReference(f); }}>
     <span class="ib go" aria-hidden="true"><Icon n="search" s={big ? 26 : 22} /></span>
-    <textarea id="q" ref={el} dir="auto" rows={1} value={v} placeholder={t('homeHint')} aria-label={t('homeHint')} enterkeyhint="search" autocomplete="off" spellcheck={false}
+    <textarea id="q" ref={el} dir="auto" rows={1} value={v} placeholder={innerWidth < 560 ? t('homeHintS') : t('homeHint')} aria-label={t('homeHint')} enterkeyhint="search" autocomplete="off" spellcheck={false}
       onInput={x => { set(x.currentTarget.value); setAsk(false); }} onFocus={fit} onBlur={fit} onPaste={x => { const f = [...(x.clipboardData?.files ?? [])][0]; if (f) { x.preventDefault(); setReference(f); } }}
       onKeyDown={x => { if (x.key === 'Enter' && !x.shiftKey && !x.isComposing) { x.preventDefault(); submit(); } }} />
     {v && <IconBtn n="x" label={t('clearText')} onClick={() => { set(''); el.current?.focus(); }} />}

@@ -235,3 +235,7 @@ export function visible(items: Asset[]): Asset[] {
 }
 export const localResults = computed(() => { localFiles.value; return searchLocal(currentPlan.value && chips.value.some(c => c.active) ? [query.value, ...chips.value.filter(c => c.active).map(c => c.query)].join(' ') : query.value); });
 export { normalize };
+
+const FACET_WORDS: Record<string, [string, string]> = { Beaches: ['شواطئ', 'Plages'], Map: ['خريطة', 'Carte'], Flag: ['العلم', 'Drapeau'], Drone: ['درون', 'Drone'], 'Old city': ['المدينة القديمة', 'Médina'], Food: ['ماكلة', 'Cuisine'] };
+/** The everyday angles are shown in the person's language; topics quoted from sources stay as written. */
+export const uiFacet = (label: string) => prefs.lang.value === 'en' ? label : FACET_WORDS[label]?.[prefs.lang.value === 'ar' ? 0 : 1] ?? label;

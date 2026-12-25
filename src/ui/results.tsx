@@ -63,11 +63,15 @@ const COLOR: Record<string, [string, string, string]> = { red: ['أحمر', 'Rou
 function Status({ kinds }: { kinds: Kind[] }) {
   const gs = kinds.map(k => e.groups.value[k]), fails = [...new Map(gs.flatMap(g => g.fails).map(f => [f.provider, f])).values()], notes = [...new Map(gs.flatMap(g => g.items.length ? g.notes : []).map(n => [n.from + n.to, n])).values()], places = [...new Set(notes.flatMap(n => n.place ?? []))];
   const [now, tick] = useState(Date.now()), timed = fails.some(f => f.retryAt); useEffect(() => { if (!timed) return; const i = setInterval(() => tick(Date.now()), 1000); return () => clearInterval(i); }, [timed]);
-  if (!fails.length && !notes.length) return null;
-  return <div class="status" role="status" aria-label={t('notes_')}>
+  const [open_, show] = useState(false), have = gs.some(g => g.items.length > 0), aside = kinds.length > 1 && gs.some(g => g.items.some(a => a.off));
+  if (!fails.length && !notes.length && !aside) return null;
+  const said = <div class="status" role="status" aria-label={t('notes_')}>
     {fails.length > 0 && <p class="warn">{fails.map(f => { const p = e.providerName(f.provider), s = f.retryAt ? Math.max(0, Math.ceil((f.retryAt - now) / 1000)) : 0; return <span key={f.provider}><Icon n={f.kind === 'offline' ? 'wifi-off' : 'alert-triangle'} s={16} />{f.kind === 'quota' ? f.retryAt && s < 600 ? t('eQuota', { p, s }) : t('eQuotaLong', { p }) : f.kind === 'offline' ? t('eOffline') : f.kind === 'auth' ? t('eAuth', { p }) : t('eFailed', { p })}</span>; })}<button type="button" class="link" onClick={() => e.fetchResults()}>{t('retry')}</button></p>}
     {notes.length > 0 && <p>{notes.slice(0, 3).map(n => <bdi key={n.from + n.to}>{t('widened', { x: n.from, y: n.to })} </bdi>)}{places.length > 0 && <b>{t('placeOpen', { p: places.join(', ') })}</b>}</p>}
+    {aside && <SetAside kinds={kinds} />}
   </div>;
+  // With results on screen the details fold into one button, so the gallery starts at the top.
+  return !have ? said : <div class={'popwrap srcnote' + (open_ ? ' open' : '')} onKeyDown={ev => { if (ev.key === 'Escape' && open_) { ev.stopPropagation(); show(false); } }}><button type="button" class={'tool' + (fails.length ? ' warn' : '')} aria-expanded={open_} onClick={() => show(!open_)}><Icon n={fails.length ? 'alert-triangle' : 'info-circle'} s={18} /><span>{fails.length ? t('paused_', { p: e.providerName(fails[0].provider) }) : t('notes_')}</span></button>{open_ && <div class="pop">{said}</div>}</div>;
 }
 const Skeleton = ({ kind }: { kind: Kind }) => kind === 'sfx' || kind === 'music' ? <div class="sounds">{Array.from({ length: 5 }, () => <div class="srow sk" />)}</div> : <div class={'grid' + (kind === 'icon' ? ' icons' : '')} style={{ '--w': (kind === 'icon' ? Math.max(84, thumbSize.value * .42) : thumbSize.value) + 'px' }}>{Array.from({ length: kind === 'icon' ? 10 : 6 }, () => <div class="sk" style={{ aspectRatio: kind === 'icon' ? '1' : '16/10' }} />)}</div>;
 
@@ -79,14 +83,14 @@ function Section({ kind }: { kind: Kind }) {
   const by = !e.reference.value && f.sort === 'relevance', clear = by ? items.filter(a => !a.loose) : items, weak = by ? items.filter(a => a.loose) : [];
   const shown = clear, rest = weak, busy = g.pending > 0;
   return <section class="group" aria-busy={busy}>
-    <header><p class="count" role="status">{busy && !items.length ? t('loading') : g.total !== undefined && g.total > items.length && items.length === g.items.length ? t('ofTotal', { n: num(items.length), t: num(g.total) }) : t('showing', { n: num(items.length) })}</p>
-      <SetAside kinds={[kind]} /></header>
     {kind === 'font' && <label class="sample"><span>{t('sampleL')}</span><input dir="auto" value={fontSample.value} placeholder="أهلا بالعالم Hello" onInput={ev => (fontSample.value = ev.currentTarget.value.slice(0, 80))} /></label>}
     {kind === 'font' && !busy && e.query.value && g.pulls.some(p => p.sample) && <p class="hint">{t('sampleNone')}</p>}
     {!items.length && busy ? <Skeleton kind={kind} /> : shown.length > 0 && <AssetList kind={kind} items={shown} />}
     {rest.length > 0 && !(busy && !clear.length) && <div class="weak"><p class="divide"><b>{clear.length ? t('looseT') : t('looseOnly')}</b> <span>{t('looseD')}</span></p><AssetList kind={kind} items={rest} list={kind + '-weak'} /></div>}
     {!busy && !items.length && !g.fails.length && (e.askFor(kind).length ? <div class="none"><h2>{t('noResults', { x: e.askFor(kind)[0] })}</h2><p>{t('noResultsHint')}</p></div> : <div class="none"><h2>{e.query.value ? t('noKeywordKind') : textGone.value ? t('textGone') : t('startHint')}</h2></div>)}
     {items.length > 0 && e.hasMore(kind) && <button type="button" class="btn soft morebtn" disabled={busy} onClick={() => e.loadMore(kind)}>{busy ? t('loading') : t('more')}</button>}
+    <header><p class="count" role="status">{busy && !items.length ? t('loading') : g.total !== undefined && g.total > items.length && items.length === g.items.length ? t('ofTotal', { n: num(items.length), t: num(g.total) }) : t('showing', { n: num(items.length) })}</p>
+      <SetAside kinds={[kind]} /></header>
   </section>;
 }
 
@@ -101,7 +105,7 @@ function Everything() {
   // The first screen waits a moment for the fast sources, so pictures do not jump as each one answers.
   const [ready, setReady] = useState(false), run = e.searchId.value; useEffect(() => { setReady(false); const i = setTimeout(() => setReady(true), 1300); return () => clearTimeout(i); }, [run]);
   const show = ready || !busy || (!gs.image.pending && !gs.video.pending), key = [run, JSON.stringify(e.filters.value), e.reference.value?.url, e.refBy.value, e.showOff.value].join('|'), have = clear.length + icons.length > 0;
-  return <section class="group" aria-busy={busy}><p class="sr" role="status">{busy ? t('loading') : t('showing', { n: num(items.length + icons.length) })}</p><SetAside kinds={ALL} />
+  return <section class="group" aria-busy={busy}><p class="sr" role="status">{busy ? t('loading') : t('showing', { n: num(items.length + icons.length) })}</p>
     {!show || (busy && !have) ? <Wait /> : have ? <Mixed key={key} items={clear} icons={icons} list="all" /> : null}
     {!busy && weak.length > 0 && <div class="weak"><p class="divide"><b>{clear.length ? t('looseT') : t('looseOnly')}</b> <span>{t('looseD')}</span></p><Mixed key={key + 'w'} items={weak.slice(0, 24)} icons={[]} list="all-weak" /></div>}
     {!busy && !items.length && !icons.length && <div class="none"><h2>{t('noResults', { x: e.askFor('video')[0] ?? '' })}</h2><p>{t('noResultsHint')}</p></div>}
@@ -120,19 +124,20 @@ function Tabs() {
 }
 /** Narrower topics taken from the results themselves. */
 function Related({ more, toggle }: { more: boolean; toggle: () => void }) {
-  const l = e.related.value; return <div class="facets" role="group" aria-label={t('related')}>{l.map(f => <button type="button" class="facet" key={f.query} onClick={() => go('search', { q: f.query })}>{f.from?.thumb ? <img src={f.from.thumb} alt="" loading="lazy" /> : <span class="nopic"><Icon n="search" s={16} /></span>}{f.label}</button>)}<IconBtn n="adjustments" label={t('how')} expanded={more} onClick={toggle} /></div>;
+  const l = e.related.value; return <div class="facets" role="group" aria-label={t('related')}>{l.map(f => <button type="button" class="facet" key={f.query} onClick={() => go('search', { q: f.query })}>{f.from?.thumb ? <img src={f.from.thumb} alt="" loading="lazy" /> : <span class="nopic"><Icon n="search" s={16} /></span>}{e.uiFacet(f.label)}</button>)}<IconBtn n="adjustments" label={t('how')} expanded={more} onClick={toggle} /></div>;
 }
 export function Results() {
   const tb = e.tab.value, ref = e.reference.value, has = !!(e.query.value.trim() || e.chips.value.length), [ideas, setIdeas] = useState(false); useEffect(() => setIdeas(false), [e.query.value]);
   // A plain keyword needs no explaining, so its related topics take the place of the ideas.
   const plain = e.related.value.length > 0 && !e.chips.value.some(c => c.negated || c.unknown || (c.active && !/^(?:typed|place|own):/.test(c.key))) && !e.undoStack.value.length;
+  const have = tb !== 'local' && (tb === 'all' ? ALL : [tb]).some(k => e.groups.value[k].items.length > 0);
   return <main id="main" class="results">
-    <div class="bar"><Tabs /><div class="tools"><Filters kind={tb} /><i class="vr" /><Layout /></div></div>
+    <div class="bar"><Tabs /><div class="tools">{have && <Status kinds={tb === 'all' ? ALL : [tb]} />}<Filters kind={tb} /><i class="vr" /><Layout /></div></div>
     {tb !== 'local' && (plain ? <><Related more={ideas} toggle={() => setIdeas(!ideas)} />{ideas && <Ideas />}</> : <Ideas />)}
     {replacing.value && <p class="note"><span>{t('replacing', { x: replacing.value.title })}</span><button type="button" class="link" onClick={() => (replacing.value = null)}>{t('cancel')}</button></p>}
     {ref && <RefNote />}
     {clientMode.value && <p class="hint"><Icon n="shield-lock" s={16} />{t('clientNote')}</p>}
-    <Status kinds={tb === 'all' ? ALL : tb === 'local' ? [] : [tb]} />
+    {!have && tb !== 'local' && <Status kinds={tb === 'all' ? ALL : [tb]} />}
     {tb === 'local' ? <LocalTab /> : tb === 'all' ? (has ? <Everything key={e.query.value} /> : <div class="none"><h2>{textGone.value ? t('textGone') : t('startHint')}</h2></div>) : <Section key={tb} kind={tb} />}
   </main>;
 }

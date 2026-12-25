@@ -14,7 +14,7 @@ import { bytes, fmt, Icon, toast } from './bits';
 /** The person's own folders: names first, and what the pictures show only when they ask for it. */
 export function Library() {
   const [q, set] = useState(e.query.peek());
-  return <main id="main" class="results library"><header class="bhead"><h1>{t('library')}</h1>{localFiles.value.length > 0 && <form class="find slim" role="search" onSubmit={x => { x.preventDefault(); e.runSearch(q.trim(), true); }}><input id="q" type="search" dir="auto" value={q} placeholder={t('localLink')} aria-label={t('localLink')} onInput={x => set(x.currentTarget.value)} /><button class="btn submit">{t('search')}</button></form>}</header><LocalTab /></main>;
+  return <main id="main" class="board library"><header class="bhead"><h1>{t('library')}</h1>{localFiles.value.length > 0 && <form class="find slim" role="search" onSubmit={x => { x.preventDefault(); e.runSearch(q.trim(), true); }}><input id="q" type="search" dir="auto" value={q} placeholder={t('localLink')} aria-label={t('localLink')} onInput={x => set(x.currentTarget.value)} /><button class="btn submit">{t('search')}</button></form>}</header><LocalTab /></main>;
 }
 export function LocalPick() {
   const dirIn = useRef<HTMLInputElement>(null), files = useRef<HTMLInputElement>(null), [busy, setBusy] = useState(false), [denied, setDenied] = useState(false);
