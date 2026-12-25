@@ -1,0 +1,51 @@
+import { normalize, tokenize } from './nlp/normalize';
+import type { Asset } from './types';
+
+/**
+ * Orders candidates from several sources by what they say about themselves, not by which source answered first.
+ * Sources disagree wildly on what "relevant" means, so their own order only breaks ties (reciprocal rank).
+ * Everything here is plain word matching: a title that never mentions the subject is weak evidence, not proof, so weak
+ * matches are shown lower and labelled instead of being removed.
+ */
+export interface Wanted { query: string; also?: string[]; avoid?: string[]; allow?: string }
+export interface Scored { asset: Asset; score: number; strong: boolean }
+
+/** Words that fit almost any picture. Matching only these says little about the subject. */
+const GENERIC = new Set('price rise high cost low big small new old close up view person people man woman day time open opening turn turning blank empty front back busy making start end good best free background video footage clip shot scene photo image picture animation chart'.split(' ').map(stem));
+/** Hard news, military and official footage crowds open archives. It is only pushed down when the request has nothing to do with it. */
+const OFFTOPIC = new Set('arrest robbery robber burglary murder homicide shooting shot gunfire firing gun rifle artillery missile bomb bombing airstrike military army navy marine soldier troops insurgent exercise patrol war combat terror terrorist fire wildfire arson explosion crash president pope minister senator congressman ambassador secretary senate parliament'.split(' ').map(stem));
+const SMALL = new Set('a an the of in on at to for and or with by from my is'.split(' '));
+
+export function stem(w: string): string {
+  w = normalize(w); if (w.length < 4) return w;
+  if (w.endsWith('ies') && w.length > 4) return w.slice(0, -3) + 'y';
+  if (/(?:ss|us|is)$/.test(w)) return w;
+  if (/(?:ch|sh|x|ss)es$/.test(w)) return w.slice(0, -2);
+  if (w.endsWith('s')) w = w.slice(0, -1);
+  if (w.endsWith('ing') && w.length > 6) { w = w.slice(0, -3); if (/(.)\1$/.test(w) && !/[ls]{2}$/.test(w)) w = w.slice(0, -1); return w; }
+  return w.endsWith('e') && w.length > 4 ? w.slice(0, -1) : w;
+}
+export const words = (s: string) => tokenize(s).filter(w => !SMALL.has(w)).map(stem);
+const GEN = new Set([...GENERIC].map(stem)), weight = (w: string) => GEN.has(w) ? .45 : 1;
+
+/** 0 to 1: how much of what was asked the asset's own words cover, the title counting more than tags and tags more than prose. */
+export function coverage(query: string, a: Asset): number {
+  const q = [...new Set(words(query))]; if (!q.length) return 0;
+  const title = words(a.title), t = new Set(title), tags = new Set(a.tags.flatMap(words)), text = new Set(words(a.about ?? ''));
+  let got = 0, all = 0; for (const w of q) { all += weight(w); got += weight(w) * (t.has(w) ? 1 : tags.has(w) ? .8 : text.has(w) ? .6 : 0); }
+  const near = q.length > 1 && q.some((w, i) => i && title.some((x, k) => x === q[i - 1] && title[k + 1] === w));
+  return Math.min(1, got / all + (near ? .1 : 0));
+}
+/** Topics nobody asked for, 0 to 1. Asking for "police" or "fire" switches the matching words off. */
+export function offTopic(w: Wanted, a: Asset): number {
+  const asked = new Set(words([w.query, ...(w.also ?? []), w.allow ?? ''].join(' '))), own = new Set([...words(a.title), ...a.tags.flatMap(words)]);
+  if ((w.avoid ?? []).some(p => { const v = words(p); return v.length && v.every(x => own.has(x)); })) return 1;
+  return [...own].some(x => OFFTOPIC.has(x) && !asked.has(x)) ? .6 : 0;
+}
+export const STRONG = .6;
+
+/** `at` is the asset's place in its own source's list. `taste` is the small nudge learned inside this project. */
+export function score(w: Wanted, a: Asset, at: number, taste = 0): Scored {
+  const own = coverage(w.query, a), side = Math.max(0, ...(w.also ?? []).map(q => coverage(q, a) * .85)), fit = Math.max(own, side), off = offTopic(w, a);
+  return { asset: a, strong: fit >= STRONG && !off, score: fit * (1 - off) + .35 * (8 / (8 + at)) + taste * .1 };
+}

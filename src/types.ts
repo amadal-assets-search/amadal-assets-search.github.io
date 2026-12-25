@@ -34,6 +34,8 @@ export interface Asset {
   file?: File;             // local only, never serialised
   path?: string;           // local relative path, never sent anywhere
   matchedBy?: string;      // keywords that found it
+  about?: string;          // the source's own description, used for ranking only and never stored
+  loose?: boolean;         // found, but its own words do not clearly match the request
 }
 
 export interface SearchQuery { text: string; kind: Kind; page: number; filters: Filters; signal: AbortSignal }
@@ -58,7 +60,9 @@ export interface Filters {
 export interface Chip {
   key: string; concept?: string; label: string; query: string; lens: Lens;
   why: string; active: boolean; negated?: boolean; unknown?: boolean; place?: string;
-  sfx?: string[]; music?: string[]; motion?: string[]; icons?: string[];
+  sfx?: string[]; music?: string[]; motion?: string[]; icons?: string[]; photo?: string[]; drawing?: string[];
+  alts?: string[];         // other ways to ask for the same idea, tried only when the first finds too little
+  excluded?: boolean;      // the person asked to keep this out
 }
 
 export interface SceneItem { asset: Asset; chosen: boolean; in?: number; out?: number; query: string }

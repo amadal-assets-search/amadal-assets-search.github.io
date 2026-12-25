@@ -23,7 +23,7 @@ export function mapCommons(p: Page, kind: Kind): Asset | null {
     id: 'commons:' + p.pageid, provider: 'commons', kind, title: text(m.ObjectName?.value) || name, creator: text(m.Artist?.value).slice(0, 120) || undefined, page: i.descriptionurl,
     license: l.license, licenseVersion: l.version, licenseUrl: licUrl && /^https?:/.test(licUrl) ? licUrl.replace(/^http:/, 'https:') : undefined,
     tags: text(m.Categories?.value).split('|').filter(t => t && !/^(CC-|Self-pub|Files|All |Media |Uploaded|PD)/i.test(t)).slice(0, 12), width: i.width || undefined, height: i.height || undefined, duration: i.duration, format: (i.mime ?? '').split('/')[1], bytes: i.size,
-    date: i.timestamp, thumb: i.thumburl, preview: av ? (light?.src ?? i.url) : i.url, previewIs: light ? 'preview' : 'original', variants,
+    about: text(m.ImageDescription?.value).slice(0, 400) || undefined, date: i.timestamp, thumb: i.thumburl, preview: av ? (light?.src ?? i.url) : i.url, previewIs: light ? 'preview' : 'original', variants,
   };
 }
 export const commons = (client: () => boolean): Provider => ({
@@ -36,7 +36,7 @@ export const commons = (client: () => boolean): Provider => ({
     const p = new URLSearchParams({
       action: 'query', format: 'json', formatversion: '2', origin: '*', generator: 'search', gsrnamespace: '6', gsrlimit: String(PAGE), gsroffset: String((q.page - 1) * PAGE), gsrinfo: 'totalhits',
       gsrsearch: `${words} ${FILE[q.kind]} ${extra}`.trim(), prop: 'videoinfo', viprop: 'url|size|mime|user|timestamp|extmetadata|derivatives', viurlwidth: '640',
-      viextmetadatafilter: 'LicenseShortName|License|LicenseUrl|Artist|ObjectName|Categories',
+      viextmetadatafilter: 'LicenseShortName|License|LicenseUrl|Artist|ObjectName|Categories|ImageDescription',
     });
     if (f.sort === 'newest') p.set('gsrsort', 'create_timestamp_desc');
     const d = await getJson<{ continue?: { gsroffset?: number }; query?: { searchinfo?: { totalhits: number }; pages?: Page[] }; error?: { info: string } }>(`${API}?${p}`, { signal: q.signal });

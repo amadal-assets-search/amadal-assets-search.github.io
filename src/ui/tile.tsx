@@ -1,19 +1,23 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { dataSaver, isFav, thumbSize, toggleFav } from '../lib/prefs';
 import { licName } from '../lib/license';
+import { isPicked, pick, pickTo, remember } from '../selection';
+import { signal } from '@preact/signals';
 import { num, t } from '../lib/i18n';
 import { iconSvg } from '../providers/icons';
 import { localUrl, setLocalMeta } from '../providers/local';
 import { waveform } from '../providers/openverse';
 import { peaks, canFetch, fetchBlob } from '../lib/download';
-import { looksReady, reference, teach } from '../engine';
+import { looksReady, providerName, reference, teach } from '../engine';
 import { likeness } from '../lib/perceptual';
 import * as player from '../player';
 import type { Asset } from '../types';
 import { focusId, open, selected } from './nav';
 import { Icon, IconBtn, fmt } from './bits';
 
-export function FavBtn({ a }: { a: Asset }) { const on = isFav(a.id); return <IconBtn n={on ? 'star-filled' : 'star'} cls={'fav' + (on ? ' on' : '')} label={on ? t('unfav') : t('fav')} pressed={on} onClick={e => { e.stopPropagation(); if (toggleFav(a)) teach(a, 1); }} />; }
+export function FavBtn({ a }: { a: Asset }) { const on = isFav(a.id); return <IconBtn n={on ? 'heart-filled' : 'heart'} cls={'fav' + (on ? ' on' : '')} label={on ? t('unfav') : t('fav')} pressed={on} onClick={e => { e.stopPropagation(); if (toggleFav(a)) teach(a, 1); }} />; }
+/** Picks a shot for the dock. With Shift it picks everything since the last one. */
+export function PickBtn({ a, list }: { a: Asset; list: string }) { const on = isPicked(a.id); return <IconBtn n={on ? 'check' : 'plus'} cls={'pick-one' + (on ? ' on' : '')} label={`${on ? t('unpick') : t('pick')}: ${a.title}`} pressed={on} onClick={e => { e.stopPropagation(); e.shiftKey ? pickTo(a, list) : pick(a, list); }} />; }
 
 export function IconArt({ a, size = 40, color, stroke }: { a: Asset; size?: number; color?: string; stroke?: number }) {
   const [svg, set] = useState('');
@@ -22,35 +26,42 @@ export function IconArt({ a, size = 40, color, stroke }: { a: Asset; size?: numb
   return a.svg ? <span class="svg" dangerouslySetInnerHTML={{ __html: svg }} /> : <img src={localUrl(a) ?? a.thumb} alt="" width={size} height={size} />;
 }
 
+/** The one clip playing on hover. Entering another stops the last. */
+const live = signal('');
 /** Muted video that plays after a short pause and follows the pointer, so a clip can be scrubbed before opening it. */
 function HoverVideo({ a }: { a: Asset }) {
-  const v = useRef<HTMLVideoElement>(null), [on, setOn] = useState(false), [x, setX] = useState(-1), timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined), local = !!a.file, src = localUrl(a) ?? a.preview;
+  const v = useRef<HTMLVideoElement>(null), [x, setX] = useState(-1), timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined), local = !!a.file, src = localUrl(a) ?? a.preview, on = live.value === a.id;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const enter = (e: PointerEvent) => { if (e.pointerType === 'touch' || dataSaver.value || !src) return; timer.current = setTimeout(() => setOn(true), 280); };
-  const leave = () => { clearTimeout(timer.current); setOn(false); setX(-1); };
+  const enter = (e: PointerEvent) => { if (e.pointerType === 'touch' || dataSaver.value || !src) return; timer.current = setTimeout(() => (live.value = a.id), 280); };
+  const leave = () => { clearTimeout(timer.current); if (live.peek() === a.id) live.value = ''; setX(-1); };
   const move = (e: PointerEvent) => { const el = v.current; if (!on || !el || !Number.isFinite(el.duration)) return; const r = (e.currentTarget as HTMLElement).getBoundingClientRect(), p = Math.max(0, Math.min(.995, (e.clientX - r.left) / r.width)); setX(p); el.pause(); if (!el.seeking) el.currentTime = p * el.duration; clearTimeout(timer.current); if (!calm) timer.current = setTimeout(() => el.play().catch(() => {}), 650); };
-  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => leave, []);
   return <div class="media" onPointerEnter={enter} onPointerLeave={leave} onPointerMove={move}>
     {a.thumb ? <img src={a.thumb} alt="" loading="lazy" decoding="async" /> : local ? <video src={src + '#t=0.5'} preload="metadata" muted playsInline onLoadedMetadata={e => { const el = e.currentTarget; setLocalMeta(a.id, { duration: el.duration, width: el.videoWidth || undefined, height: el.videoHeight || undefined }); }} /> : null}
     {on && <video ref={v} class="live" src={src} muted playsInline loop preload="auto" onLoadedData={e => !calm && x < 0 && e.currentTarget.play().catch(() => {})} onTimeUpdate={e => { const el = e.currentTarget; if (!el.paused && el.duration) setX(el.currentTime / el.duration); }} />}
-    {on && x >= 0 && <i class="head" style={{ left: x * 100 + '%' }} />}
+    {on && x >= 0 && <i class="scrub"><i style={{ width: x * 100 + '%' }} /></i>}
   </div>;
 }
 const ratio = (a: Asset) => a.width && a.height ? Math.max(.5, Math.min(2.4, a.width / a.height)) : a.kind === 'video' || a.kind === 'motion' ? 16 / 9 : 4 / 3;
+/** Only sizes the source reported. */
+const sizeOf = (a: Asset) => !a.width || !a.height || a.format === 'svg' ? '' : a.kind === 'video' ? (Math.min(a.width, a.height) >= 2160 ? '4K' : Math.min(a.width, a.height) + 'p') : `${a.width} × ${a.height}`;
+const from = (a: Asset) => a.file ? t('localTab') : providerName(a.provider);
 
-export function Tile({ a, list }: { a: Asset; list: string }) {
-  const [bad, setBad] = useState(false), ref = reference.value, l = ref ? looksReady.value.get(a.id) : null, sel = selected.value?.id === a.id;
-  const video = a.kind === 'video' || (a.kind === 'motion' && a.format !== 'json');
-  return <article class={'tile ' + a.kind + (sel ? ' picked' : '') + (a.provider === 'peeps' ? ' paper' : '')} data-id={a.id} data-list={list}>
-    <button type="button" class="open" onClick={() => open(a)} onFocus={() => (focusId.value = a.id)} onPointerEnter={() => (focusId.value = a.id)} aria-label={a.title}>
-      <div class="frame" style={{ aspectRatio: a.kind === 'icon' ? '1' : video ? '16/9' : String(ratio(a)) }}>
-        {a.kind === 'icon' ? <IconArt a={a} size={Math.round(thumbSize.value / 6)} /> : video ? <HoverVideo a={a} /> : a.format === 'json' ? <span class="ph"><Icon n="sparkles" s={32} /></span>
+export function Tile({ a, list, box, whole }: { a: Asset; list: string; box?: { w: number; h: number }; whole?: boolean }) {
+  const [bad, setBad] = useState(false), ref = reference.value, l = ref ? looksReady.value.get(a.id) : null, sel = selected.value?.id === a.id, picked = isPicked(a.id); remember(a);
+  const video = a.kind === 'video' || (a.kind === 'motion' && a.format !== 'json'), icon = a.kind === 'icon';
+  return <article class={'tile ' + a.kind + (sel ? ' picked' : '') + (picked ? ' chosen' : '') + (a.provider === 'peeps' ? ' paper' : '') + (whole ? ' whole' : '') + (box && box.w < 210 ? ' tiny' : '')} data-id={a.id} data-list={list}>
+    <button type="button" class="open" onClick={e => e.shiftKey ? pickTo(a, list) : e.ctrlKey || e.metaKey ? pick(a, list) : open(a)} onFocus={() => (focusId.value = a.id)} onPointerEnter={() => (focusId.value = a.id)} aria-label={a.title}>
+      <div class="frame" style={box ? { height: box.h + 'px' } : { aspectRatio: icon ? '1' : video ? '16/9' : String(ratio(a)) }}>
+        {icon ? <IconArt a={a} size={Math.round(thumbSize.value / 6)} /> : video ? <HoverVideo a={a} /> : a.format === 'json' ? <span class="ph"><Icon n="sparkles" s={32} /></span>
           : bad ? <span class="ph"><Icon n="alert-triangle" /></span> : <img src={localUrl(a) ?? a.thumb} alt="" loading="lazy" decoding="async" onError={() => setBad(true)} onLoad={e => a.file && setLocalMeta(a.id, { width: e.currentTarget.naturalWidth, height: e.currentTarget.naturalHeight })} />}
-        {a.duration !== undefined && video && <span class="dur"><Icon n="player-play" s={11} />{fmt(a.duration)}</span>}
+        {!icon && <span class="scrim"><b dir="auto">{a.title}</b><small>{[sizeOf(a), from(a), licName(a) || (a.file ? '' : t('unknown'))].filter(Boolean).join(' · ')}</small></span>}
+        {a.duration !== undefined && video && <span class="dur">{fmt(a.duration)}</span>}
+        {a.provider === 'pixabay' && <span class="src">Pixabay</span>}
         {l && ref && <span class="dur like">{num(Math.round(likeness(ref.look, l) * 100))}</span>}
       </div>
-      <span class="cap"><b dir="auto">{a.title}</b>{a.kind !== 'icon' && <small>{licName(a) || (a.file ? t('localTab') : t('unknown'))}{a.creator ? ' · ' + a.creator : ''}</small>}</span>
-    </button><FavBtn a={a} />
+      {icon && <span class="cap"><b dir="auto">{a.title}</b></span>}
+    </button><div class="over"><FavBtn a={a} /><PickBtn a={a} list={list} /></div>
   </article>;
 }
 
@@ -74,11 +85,11 @@ export function Wave({ a, h = 44, big }: { a: Asset; h?: number; big?: boolean }
     {mine && d > 0 && m.in !== undefined && <u class="mk" style={{ left: m.in / d * 100 + '%' }} />}{mine && d > 0 && m.out !== undefined && <u class="mk" style={{ left: m.out / d * 100 + '%' }} />}
   </div>;
 }
-export function SoundRow({ a }: { a: Asset }) {
-  const mine = player.now.value?.id === a.id, on = mine && player.playing.value;
-  return <article class={'srow' + (selected.value?.id === a.id ? ' picked' : '')} data-id={a.id}>
+export function SoundRow({ a, list }: { a: Asset; list: string }) {
+  remember(a); const mine = player.now.value?.id === a.id, on = mine && player.playing.value;
+  return <article class={'tile srow' + (selected.value?.id === a.id ? ' picked' : '') + (isPicked(a.id) ? ' chosen' : '')} data-id={a.id} data-list={list}>
     <IconBtn n={on ? 'player-pause' : 'player-play'} cls="pp" label={(on ? t('pause') : t('play')) + ' ' + a.title} onClick={() => player.toggle(a)} />
     <button type="button" class="open" onClick={() => open(a)} onFocus={() => (focusId.value = a.id)} onPointerEnter={() => (focusId.value = a.id)}><b dir="auto">{a.title}</b><small>{[a.creator, licName(a), a.source].filter(Boolean).join(' · ')}</small></button>
-    <Wave a={a} /><span class="time" dir="ltr">{a.duration ? fmt(a.duration) : '–:––'}</span><span class={'tag' + (a.previewIs === 'preview' ? ' warn' : '')}>{a.previewIs === 'preview' ? t('isPreview') : t('isOriginal')}</span><FavBtn a={a} />
+    <Wave a={a} /><span class="time" dir="ltr">{a.duration ? fmt(a.duration) : '–:––'}</span><span class={'tag' + (a.previewIs === 'preview' ? ' warn' : '')}>{a.previewIs === 'preview' ? t('isPreview') : t('isOriginal')}</span><div class="over"><FavBtn a={a} /><PickBtn a={a} list={list} /></div>
   </article>;
 }

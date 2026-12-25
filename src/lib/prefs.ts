@@ -13,14 +13,15 @@ let resetting = false;
 const guess = (navigator.languages ?? [navigator.language]).map(l => l.slice(0, 2)).find(l => ['ar', 'fr', 'en'].includes(l)) as Lang | undefined;
 export const lang = stored<Lang>('lang', guess ?? 'en');
 export const theme = stored<'dark' | 'light'>('theme', 'dark');
-export const mode = stored<'quick' | 'smart'>('mode', 'smart');
+export const mode = stored<'auto' | 'quick' | 'smart'>('mode', 'auto');
 export const clientMode = stored('client', false);
 export const localOnly = stored('localOnly', false);
 export const dataSaver = stored('dataSaver', !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
 export const keepRecent = stored('keepRecent', false);
 export const recent = stored<string[]>('recent', []);
 export const learn = stored('learn', true);
-export const railOpen = stored('rail', false);
+export const view = stored<'film' | 'grid' | 'compact'>('view', 'film');
+export const panel = stored('panel', 440);
 export const thumbSize = stored('thumb', 260);
 export const visualStyle = stored('style', '');
 export const personal = stored<Record<string, string>>('personal', {});
@@ -30,7 +31,7 @@ export const favorites = stored<Asset[]>('favorites', []);
 if (!Array.isArray(favorites.peek())) favorites.value = []; else if (!favorites.peek().every(isAsset)) favorites.value = favorites.peek().filter(isAsset);
 export const isFav = (id: string) => favorites.value.some(f => f.id === id);
 /** Local files are named in a collection but never stored: the browser cannot reopen them without permission. */
-export const slim = (a: Asset): Asset => { const { file: _f, path: _p, ...rest } = a; return rest; };
+export const slim = (a: Asset): Asset => { const { file: _f, path: _p, about: _a, loose: _l, ...rest } = a; return rest; };
 export function toggleFav(a: Asset) { const on = isFav(a.id); favorites.value = on ? favorites.value.filter(f => f.id !== a.id) : [slim(a), ...favorites.value]; return !on; }
 
 export async function resetSite() {

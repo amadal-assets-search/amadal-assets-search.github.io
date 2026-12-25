@@ -115,6 +115,12 @@
    "plane-arrival",
    "luggage",
    "map-pin"
+  ],
+  "photo": [
+   "airport arrival"
+  ],
+  "drawing": [
+   "traveler"
   ]
  },
  {
@@ -139,12 +145,23 @@
    "returned to morocco",
    "rje3t lmaghrib",
    "rje3t lblad",
-   "rj3t lmaghrib"
+   "rj3t lmaghrib",
+   "رجعت لداري",
+   "رجعنا للمغرب",
+   "رجعت لبلادي",
+   "rj3t lblad",
+   "coming home",
+   "came home",
+   "came back home",
+   "return to morocco",
+   "rentre au maroc",
+   "de retour au maroc"
   ],
   "literal": [
+   "airport arrival",
+   "suitcase wheels",
    "family welcome airport",
-   "front door opening",
-   "old street neighborhood"
+   "front door opening"
   ],
   "emotional": [
    "family reunion hug",
@@ -155,6 +172,7 @@
    "lighthouse"
   ],
   "sfx": [
+   "suitcase wheels",
    "door opening",
    "crowd greeting"
   ],
@@ -163,11 +181,20 @@
    "warm hopeful"
   ],
   "motion": [
-   "map zoom to country"
+   "map zoom to country",
+   "day counter"
   ],
   "icons": [
+   "luggage",
    "home-heart",
-   "door-enter"
+   "plane-arrival"
+  ],
+  "photo": [
+   "family reunion",
+   "airport arrival"
+  ],
+  "drawing": [
+   "returning traveler"
   ]
  },
  {
@@ -200,10 +227,13 @@
    "new beginning",
    "start over",
    "starting over",
-   "fresh start"
+   "fresh start",
+   "نعاود من الصفر",
+   "3awd bdit"
   ],
   "literal": [
-   "blank notebook",
+   "opening notebook",
+   "turning page",
    "sunrise",
    "tying shoes"
   ],
@@ -230,6 +260,13 @@
    "seedling",
    "notebook",
    "sunrise"
+  ],
+  "photo": [
+   "sunrise",
+   "open notebook"
+  ],
+  "drawing": [
+   "person walking"
   ]
  },
  {
@@ -1495,7 +1532,12 @@
    "pills",
    "drug",
    "dwa",
-   "farmasian"
+   "farmasian",
+   "الوصفه",
+   "ordonnance",
+   "prescription",
+   "antibiotic*",
+   "antibiotique*"
   ],
   "literal": [
    "pharmacy shelves",
@@ -2088,7 +2130,12 @@
    "ma3ndich",
    "ma3endich",
    "m3ndich",
-   "bla flous"
+   "bla flous",
+   "ما قادينش نخلصو",
+   "ما بقاش الفلوس",
+   "ما عنديش الفلوس",
+   "ma 3ndich flous",
+   "fin de mois difficile"
   ],
   "literal": [
    "empty wallet",
@@ -2331,7 +2378,13 @@
    "rising cost",
    "ghla",
    "lghla",
-   "ghali*"
+   "ghali*",
+   "القدره الشراءيه",
+   "المعيشه غلات",
+   "pouvoir d'achat",
+   "cost of living",
+   "purchasing power",
+   "lm3icha"
   ],
   "literal": [
    "supermarket prices",
@@ -2379,12 +2432,32 @@
    "prix de l'immobilier",
    "housing crisis",
    "house prices",
-   "housing prices"
+   "housing prices",
+   "غلا الديور",
+   "غلاو الديور",
+   "ديور غاليين",
+   "ثمن الدار",
+   "الديور طلعو",
+   "السكن غالي",
+   "prix des maisons",
+   "prix des logements",
+   "maisons cheres",
+   "loyers chers",
+   "house price",
+   "home prices",
+   "property prices",
+   "cost of housing",
+   "housing cost",
+   "can't afford a house",
+   "can't afford a home",
+   "dyour ghalyin",
+   "tmen dyour"
   ],
   "literal": [
-   "apartment buildings",
-   "for sale sign",
-   "house keys price"
+   "house prices",
+   "property price chart",
+   "couple reviewing mortgage bills",
+   "for sale sign"
   ],
   "emotional": [
    "couple worried paperwork"
@@ -2393,7 +2466,10 @@
    "house on a high ladder",
    "house out of reach"
   ],
-  "sfx": [],
+  "sfx": [
+   "calculator",
+   "cash register"
+  ],
   "music": [
    "tense minimal"
   ],
@@ -2402,8 +2478,15 @@
   ],
   "icons": [
    "home-dollar",
-   "building",
-   "trending-up"
+   "trending-up",
+   "receipt"
+  ],
+  "photo": [
+   "house for sale",
+   "housing prices"
+  ],
+  "drawing": [
+   "worried couple"
   ]
  },
  {
@@ -2758,6 +2841,7 @@
   ],
   "literal": [
    "hourglass",
+   "clock timelapse",
    "calendar pages",
    "city timelapse"
   ],
@@ -4594,6 +4678,342 @@
   "icons": [
    "users-group",
    "users"
+  ]
+ },
+ {
+  "id": "passport",
+  "label": {
+   "ar": "الباسبور والفيزا",
+   "fr": "Passeport et visa",
+   "en": "Passport and visa"
+  },
+  "aliases": [
+   "الباسبور",
+   "باسبور",
+   "الفيزا",
+   "فيزا",
+   "جواز السفر",
+   "passeport",
+   "visa",
+   "passport",
+   "embassy",
+   "ambassade",
+   "lpaspor",
+   "lvisa"
+  ],
+  "literal": [
+   "passport stamp",
+   "visa application",
+   "passport"
+  ],
+  "emotional": [
+   "waiting for an answer"
+  ],
+  "metaphor": [
+   "closed gate"
+  ],
+  "sfx": [
+   "stamp",
+   "paper"
+  ],
+  "music": [],
+  "motion": [
+   "stamp animation"
+  ],
+  "icons": [
+   "id",
+   "file-certificate",
+   "world"
+  ]
+ },
+ {
+  "id": "hotel",
+  "label": {
+   "ar": "الفندق",
+   "fr": "Hôtel",
+   "en": "Hotel"
+  },
+  "aliases": [
+   "الفندق",
+   "فندق",
+   "لوطيل",
+   "اوطيل",
+   "الرياض ديال",
+   "hotel",
+   "riad",
+   "hostel",
+   "airbnb",
+   "lotil"
+  ],
+  "literal": [
+   "hotel room",
+   "hotel reception",
+   "riad courtyard"
+  ],
+  "emotional": [],
+  "metaphor": [],
+  "sfx": [
+   "hotel bell",
+   "door opening"
+  ],
+  "music": [],
+  "motion": [],
+  "icons": [
+   "building",
+   "bed",
+   "key"
+  ]
+ },
+ {
+  "id": "pregnancy",
+  "label": {
+   "ar": "الحمل",
+   "fr": "Grossesse",
+   "en": "Pregnancy"
+  },
+  "aliases": [
+   "حامله",
+   "حامل",
+   "الحمل",
+   "الولاده",
+   "enceinte",
+   "grossesse",
+   "accouchement",
+   "pregnan*",
+   "childbirth",
+   "7amla"
+  ],
+  "literal": [
+   "pregnant woman",
+   "ultrasound",
+   "newborn"
+  ],
+  "emotional": [
+   "expecting parents"
+  ],
+  "metaphor": [],
+  "sfx": [
+   "heartbeat"
+  ],
+  "music": [
+   "soft piano"
+  ],
+  "motion": [],
+  "icons": [
+   "baby-carriage",
+   "heartbeat"
+  ]
+ },
+ {
+  "id": "diabetes",
+  "label": {
+   "ar": "السكري",
+   "fr": "Diabète",
+   "en": "Diabetes"
+  },
+  "aliases": [
+   "السكري",
+   "مرض السكر",
+   "السكر فالدم",
+   "الانسولين",
+   "diabet*",
+   "insulin*",
+   "glycemie",
+   "blood sugar"
+  ],
+  "literal": [
+   "blood glucose meter",
+   "insulin injection",
+   "healthy food"
+  ],
+  "emotional": [],
+  "metaphor": [],
+  "sfx": [],
+  "music": [
+   "soft corporate"
+  ],
+  "motion": [
+   "blood sugar chart"
+  ],
+  "icons": [
+   "droplet",
+   "vaccine",
+   "heartbeat"
+  ]
+ },
+ {
+  "id": "heart_health",
+  "label": {
+   "ar": "صحة القلب",
+   "fr": "Santé du cœur",
+   "en": "Heart health"
+  },
+  "aliases": [
+   "مرض القلب",
+   "القلب ديالي",
+   "طونسيو",
+   "الطونسيو",
+   "ضغط الدم",
+   "tension arterielle",
+   "hypertension",
+   "blood pressure",
+   "heart attack",
+   "heart disease",
+   "cardio*",
+   "cholesterol"
+  ],
+  "literal": [
+   "blood pressure monitor",
+   "electrocardiogram",
+   "heart anatomy"
+  ],
+  "emotional": [],
+  "metaphor": [],
+  "sfx": [
+   "heartbeat",
+   "heart monitor beep"
+  ],
+  "music": [
+   "tense minimal"
+  ],
+  "motion": [
+   "heartbeat line"
+  ],
+  "icons": [
+   "heartbeat",
+   "heart-rate-monitor",
+   "stethoscope"
+  ]
+ },
+ {
+  "id": "bank",
+  "label": {
+   "ar": "البنك",
+   "fr": "Banque",
+   "en": "Bank"
+  },
+  "aliases": [
+   "البنك",
+   "بنك",
+   "لابانك",
+   "البانكا",
+   "banque",
+   "bank",
+   "atm",
+   "guichet",
+   "compte bancaire",
+   "labanka",
+   "lbanka"
+  ],
+  "literal": [
+   "bank building",
+   "cash machine",
+   "bank counter"
+  ],
+  "emotional": [],
+  "metaphor": [],
+  "sfx": [
+   "atm keypad",
+   "counting money"
+  ],
+  "music": [
+   "corporate"
+  ],
+  "motion": [
+   "card payment animation"
+  ],
+  "icons": [
+   "building-bank",
+   "credit-card",
+   "cash"
+  ]
+ },
+ {
+  "id": "mortgage",
+  "label": {
+   "ar": "قرض السكن",
+   "fr": "Crédit immobilier",
+   "en": "Mortgage"
+  },
+  "aliases": [
+   "كريدي ديال الدار",
+   "قرض السكن",
+   "كريدي ديال السكن",
+   "credit immobilier",
+   "pret immobilier",
+   "mortgage*",
+   "home loan",
+   "kridi d dar"
+  ],
+  "literal": [
+   "mortgage paperwork",
+   "signing contract",
+   "house model keys"
+  ],
+  "emotional": [
+   "couple reviewing bills"
+  ],
+  "metaphor": [
+   "ball and chain"
+  ],
+  "sfx": [
+   "paper",
+   "pen signing"
+  ],
+  "music": [
+   "tense minimal"
+  ],
+  "motion": [
+   "loan chart"
+  ],
+  "icons": [
+   "home-dollar",
+   "file-dollar",
+   "contract"
+  ]
+ },
+ {
+  "id": "investment",
+  "label": {
+   "ar": "الاستثمار",
+   "fr": "Investissement",
+   "en": "Investing"
+  },
+  "aliases": [
+   "الاستثمار",
+   "نستثمر",
+   "استثمر*",
+   "البورصه",
+   "investi*",
+   "bourse",
+   "placement financier",
+   "invest*",
+   "stock market",
+   "stocks",
+   "trading"
+  ],
+  "literal": [
+   "stock market chart",
+   "trading screen",
+   "coins growth"
+  ],
+  "emotional": [],
+  "metaphor": [
+   "seedling on coins"
+  ],
+  "sfx": [
+   "digital beeps"
+  ],
+  "music": [
+   "corporate upbeat"
+  ],
+  "motion": [
+   "line chart growing"
+  ],
+  "icons": [
+   "chart-line",
+   "chart-candle",
+   "coins"
   ]
  }
 ]

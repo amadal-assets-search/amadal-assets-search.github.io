@@ -2,7 +2,7 @@ import { computed, signal } from '@preact/signals';
 import { idb } from './lib/net';
 import { slim } from './lib/prefs';
 import { credit, licName } from './lib/license';
-import { assetBlob, canDownload, safeName, save } from './lib/download';
+import { assetBlob, canDownload, ext, safeName, save } from './lib/download';
 import { splitScript } from './nlp/plan';
 import { scope, teach } from './engine';
 import { t } from './lib/i18n';
@@ -51,6 +51,17 @@ export function creditText(p: Project) {
   return lines.join('\n');
 }
 export const exportCredits = () => save(new Blob(['\ufeff' + creditText(project.value!)], { type: 'text/plain;charset=utf-8' }), safeName(project.value!.name) + ' credits.txt');
+
+interface Shot { scene: number | string; order: number | string; text: string; note: string; status: string; asset: Asset; in?: number; out?: number }
+/** A cell that a spreadsheet would run as a formula is written as plain text. */
+export const cell = (v: unknown) => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+/** Times are seconds from the start of the clip. No source here reports a frame rate, so the file says so instead of guessing one. */
+export function shotList(rows: Shot[]): string {
+  const head = ['scene', 'order', 'scene_text', 'status', 'title', 'type', 'source', 'filename', 'timebase', 'in', 'out', 'duration', 'license', 'license_url', 'creator', 'source_page', 'credit', 'notes'];
+  return '\ufeff' + [head, ...rows.map(r => { const a = r.asset, timed = ['video', 'sfx', 'music', 'motion'].includes(a.kind); return [r.scene, r.order, r.text, r.status, a.title, a.kind, a.source ? `${a.provider} (${a.source})` : a.provider, a.file?.name ?? (canDownload(a) ? `${safeName(a.title)}.${a.svg ? 'svg' : ext(a, a.variants?.[0]?.url ?? a.preview)}` : ''), timed ? 'seconds (frame rate unknown)' : '', r.in?.toFixed(3), r.out?.toFixed(3), a.duration?.toFixed(3), a.license, a.licenseUrl, a.creator, a.page, a.file ? '' : credit(a), r.note]; })].map(r => r.map(cell).join(',')).join('\r\n') + '\r\n';
+}
+export const boardShots = (p: Project): Shot[] => p.scenes.flatMap((s, n) => s.items.map((i, k) => ({ scene: n + 1, order: k + 1, text: s.text, note: s.note, status: i.chosen ? 'chosen' : 'candidate', asset: i.asset, in: i.in, out: i.out })));
+export const exportCsv = () => save(new Blob([shotList(boardShots(project.value!))], { type: 'text/csv;charset=utf-8' }), safeName(project.value!.name) + ' shots.csv');
 
 export async function exportFiles(onProgress: (done: number, total: number) => void, signal: AbortSignal) {
   const p = project.value!, list = items(p).filter(x => x.i.chosen), files: Record<string, Uint8Array> = {}, links: string[] = []; let done = 0, size = 0;
