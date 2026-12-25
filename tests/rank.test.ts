@@ -39,3 +39,8 @@ it('real titles: a drone conference by an army is not aerial footage of Agadir, 
   expect(score({ query: 'house prices' }, a('Brisbane house price graph'), 3).score).toBeGreaterThan(score({ query: 'house prices' }, a('Price House, Spartanburg'), 0).score);
 });
 it('a word read aloud is not a sound effect', () => { const s = { ...a('En-us-Ennahdha from Tunisia pronunciation (Voice of America)'), kind: 'sfx' as const }; expect(score({ query: 'Tunisia', placed: true }, s, 0).off).toBe(true); expect(score({ query: 'Tunisia pronunciation' }, s, 0).off).toBe(false); });
+it('a site banner, a wiki conference or a long headline does not open a search for a country', () => {
+  const w = { query: 'Tunisia', placed: true }, s = (t: string, at = 0) => score(w, a(t), at);
+  expect(s('JOBS TUNISIA BLOGSPOT 1244').off).toBe(true); expect(score({ query: 'Tunisia logo' }, a('Tunisia logo'), 0).off).toBe(false); expect(score({ query: 'Agadir', placed: true }, a('Wiki Indaba 2023 - Welcoming Words', ['Agadir']), 0).off).toBe(true);
+  expect(s('Kairouan, Tunisia', 1).score).toBeGreaterThan(s('Refugees from Libya Queue for Food at Tunisia Transit Camp').score);
+});

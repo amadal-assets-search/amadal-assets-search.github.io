@@ -47,14 +47,21 @@ export function together(query: string, a: Asset): boolean {
 const OFFICIAL = /\b(?:u\.?s\.? (?:army|navy|marine corps|air force|coast guard)|dvids|defense visual information|african lion|nato exercise|armed forces)\b/i;
 /** Recordings of one word or of an encyclopedia article read aloud: named after every subject, useful as a sound for none. */
 const SPOKEN = /\bpronunciations?\b|\bspoken (?:\w+ )?wiki|audio versions of wikipedia/i;
+/** Recordings of talks at wiki conferences carry the host town's name and show a stage. */
+const MEETING = /\bwiki ?(?:indaba|mania|con|conference)\b/i;
+/** Adverts, site banners and logos saved as pictures. */
+const PROMO = /\b(?:blogspot|wordpress|logo)\b|\bwww\.|\.(?:com|net|org)\b/i;
 /** Topics nobody asked for, 0 to 1. Asking for "police" or "fire" switches the matching words off. */
 export function offTopic(w: Wanted, a: Asset): number {
   const asked = new Set(words([w.query, ...(w.also ?? []), w.allow ?? ''].join(' '))), own = new Set([...words(a.title), ...a.tags.flatMap(words)]);
   if ((w.avoid ?? []).some(p => { const v = words(p); return v.length && v.every(x => own.has(x)); })) return 1;
   const force = OFFICIAL.test([a.title, a.creator ?? '', a.about ?? '', ...a.tags].join(' | ')) && ![...asked].some(x => OFFTOPIC.has(x) || OFFICIAL.test(w.query));
   const read = a.kind === 'sfx' && SPOKEN.test([a.title, ...a.tags].join(' | ')) && !SPOKEN.test(w.query);
-  return force || read || [...own].some(x => OFFTOPIC.has(x) && !asked.has(x)) ? .6 : 0;
+  const meeting = MEETING.test([a.title, ...a.tags].join(' | ')) && !MEETING.test(w.query), promo = (a.kind === 'image' || a.kind === 'video') && PROMO.test(a.title) && !PROMO.test(w.query);
+  return force || read || meeting || promo || [...own].some(x => OFFTOPIC.has(x) && !asked.has(x)) ? .6 : 0;
 }
+/** 0 to 1: how much of the title is the subject. "Kairouan, Tunisia" is about Tunisia; a long headline only mentions it. */
+export function focus(query: string, a: Asset): number { const q = new Set(words(query)), t = words(a.title); return t.length ? t.filter(w => q.has(w)).length / t.length : 0; }
 export const STRONG = .6;
 /** Does the asset name the place that was asked for? True when no place was asked for. */
 export function inPlace(query: string, a: Asset): boolean {
@@ -69,5 +76,5 @@ export function quoted(query: string, a: Asset): boolean {
 /** `at` is the asset's place in its own source's list. `taste` is the small nudge learned inside this project. */
 export function score(w: Wanted, a: Asset, at: number, taste = 0): Scored {
   const own = coverage(w.query, a), side = Math.max(0, ...(w.also ?? []).map(q => coverage(q, a) * .85)), fit = Math.max(own, side), off = offTopic(w, a);
-  return { asset: a, off: off > 0, strong: fit >= STRONG && !off && (!w.placed || inPlace(w.query, a)) && (!w.query.includes('"') || quoted(w.query, a)), score: (fit + (together(w.query, a) ? .25 : 0)) * (1 - off) + .35 * (8 / (8 + at)) + taste * .1 };
+  return { asset: a, off: off > 0, strong: fit >= STRONG && !off && (!w.placed || inPlace(w.query, a)) && (!w.query.includes('"') || quoted(w.query, a)), score: (fit + (together(w.query, a) ? .25 : 0) + focus(w.query, a) * .15) * (1 - off) + (a.provider === 'archive' && a.kind === 'image' ? .2 : .35) * (8 / (8 + at)) + taste * .1 };
 }
